@@ -640,6 +640,34 @@ let probeStatus = "未実行";
   }
 }
 
+// ── 3.15. インフラのテスト（法令の版の突き合わせ） ─────────────────────
+// 2026-11-29 週次で追加。sweep_law_revisions.mjs は「台帳の e-Gov の項目を、条を比べずに期限だけ
+// 進めてよいか」を判定する。停止中を除く75件のうち59件が 2027-03-15〜04-30 に集まり、その窓では
+// この判定に頼って期限を進めることになる。誤って「差分なし」を出すと、改正された条を比べないまま
+// 4/1 を越える（私を黙らせる向き）ので、テストで縛る。
+// テストは実データも見る: 台帳に出てくる法令IDが版の一覧（state/law_revisions_seen.json）に無ければ
+// FAIL（台帳に法令を積んだ日は --write を回す）。ネットワークには触らない。
+let sweepStatus = "未実行";
+{
+  const t = join(ROOT, "scripts", "sweep_law_revisions.test.mjs");
+  const rel = relative(ROOT, t).replaceAll("\\", "/");
+  if (!existsSync(t)) {
+    err(rel, "法令の版の突き合わせのテストが見つからない");
+    sweepStatus = "欠落";
+  } else {
+    const r = spawnSync(process.execPath, [t], { cwd: ROOT, encoding: "utf8" });
+    const out = `${r.stdout ?? ""}${r.stderr ?? ""}`;
+    const m = out.match(/(\d+)\/(\d+) PASS/);
+    if (r.status === 0) {
+      sweepStatus = `アサーション ${m ? m[2] : "?"}件`;
+    } else {
+      const fails = out.split(/\r?\n/).filter((l) => l.includes("[FAIL]")).map((l) => l.trim());
+      err(rel, `失敗: ${fails.join(" / ") || out.trim().slice(0, 300)}`);
+      sweepStatus = `失敗 ${fails.length || 1}件`;
+    }
+  }
+}
+
 // ── 3.13. 再検証の台帳の網羅（公開ツールが引く法令が台帳にあるか） ─────────
 // 2026-11-08 週次で追加。CLAUDE.md は 10/11 から「法令の根拠は公開日に facts_to_recheck にも積む」と
 // 書いているが、守られているかを機械で見る検査が無かった。11/08 の週次で突き合わせると、
@@ -750,6 +778,7 @@ console.log(`インフラ検査: fetch_metrics.py — ${infraStatus}`);
 console.log(`インフラ検査: notify_human.ps1 — ${notifyStatus}`);
 console.log(`インフラ検査: submit_indexnow.mjs — ${indexnowStatus}`);
 console.log(`インフラ検査: probe_index.mjs — ${probeStatus}`);
+console.log(`インフラ検査: sweep_law_revisions.mjs — ${sweepStatus}`);
 console.log(`人間キューの整合: SETUP_HUMAN.md — ${queueStatus}`);
 console.log(`再検証の台帳の網羅: facts_to_recheck — ${ledgerStatus}`);
 console.log(`再検証の期限: facts_to_recheck — ${recheckStatus}`);

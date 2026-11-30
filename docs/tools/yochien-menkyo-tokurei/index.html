@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>保育士の幼稚園教諭免許の特例 計算 — 3年かつ4,320時間に届くか・いつ届くか</title>
+<meta name="description" content="勤務先ごとの期間と実労働時間を入れると、保育士が8単位で幼稚園教諭免許を取れる特例（教育職員免許法施行規則 附則第10項）の「3年かつ4,320時間」を満たすか、あと何か月・何時間か、今の勤務を続けていつ届くかを出します。幼保連携型の2年かつ2,880時間で6単位になるかも判定。期限は2030年3月31日です。">
+<link rel="canonical" href="https://keisanshitsu.github.io/tools/yochien-menkyo-tokurei/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="くらしの計算室">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="保育士の幼稚園教諭免許の特例 計算 — 3年かつ4,320時間に届くか・いつ届くか">
+<meta property="og:description" content="勤務先ごとの期間と実労働時間から、幼稚園教諭免許の特例の「3年かつ4,320時間」を満たすか、いつ届くか、6単位になるかを計算。保育士資格を取る前の期間・休職・対象外の施設を除いて数えます。">
+<meta property="og:url" content="https://keisanshitsu.github.io/tools/yochien-menkyo-tokurei/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "保育士の幼稚園教諭免許の特例（3年かつ4,320時間）の判定",
+  "description": "勤務先ごとの期間と実労働時間から、教育職員免許法施行規則 附則第10項の最低在職年数（3年）と勤務時間（4,320時間）を満たすか、幼保連携型認定こども園の2年かつ2,880時間で必要な単位が6単位になるか、特例の期限までにいつ届くかを計算します。",
+  "url": "https://keisanshitsu.github.io/tools/yochien-menkyo-tokurei/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "くらしの計算室",
+    "url": "https://keisanshitsu.github.io/"
+  }
+}
+</script>
+<style>
+  :root{
+    --bg:#fbfbfa; --fg:#1c1b19; --muted:#6b6862;
+    --line:#e5e2dc; --card:#fff; --accent:#0f6cbd; --accent-soft:#eef5fc;
+    --ok:#1f7a45; --ok-soft:#eaf6ef; --ng:#b3261e; --ng-soft:#fdeeed;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#17181a; --fg:#e9e8e5; --muted:#a3a09a;
+           --line:#2e3033; --card:#1f2123; --accent:#6cb6f5; --accent-soft:#1b2733;
+           --ok:#5fd08a; --ok-soft:#16261d; --ng:#ff8a80; --ng-soft:#2a1a19; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.75;-webkit-text-size-adjust:100%}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  header{border-bottom:1px solid var(--line);padding:16px 0}
+  .site{font-size:.85rem;color:var(--muted);text-decoration:none}
+  h1{font-size:1.35rem;margin:28px 0 6px;line-height:1.5}
+  .sub{color:var(--muted);font-size:.92rem;margin:0 0 28px}
+  h2{font-size:1.05rem;margin:36px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+  h3{font-size:.95rem;margin:22px 0 6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:3px}
+  input,select{width:100%;padding:9px 10px;font-size:1rem;color:var(--fg);
+    background:var(--bg);border:1px solid var(--line);border-radius:8px;min-width:0}
+  input[type=checkbox]{width:auto;margin:0 6px 0 0;vertical-align:-2px}
+  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+  button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);
+    background:var(--card);color:var(--fg);padding:9px 14px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media (max-width:420px){ .grid{grid-template-columns:minmax(0,1fr)} }
+  .full{grid-column:1/-1}
+  .chk{display:flex;align-items:center;font-size:.85rem;color:var(--fg);margin:0}
+  .job{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px}
+  .job .ttl{font-size:.85rem;font-weight:600;margin:0 0 8px}
+  .hint{font-size:.78rem;color:var(--muted);margin:8px 0 0}
+  .result{margin-top:20px;border:1px solid var(--accent);background:var(--accent-soft);
+    border-radius:12px;padding:18px}
+  .big{font-size:1.8rem;font-weight:700;color:var(--accent);line-height:1.3;margin:2px 0 0;overflow-wrap:anywhere}
+  .sub2{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+  .checks{list-style:none;padding:0;margin:14px 0 0}
+  .checks li{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;margin-bottom:8px}
+  .checks .hd{font-size:.9rem;font-weight:600;margin:0}
+  .checks .dt{font-size:.82rem;color:var(--muted);margin:3px 0 0}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:5px;
+    padding:1px 7px;margin-right:7px;vertical-align:2px}
+  .tag.ok{background:var(--ok-soft);color:var(--ok)}
+  .tag.ng{background:var(--ng-soft);color:var(--ng)}
+  .tag.info{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+  .tablewrap{overflow-x:auto;margin-top:14px}
+  table{border-collapse:collapse;width:100%;font-size:.86rem;white-space:nowrap}
+  th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted);font-weight:600}
+  .cap{font-size:.85rem;font-weight:600;margin:18px 0 0}
+  .note{border-left:3px solid var(--accent);background:var(--accent-soft);
+    padding:14px 16px;border-radius:0 8px 8px 0;font-size:.88rem;margin:24px 0}
+  .law{background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:12px 14px;margin:14px 0;font-size:.86rem}
+  .law p{margin:0 0 6px;font-size:.86rem}
+  .law p:last-child{margin-bottom:0}
+  p,li{font-size:.94rem}
+  ul{padding-left:1.2em}
+  .src{font-size:.85rem;color:var(--muted)}
+  .src li{font-size:.85rem;overflow-wrap:anywhere}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;
+    color:var(--muted);font-size:.85rem}
+  footer a{color:var(--muted);margin-right:14px}
+  a{color:var(--accent)}
+  @media (max-width:400px){
+    .big{font-size:1.55rem}
+  }
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><a class="site" href="../../">← くらしの計算室</a></div></header>
+
+<main class="wrap">
+
+<h1>保育士の幼稚園教諭免許の特例（3年かつ4,320時間）の判定</h1>
+<p class="sub">
+  保育士資格を持つ人は、保育士などとして<strong>3年かつ4,320時間以上</strong>勤務すれば、大学で<strong>8単位</strong>を取るだけで幼稚園教諭免許状を受けられます（教育職員免許法施行規則 附則第10項）。
+  勤務先ごとの期間と実労働時間を入れると、<strong>満たしているか・あと何か月と何時間か・今の勤務を続けていつ届くか</strong>を出します。
+  保育士資格を取る前の期間と対象外の施設は数えません。幼保連携型認定こども園での2年かつ2,880時間で<strong>6単位</strong>に減るかも判定します。
+  特例の期限は<strong>2030年3月31日</strong>（申請もこの日まで）です。
+</p>
+
+<div class="card">
+  <div class="grid">
+    <div>
+      <label for="hoikushiDate">保育士資格を取った日（保育士証の登録年月日）</label>
+      <input id="hoikushiDate" type="date" value="">
+    </div>
+    <div>
+      <label for="asOf">基準日（ふつうは今日）</label>
+      <input id="asOf" type="date" value="">
+    </div>
+    <div>
+      <label for="degree">学士の学位（4年制大学の卒業など）</label>
+      <select id="degree">
+        <option value="none">無い（短大・専門学校など）→ 二種</option>
+        <option value="before" selected>ある（保育士資格より前か同じ日に得た）→ 一種</option>
+        <option value="after">ある（保育士資格の後に得た）→ 一種</option>
+      </select>
+    </div>
+    <div>
+      <label for="gakushiDate">学士の学位を得た日（後に得た場合）</label>
+      <input id="gakushiDate" type="date" value="">
+    </div>
+  </div>
+  <p class="hint">在職年数は「基礎資格を取得した後」の勤務だけを数えます。一種は学士と保育士資格の<strong>両方</strong>がそろった日から、二種は保育士資格を取った日からです。</p>
+
+  <div id="jobs"></div>
+  <p class="hint">休職した期間は数えないので、休職の前と後で行を分けてください（施行規則 第70条）。実労働時間は休憩を除いた時間です。合計が分からなければ「週あたり」を入れると見込みで計算します。</p>
+
+  <div class="actions">
+    <button type="button" data-preset="qa">文科省Q&amp;Aの例（3年）</button>
+    <button type="button" data-preset="part">パート（週3日・1日6時間）</button>
+    <button type="button" data-preset="yoho5">こども園で5年（6単位）</button>
+    <button type="button" data-preset="multi">転職して2か所</button>
+    <button type="button" data-preset="clear">すべて消す</button>
+  </div>
+</div>
+
+<div class="result" aria-live="polite">
+  <div id="kicker">特例の要件（3年かつ4,320時間）</div>
+  <p class="big" id="headline">—</p>
+  <p class="sub2" id="summary">保育士資格を取った日と、勤務先を入れてください。</p>
+
+  <div id="tables"></div>
+
+  <p class="cap" id="rowsCap">勤務先ごとの数え方</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>勤務先</th><th>数える期間</th><th>日数</th><th>実労働時間</th><th>備考</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <ul class="checks" id="checks"></ul>
+</div>
+
+<div class="note">
+  <strong>この結果は概算です。</strong>
+  国の法令（教育職員免許法・同施行規則）と文部科学省のQ&amp;Aにもとづいて、入力した期間と時間を数えた目安です。
+  免許状は<strong>都道府県教育委員会の教育職員検定</strong>で授与され、勤務先ごとの実務証明書（施設の設置者などが証明）で確かめられます。
+  <strong>在職年数の端数の日の数え方</strong>、<strong>同じ期間に2か所で働いた時間の扱い</strong>、<strong>勤務先が対象施設か</strong>（都道府県の対象施設一覧で決まります）は、法令とQ&amp;Aに書かれていないか、自治体ごとに決まります。
+  このツールは端数の日を年数に入れない（少なく数える）側で計算しています。
+  <strong>申請できるかの最終判断は、申請先の都道府県教育委員会や、勤務先の実務証明の担当などの専門家にご確認ください。</strong>
+</div>
+
+<h2>この計算の根拠</h2>
+
+<h3>3年かつ4,320時間・8単位（施行規則 附則第10項）</h3>
+<div class="law">
+  <p>免許法附則第十八項に規定する最低在職年数及び最低単位数として文部科学省令で定めるものは、次の表に定めるところによる。</p>
+  <p>幼稚園教諭　一種免許状　三（勤務時間の合計が四千三百二十時間以上の場合に限る。）　八／二種免許状　三（勤務時間の合計が四千三百二十時間以上の場合に限る。）　八</p>
+  <p>（教育職員免許法施行規則 附則第10項の表。第二欄が「基礎資格を取得した後、附則第八項に規定する職員として良好な成績で勤務した旨の実務証明責任者の証明を有することを必要とする最低在職年数」、第三欄が「前項に規定する機関において修得することを必要とする最低単位数」）</p>
+</div>
+<p>
+  年数と時間の<strong>両方</strong>が要ります。1日6時間を月20日なら 6×20×36か月＝4,320時間で、3年でちょうど届く計算です（週5日なら月20日より多いので、3年で届きます）。
+  週3日などの短い勤務では、3年が過ぎても時間が足りないことがあり、このツールはその場合に届く日を見込みで出します。
+  「勤務時間」は<strong>実労働時間</strong>です（文部科学省 Q&amp;A 3-5「「勤務時間」とは、実労働時間か。（答）そのとおりです。」）。
+</p>
+
+<h3>数えるのは基礎資格を取った後だけ（附則第7項・免許法 附則第18項）</h3>
+<div class="law">
+  <p>一　幼稚園教諭の一種免許状　学士の学位を有すること（学校教育法第百二条第二項の規定により大学院への入学を認められる場合を含む。）、かつ、児童福祉法（昭和二十二年法律第百六十四号）第十八条の六第一号に規定する指定保育士養成施設を卒業していること又は同法第十八条の八第一項に規定する保育士試験、地域限定保育士試験…若しくは国家戦略特別区域限定保育士試験…に合格していること。</p>
+  <p>二　幼稚園教諭の二種免許状　児童福祉法第十八条の六第一号に規定する指定保育士養成施設を卒業していること又は同法第十八条の八第一項に規定する保育士試験、地域限定保育士試験若しくは国家戦略特別区域限定保育士試験に合格していること。</p>
+  <p>（教育職員免許法施行規則 附則第7項）</p>
+</div>
+<p>
+  免許法 附則第18項は「当該基礎資格を取得した後」の在職年数としており、Q&amp;A 3-10 も「基礎資格である保育士資格を取得する前の在職年数は認められません」としています。
+  一種の基礎資格は学士<strong>かつ</strong>保育士なので、保育士資格の後に大学を卒業した人は、卒業の日から数えます（二種は保育士資格を取った日から）。
+  資格を取った日は、このツールでは保育士証の登録年月日で入れてもらいます（卒業・合格の日より遅く、少なく数える側です）。卒業・合格から登録までの勤務を数えられるかは教育委員会に確かめてください。
+</p>
+
+<h3>対象になる職員と施設（附則第8項）</h3>
+<div class="law">
+  <p>一　幼稚園（特別支援学校の幼稚部を含む。…）において専ら幼児の保育に従事する職員／二　幼保連携型認定こども園において園児の教育及び保育に従事する職員／三　次に掲げる施設の保育士（…）イ　児童福祉法第三十九条第一項に規定する保育所　ロ　児童福祉法第五十九条第一項に規定する施設のうち同法第三十九条第一項に規定する業務を目的とするものであつて…第三条第一項又は第三項の認定を受けたもの及び同条第十項の規定による公示がされたもの　ハ　イ及びロに掲げるものに準ずる施設として文部科学大臣が内閣総理大臣と協議して定めるもの</p>
+  <p>（教育職員免許法施行規則 附則第8項）</p>
+</div>
+<p>
+  ハの施設は、文部科学省のQ&amp;A 3-1・3-14 によると、小規模保育事業A型・B型、利用定員6人以上の事業所内保育事業、国・都道府県・市町村が設置する保育施設、へき地保育所、幼稚園併設型認可外保育施設、指導監督基準を満たす旨の証明書の交付を受けている認可外保育施設です（専ら一時預かり・宿泊を行う施設を除く）。
+  <strong>家庭的保育・居宅訪問型保育は対象外</strong>です（Q&amp;A 3-14）。幼稚園の勤務は、預かり保育の担当や学級担任の補助など「専ら幼児の保育に従事する」勤務に限られます（Q&amp;A 3-2）。
+  個々の施設が対象かは、都道府県が作る対象施設一覧で確かめます。
+</p>
+
+<h3>複数の勤務先の通算と休職（Q&amp;A 3-9・第70条）</h3>
+<div class="law">
+  <p>直近のものでなくとも可能です。また、複数の施設での勤務経験の通算も可能です。その場合、それぞれの施設における実務証明書が必要になります。（Q&amp;A 3-9）</p>
+  <p>免許法附則第四項、第五項、第九項及び第十八項の表の第三欄並びに改正法附則第五項の表の第三欄並びに附則第十項の表の第二欄に規定する在職年数の通算に関しては、第七十条の規定を準用する。（施行規則 附則第26項）</p>
+  <p>…に規定する在職年数には、休職の期間は通算しない。（施行規則 第70条）</p>
+</div>
+<p>
+  過去の勤務も、いくつかの勤務先の勤務も合わせて数えられます。休職の期間は在職年数に入りません。Q&amp;A 3-6 は「通常想定されないほどの欠勤が続いた場合や長期の休職期間については、在職年数として認められない」としています。
+</p>
+
+<h3>年数の数え方（このツールの方法）</h3>
+<p>
+  法令とQ&amp;Aは、在職年数の端数の日の数え方を定めていません。このツールは、勤務先の期間を資格を取った日で切り、同じ日に重なる期間は1回だけにまとめたうえで、まとまった期間ごとに<strong>開始日から暦で数えた満の月数</strong>を出して合計します。
+  たとえば4月1日から翌年3月31日までが12か月で、端数の日は年数に入れません。Q&amp;A 2-2 の「令和9年4月1日より認可保育所で保育士として勤務を開始し、令和12年3月31日まで勤務を続けた者については、本特例により免許状の授与を受けることができます」は36か月になり、この数え方と合います。
+  勤務先がいくつもあると端数の日が積み重なります。端数の日を30日で1か月として足せば36か月に届く場合は、<strong>「境界」</strong>と表示します（教育委員会の数え方しだいです）。
+</p>
+
+<h3>幼保連携型で2年かつ2,880時間なら6単位（備考四）</h3>
+<div class="law">
+  <p>四　幼稚園教諭の一種免許状又は二種免許状の授与を受けようとする者について、第二欄に定める最低在職年数に加え、幼保連携型認定こども園において園児の教育及び保育に従事する職員として良好な成績で勤務した旨の実務証明責任者の証明を有する在職年数が二年以上（勤務時間の合計が二千八百八十時間以上の場合に限る。）あるときは、第二号イ及びホに定める科目について、それぞれ一単位を修得したものとみなして、この表を適用する。</p>
+  <p>（教育職員免許法施行規則 附則第10項の表 備考四）</p>
+</div>
+<p>
+  3年かつ4,320時間に<strong>加えて</strong>、幼保連携型認定こども園の保育教諭等（主幹保育教諭・指導保育教諭・保育教諭・助保育教諭・講師）として2年かつ2,880時間あれば、8単位のうち2単位を修得したものとみなされ、6単位になります（Q&amp;A 1-2・3-4・4-1）。合わせると5年かつ7,200時間です。
+  このツールは、幼保連携型の期間のうち2年の側に充てる分を取り出しても、残りで3年かつ4,320時間を満たせるかを確かめます。幼保連携型の時間が月ごとに一様だとみなした見込みで、どの期間をどちらに充てるかは教育委員会が確認します。
+</p>
+
+<h3>期限は2030年3月31日（免許法 附則第18項・Q&amp;A 2-1・2-2）</h3>
+<div class="law">
+  <p>…認定こども園法一部改正法の施行の日から起算して十五年を経過するまでの間は、第六条第二項の規定にかかわらず、当該基礎資格を取得した後文部科学省令で定める職員として良好な成績で勤務した旨の実務証明責任者の証明を有することを必要とする最低在職年数及び当該基礎資格を取得した後大学その他の文部科学省令で定める機関において修得することを必要とする最低単位数として文部科学省令で定めるものによるものとする。（教育職員免許法 附則第18項）</p>
+  <p>特例期間は、就学前の子どもに関する教育、保育等の総合的な提供の推進に関する法律の一部を改正する法律（平成24年法律第66号）の施行の日（平成27年4月1日）から15年間が経過するまでですので、令和12年3月31日までとなります。（Q&amp;A 2-1）</p>
+  <p>15年の間に所要資格を得ていても15年経過後（令和12年4月1日以降）に授与を受けることはできませんので、授与の申請は特例の期限である令和12年3月31日までに行ってください。（Q&amp;A 2-2）</p>
+</div>
+<p>
+  期限は令和6年の法改正（令和6年法律第53号）で10年から15年に延びました。Q&amp;A 2-2 は、最終年度に申請するなら<strong>申請の半年前を目途に</strong>都道府県教育委員会へ相談するよう求めています。文部科学省は、年度末には個人からの申請を受け付けていない教育委員会も考えられるとして、要件を満たし次第すみやかに申請するよう呼びかけています。
+  単位は勤務を満たす前に取ったものも含められます（Q&amp;A 4-3）。
+</p>
+
+<h3>主幹保育教諭・指導保育教諭は2027年4月から両方が必要</h3>
+<div class="law">
+  <p>ただし、主幹保育教諭・指導保育教諭に係る特例措置の延長の期間は令和８年度末までとし、令和９年度以降は特例措置の対象外とすること。</p>
+  <p>（こども家庭庁成育局長・文部科学省総合教育政策局長・初等中等教育局長「地域の自主性及び自立性を高めるための改革の推進を図るための関係法律の整備に関する法律による就学前の子どもに関する教育、保育等の総合的な提供の推進に関する法律の一部を改正する法律及び教育職員免許法の改正について（通知）」令和6年6月19日 こ成基第117号・6文科教第630号）</p>
+</div>
+<p>
+  幼保連携型認定こども園の保育教諭等は、幼稚園教諭免許状と保育士資格の両方を持つのが原則で、特例として片方だけでもなれます。この特例は保育教諭・助保育教諭・講師は2030年3月31日まで、<strong>主幹保育教諭・指導保育教諭は2027年3月31日まで</strong>で、2027年4月1日からは両方が要ります。
+  幼保連携型の職員の配置は<a href="../nintei-kodomoen-staff-ratio/">認定こども園の職員配置基準の計算</a>で計算できます。
+</p>
+
+<h2>よくある質問</h2>
+
+<h3>パートやアルバイトの勤務も数えられますか</h3>
+<p>
+  法令は雇用の形で分けておらず、「良好な成績で勤務した旨の実務証明責任者の証明」がある勤務を数えます。短い時間の勤務は、年数は進んでも時間が貯まりにくいので、4,320時間に届く日が3年より後になります。
+  証明書に時間をどう書くかは教育委員会の様式によるので、勤務先に記録を確かめてください。
+</p>
+
+<h3>2か所で同時に働いていた期間は、どう数えますか</h3>
+<p>
+  在職年数は同じ日を2回数えないので、このツールは重なった期間を1回だけ数えます。時間は両方を足しています。同じ期間の時間を足してよいかはQ&amp;Aに書かれていないので、重なりがあると結果に注意を出します。
+</p>
+
+<h3>8単位はどこで取れますか</h3>
+<p>
+  特例の講座・科目を開く大学の一覧を文部科学省が公表しています。取る科目は、保育内容の指導法・教育の方法及び技術（2単位）、教職の意義及び教員の役割・職務内容（2単位）、教育に関する社会的・制度的・経営的事項（2単位）、教育課程の意義及び編成の方法（1単位）、幼児理解の理論及び方法（1単位）です（施行規則 附則第10項の表 備考二・Q&amp;A 4-1）。
+  6単位になる人は、このうち保育内容の指導法等と幼児理解がそれぞれ1単位ずつ修得したものとみなされます。
+</p>
+
+<h3>幼稚園教諭免許を持っていて、保育士資格を取りたい場合は</h3>
+<p>
+  逆向きにも、幼稚園等で3年以上かつ4,320時間以上勤務した人が指定保育士養成施設で8単位を取ると保育士資格を得られる特例があります。根拠は厚生労働省（現在はこども家庭庁）の通知で、このツールは扱っていません。こども家庭庁や都道府県の保育士担当の案内を確かめてください。
+</p>
+
+<h2>出典</h2>
+<ul class="src">
+  <li>教育職員免許法（昭和24年法律第147号）附則第13項・第18項
+    <a href="https://laws.e-gov.go.jp/law/324AC0000000147" rel="nofollow noopener" target="_blank">e-Gov 法令検索</a></li>
+  <li>教育職員免許法施行規則（昭和29年文部省令第26号）第70条・附則第7項・第8項・第10項・第26項
+    <a href="https://laws.e-gov.go.jp/law/329M50000080026" rel="nofollow noopener" target="_blank">e-Gov 法令検索</a></li>
+  <li>文部科学省「幼稚園教諭免許状授与の所要資格の特例に関するQ&amp;A」1-2・2-1・2-2・3-1・3-2・3-4〜3-6・3-9・3-10・3-13・3-14・4-1・4-3
+    <a href="https://www.mext.go.jp/a_menu/shotou/kyoin/1339608.htm" rel="nofollow noopener" target="_blank">文部科学省</a>・
+    「幼稚園教諭の普通免許状に係る所要資格の期限付き特例」
+    <a href="https://www.mext.go.jp/a_menu/shotou/kyoin/1339596.htm" rel="nofollow noopener" target="_blank">文部科学省</a></li>
+  <li>こども家庭庁・文部科学省「…就学前の子どもに関する教育、保育等の総合的な提供の推進に関する法律の一部を改正する法律及び教育職員免許法の改正について（通知）」令和6年6月19日 こ成基第117号・6文科教第630号
+    <a href="https://www.mext.go.jp/content/20240621-mxt_kyoikujinzai01-000030448_05.pdf" rel="nofollow noopener" target="_blank">PDF</a></li>
+  <li>条文は e-Gov 法令API で取得した現行版（教育職員免許法は2026年4月1日施行の版、施行規則は2026年10月1日施行の版）を逐語で確認し、どちらも未施行の版が無いことを確かめています。
+    導出は<a href="./calc.js">計算コード</a>のコメントに、境界値の検証は<a href="./calc.test.mjs">テスト</a>に残してあります</li>
+</ul>
+<p class="src">最終確認日: 2026年11月30日</p>
+
+</main>
+
+<footer class="wrap">
+  <a href="../../">トップ</a>
+  <a href="../../privacy.html">プライバシーポリシー</a>
+  <a href="../../contact.html">お問い合わせ</a>
+  <p>&copy; 2026 くらしの計算室</p>
+</footer>
+
+<script type="module">
+import {
+  calculate, FACILITIES, MIN_MONTHS, MIN_MINUTES, YOHO_MONTHS, YOHO_MINUTES, UNITS,
+  formatTenure, formatHours, formatDate,
+} from "./calc.js";
+
+const JOBS = 5;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const jp = (n) => { const [y, m, d] = formatDate(n).split("-").map(Number); return `${y}年${m}月${d}日`; };
+const todayJst = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+
+const options = Object.entries(FACILITIES).map(([k, v]) =>
+  `<option value="${k}">${esc(v.label)}${v.eligible ? "" : "（対象外）"}</option>`).join("");
+$("jobs").innerHTML = Array.from({ length: JOBS }, (_, i) => `
+  <div class="job">
+    <p class="ttl">勤務先${i + 1}</p>
+    <div class="grid">
+      <div class="full"><label for="type${i}">施設と職</label><select id="type${i}">${options}</select></div>
+      <div class="full" id="kyoyuBox${i}"><label class="chk"><input id="kyoyu${i}" type="checkbox">保育教諭等（主幹・指導保育教諭、保育教諭、助保育教諭、講師）として勤務</label></div>
+      <div><label for="start${i}">勤務を始めた日</label><input id="start${i}" type="date"></div>
+      <div><label for="end${i}">勤務を終えた日</label><input id="end${i}" type="date"></div>
+      <div class="full"><label class="chk"><input id="ongoing${i}" type="checkbox">今も勤務中（基準日まで数え、この先の見込みも出す）</label></div>
+      <div><label for="total${i}">実労働時間の合計（時間・分かれば）</label><input id="total${i}" type="number" inputmode="decimal" min="0" max="200000" step="0.5" placeholder="例: 1440"></div>
+      <div><label for="weekly${i}">週あたりの実労働時間（時間）</label><input id="weekly${i}" type="number" inputmode="decimal" min="0" max="168" step="0.5" placeholder="例: 30"></div>
+    </div>
+  </div>`).join("");
+for (let i = 0; i < JOBS; i++) $(`type${i}`).value = "hoikusho";
+
+const PRESETS = {
+  qa: { asOf: "2030-03-31", hoikushi: "2027-03-20", degree: "before", gakushi: "",
+    jobs: [{ type: "hoikusho", start: "2027-04-01", end: "2030-03-31", weekly: "30" }] },
+  part: { asOf: "today", hoikushi: "2024-03-20", degree: "none", gakushi: "",
+    jobs: [{ type: "hoikusho", start: "2024-04-01", ongoing: true, weekly: "18" }] },
+  yoho5: { asOf: "2026-03-31", hoikushi: "2021-03-20", degree: "before", gakushi: "",
+    jobs: [{ type: "yoho", kyoyu: true, start: "2021-04-01", end: "2026-03-31", weekly: "30" }] },
+  multi: { asOf: "today", hoikushi: "2022-03-25", degree: "after", gakushi: "2024-03-20",
+    jobs: [
+      { type: "hoikusho", start: "2022-04-01", end: "2024-08-31", total: "2900" },
+      { type: "yoho", kyoyu: true, start: "2024-10-01", ongoing: true, weekly: "35" },
+    ] },
+  clear: { asOf: "today", hoikushi: "", degree: "before", gakushi: "", jobs: [] },
+};
+
+function readInput() {
+  return {
+    asOf: $("asOf").value,
+    hoikushiDate: $("hoikushiDate").value,
+    degree: $("degree").value,
+    gakushiDate: $("gakushiDate").value,
+    rows: Array.from({ length: JOBS }, (_, i) => ({
+      type: $(`type${i}`).value,
+      kyoyu: $(`kyoyu${i}`).checked,
+      start: $(`start${i}`).value,
+      end: $(`ongoing${i}`).checked ? "" : $(`end${i}`).value,
+      ongoing: $(`ongoing${i}`).checked,
+      totalHours: $(`total${i}`).value,
+      weeklyHours: $(`weekly${i}`).value,
+    })),
+  };
+}
+
+function statusText(r) {
+  if (r.main === "met") return "満たしています";
+  if (r.main === "boundary") return "境界（端数の日の数え方しだい）";
+  const parts = [];
+  if (r.shortMonths) parts.push(`${r.shortMonths}か月`);
+  if (r.shortMinutes) parts.push(formatHours(Math.ceil(r.shortMinutes / 60) * 60));
+  return `あと ${parts.join("・")}`;
+}
+
+function render() {
+  for (let i = 0; i < JOBS; i++) {
+    $(`kyoyuBox${i}`).style.display = $(`type${i}`).value === "yoho" ? "" : "none";
+    $(`end${i}`).disabled = $(`ongoing${i}`).checked;
+  }
+  $("gakushiDate").disabled = $("degree").value !== "after";
+
+  const res = calculate(readInput());
+  if (!res.ok) {
+    $("headline").textContent = "—";
+    $("summary").textContent = res.errors[0];
+    $("tables").innerHTML = "";
+    $("rows").innerHTML = "";
+    $("checks").innerHTML = "";
+    return;
+  }
+
+  const L = res.licenses[0];
+  const r = L.result;
+  $("kicker").textContent = `幼稚園教諭${L.kind}免許状の特例の要件（3年かつ4,320時間）`;
+  $("headline").textContent = statusText(r);
+  $("summary").textContent =
+    `${jp(L.basis)}から数えて、在職 ${formatTenure(r.months, r.days)}・実労働 ${formatHours(r.minutes)}（必要 3年0か月・${formatHours(MIN_MINUTES)}）。` +
+    (L.projection && L.projection.main ? ` 今の勤務を続けると ${jp(L.projection.main)} に届く見込みです。` : "") +
+    (r.main === "met" ? ` 大学で取る単位は ${r.six === "met" ? UNITS.reduced : UNITS.base}単位です${r.six === "met" ? "（見込み）" : ""}。` : "");
+
+  $("tables").innerHTML = res.licenses.map((l) => {
+    const x = l.result;
+    return `<p class="cap">${esc(l.kind)}免許状（${jp(l.basis)}から数える）</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>要件</th><th>数えた値</th><th>必要</th><th>判定</th></tr></thead>
+        <tbody>
+          <tr><td>在職年数</td><td>${formatTenure(x.months, x.days)}</td><td>3年0か月</td><td>${x.monthsOk ? "満たす" : x.monthsBoundary ? "境界" : `あと${x.shortMonths}か月`}</td></tr>
+          <tr><td>勤務時間（実労働）</td><td>${formatHours(x.minutes)}</td><td>${formatHours(MIN_MINUTES)}</td><td>${x.hoursOk ? "満たす" : `あと${formatHours(Math.ceil(x.shortMinutes / 60) * 60)}`}</td></tr>
+          <tr><td>うち幼保連携型の保育教諭等</td><td>${formatTenure(x.yohoMonths, x.yohoDays)}・${formatHours(x.yohoMinutes)}</td><td>2年0か月・${formatHours(YOHO_MINUTES)}</td><td>${x.six === "met" ? "6単位（見込み）" : "8単位"}</td></tr>
+        </tbody>
+      </table></div>`;
+  }).join("");
+
+  const first = res.licenses[res.licenses.length - 1];
+  $("rowsCap").textContent = res.licenses.length > 1 ? "勤務先ごとの数え方（二種の数え始めで表示）" : "勤務先ごとの数え方";
+  $("rows").innerHTML = res.rows.map((row, i) => {
+    const f = FACILITIES[row.type];
+    const c = first.result.counted[i];
+    const name = `${row.n}. ${f.label}${row.kyoyu ? "（保育教諭等）" : ""}`;
+    if (!c) return `<tr><td>${esc(name)}</td><td>—</td><td>0</td><td>0</td><td>対象外</td></tr>`;
+    const notes = [];
+    if (c.days === 0) notes.push("資格を取る前");
+    else if (c.clipped) notes.push("資格を取る前を除いた");
+    if (c.prorated) notes.push("時間を日数で按分");
+    if (row.totalMinutes === null) notes.push("週あたりから見込み");
+    if (row.ongoing) notes.push("勤務中");
+    const span = c.days ? `${formatDate(c.start)}〜${formatDate(c.end)}` : "—";
+    return `<tr><td>${esc(name)}</td><td>${span}</td><td>${c.days}</td><td>${formatHours(c.minutes)}</td><td>${esc(notes.join("・") || "—")}</td></tr>`;
+  }).join("");
+
+  const checks = [];
+  if (r.main === "met") {
+    checks.push({ s: "ok", t: `在職年数・勤務時間とも満たしています（${L.kind}）`,
+      d: "教育委員会に申請するには、勤務先ごとの実務証明書と、大学で修得した単位の学力に関する証明書が要ります（Q&A 2-5・3-9）。" });
+  } else if (r.main === "boundary") {
+    checks.push({ s: "ng", t: `満の月数では ${r.months}か月で、端数の${r.days}日を30日で1か月として足すと36か月に届きます`,
+      d: "端数の日の数え方は法令にもQ&Aにも書かれていません。申請先の教育委員会の実務証明書の様式で確かめてください。" });
+  } else {
+    checks.push({ s: "ng", t: `まだ届いていません（あと ${r.shortMonths ? `${r.shortMonths}か月` : ""}${r.shortMonths && r.shortMinutes ? "・" : ""}${r.shortMinutes ? formatHours(Math.ceil(r.shortMinutes / 60) * 60) : ""}）`,
+      d: r.monthsOk ? "年数は足りていますが、実労働時間が足りません。年数と時間の両方が要ります（附則第10項の表）。"
+        : r.hoursOk ? "時間は足りていますが、在職年数が足りません。" : "年数と時間の両方が足りません。" });
+  }
+  if (L.projection && L.projection.main !== undefined) {
+    const p = L.projection.main;
+    if (p === null) checks.push({ s: "ng", t: "今の勤務のままでは20年以内に届きません", d: "週あたりの時間を確かめてください。" });
+    else if (p > res.deadline) checks.push({ s: "ng", t: `届く見込みの ${jp(p)} は、特例の期限（${jp(res.deadline)}）の後です`,
+      d: "期限の後は、この特例で免許状を受けられません（Q&A 2-2）。勤務時間を増やすか、通常の方法（大学の教職課程・教員資格認定試験）を検討してください。" });
+    else checks.push({ s: p > res.consultBefore ? "ng" : "info", t: `今の勤務を続けると ${jp(p)} に届く見込みです（期限 ${jp(res.deadline)}）`,
+      d: p > res.consultBefore ? "期限の直前です。Q&A 2-2 は、最終年度に申請するなら申請の半年前を目途に都道府県教育委員会へ相談するよう求めています。"
+        : "勤務中の行の週あたりの時間（無ければこれまでの平均）が続くとした見込みです。" });
+  }
+  if (r.six === "met") {
+    checks.push({ s: "ok", t: "幼保連携型の2年かつ2,880時間で、6単位になる見込みです",
+      d: "3年かつ4,320時間に加えて、幼保連携型の保育教諭等の期間から2年かつ2,880時間を取り出せます（附則第10項の表 備考四）。どの期間をどちらに充てるかは教育委員会が確認します。" });
+  } else if (r.six === "allocation") {
+    checks.push({ s: "ng", t: "合計は5年かつ7,200時間ありますが、6単位の条件に届かない見込みです",
+      d: "幼保連携型の期間の時間が少なく、2年かつ2,880時間を取り出すと、残りで3年かつ4,320時間を満たせません（幼保連携型の時間が月ごとに一様とみなした判定です）。" });
+  } else if (r.yohoMonths || r.yohoMinutes) {
+    checks.push({ s: "info", t: `6単位には、幼保連携型の保育教諭等として2年かつ2,880時間が、3年かつ4,320時間とは別に要ります`,
+      d: `今は幼保連携型の保育教諭等が ${formatTenure(r.yohoMonths, r.yohoDays)}・${formatHours(r.yohoMinutes)}、全体で ${formatTenure(r.months, r.days)}・${formatHours(r.minutes)} です（合わせて5年かつ7,200時間が目安）。` +
+        (L.projection && L.projection.six ? ` 今の勤務を続けると ${jp(L.projection.six)} に届く見込みです。` : "") });
+  }
+  if (res.licenses.length > 1) {
+    checks.push({ s: "info", t: "一種と二種で数え始めが違います",
+      d: `一種は学士と保育士資格がそろった ${jp(res.licenses[0].basis)} から、二種は保育士資格を取った ${jp(res.licenses[1].basis)} から数えます（附則第7項）。二種の要件を先に満たすことがあります。` });
+  }
+  if (r.overlap) {
+    checks.push({ s: "ng", t: "同じ期間に2か所以上で勤務した日があります",
+      d: "在職年数は重なった日を1回だけ数え、時間は両方を足しています。同じ期間の時間を足してよいかは、教育委員会に確かめてください。" });
+  }
+  for (const x of res.ineligible) {
+    checks.push({ s: "ng", t: `勤務先${x.n}（${x.label}）は数えていません`, d: x.reason });
+  }
+  if (res.rows.some((row, i) => first.result.counted[i] && first.result.counted[i].clipped)) {
+    checks.push({ s: "info", t: "資格を取る前の期間を除いて数えています",
+      d: "基礎資格を取得する前の在職年数は認められません（免許法 附則第18項・Q&A 3-10）。合計時間を入れた行は、日数の割合で按分しています。" });
+  }
+  if (res.estimated) {
+    checks.push({ s: "info", t: "週あたりの時間から見込んだ行があります",
+      d: "週あたりの時間×日数÷7（切り捨て）で数えています。実務証明書には勤務先の記録の実労働時間が書かれるので、記録で確かめてください。" });
+  }
+  if (res.afterDeadline) {
+    checks.push({ s: "ng", t: `特例の期限（${jp(res.deadline)}）を過ぎています`, d: "令和12年4月1日以降は、この特例で免許状を受けられません（Q&A 2-2）。" });
+  } else {
+    const left = res.deadline - res.asOf;
+    checks.push({ s: "info", t: `特例の期限は ${jp(res.deadline)}（基準日からあと${left}日）`,
+      d: "授与の申請もこの日までです。年度末には個人からの申請を受け付けていない教育委員会も考えられるとして、文部科学省は要件を満たし次第すみやかな申請と早めの相談を求めています。" });
+  }
+  if (res.asOf <= res.kanjiShidoUntil) {
+    checks.push({ s: "info", t: `主幹保育教諭・指導保育教諭は ${jp(res.kanjiShidoUntil + 1)} から幼稚園教諭免許と保育士資格の両方が必要です`,
+      d: "片方だけで保育教諭等になれる特例は、保育教諭・助保育教諭・講師は2030年3月31日まで、主幹・指導保育教諭は2027年3月31日までです（令和6年6月19日の通知）。" });
+  }
+  $("checks").innerHTML = checks.map((x) =>
+    `<li><p class="hd"><span class="tag ${x.s}">${{ ok: "満たす", ng: "要確認", info: "参考" }[x.s]}</span>${esc(x.t)}</p>` +
+    `<p class="dt">${esc(x.d)}</p></li>`).join("");
+}
+
+function applyPreset(p) {
+  $("asOf").value = p.asOf === "today" ? todayJst() : p.asOf;
+  $("hoikushiDate").value = p.hoikushi;
+  $("degree").value = p.degree;
+  $("gakushiDate").value = p.gakushi;
+  for (let i = 0; i < JOBS; i++) {
+    const j = p.jobs[i] || {};
+    $(`type${i}`).value = j.type || "hoikusho";
+    $(`kyoyu${i}`).checked = !!j.kyoyu;
+    $(`start${i}`).value = j.start || "";
+    $(`end${i}`).value = j.end || "";
+    $(`ongoing${i}`).checked = !!j.ongoing;
+    $(`total${i}`).value = j.total || "";
+    $(`weekly${i}`).value = j.weekly || "";
+  }
+  render();
+}
+
+for (const el of document.querySelectorAll(".card input, .card select")) {
+  el.addEventListener("input", render);
+  el.addEventListener("change", render);
+}
+for (const btn of document.querySelectorAll("[data-preset]")) {
+  btn.addEventListener("click", () => applyPreset(PRESETS[btn.dataset.preset]));
+}
+applyPreset(PRESETS.qa);
+</script>
+
+</body>
+</html>

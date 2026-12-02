@@ -184,6 +184,8 @@ export default function cases() {
   t.push(eq("配置を入れなければ判定しない", est(50).staff, null));
   t.push(eq("parseCount/parseTenths/parseHours の境", [parseCount("0"), parseCount("3001"), parseTenths("0.1"), parseTenths("1."), parseHours("22.5"), parseHours("20.001")], [0, null, 1, null, 1350, null]));
   t.push(eq("fmtUsers: 割り切れる値は余計な0を付けない", [fmtUsers(524, 10), fmtUsers(400, 10), fmtUsers(1570, 30)], ["52.4", "40", "52.33…"]));
+  t.push(eq("fmtUsers: 小数第2位までは切り捨て（157.1÷3＝52.366… → 52.36…）", fmtUsers(1571, 30), "52.36…"));
+  t.push(eq("配置の常勤換算の表示は小数第2位以下を切り捨て（常勤1＋21時間＝1.525 → 1.5）", tk(["21"]).totalTenthsFloor, 15));
 
   // ── (10) 本文 ─────────────────────────
   const html = readFileSync(new URL("./index.html", import.meta.url), "utf8");

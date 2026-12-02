@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サービス提供責任者の必要数 計算 — 訪問介護の前3月の平均・常勤換算・50人の特例</title>
+<meta name="description" content="訪問介護の前3か月の実利用者数を入れると、基準省令 第5条（利用者40人又はその端数ごとに1人）と厚生労働省の通知（老企第25号）で、サービス提供責任者の必要数・常勤換算の員数（小数第1位切り上げ）・常勤の人数を出します。50人ごとの特例（別表二）と、非常勤の2分の1の要件つきの配置の判定にも対応。">
+<link rel="canonical" href="https://keisanshitsu.github.io/tools/houmon-kaigo-saseki/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="くらしの計算室">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="サービス提供責任者の必要数 計算 — 訪問介護の前3月の平均・常勤換算・50人の特例">
+<meta property="og:description" content="前3か月の利用者数から、訪問介護のサービス提供責任者の必要数・常勤換算の員数・常勤の人数を計算。通院等乗降介助の0.1人、50人ごとの特例、非常勤の配置の判定にも対応します。">
+<meta property="og:url" content="https://keisanshitsu.github.io/tools/houmon-kaigo-saseki/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "訪問介護のサービス提供責任者の必要数の計算",
+  "description": "前3か月の実利用者数から、指定居宅サービス等の事業の人員、設備及び運営に関する基準 第5条と厚生労働省の通知（老企第25号）の取扱いで、サービス提供責任者の必要数・常勤換算方法による員数・常勤のサービス提供責任者の数を計算します。",
+  "url": "https://keisanshitsu.github.io/tools/houmon-kaigo-saseki/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "くらしの計算室",
+    "url": "https://keisanshitsu.github.io/"
+  }
+}
+</script>
+<style>
+  :root{
+    --bg:#fbfbfa; --fg:#1c1b19; --muted:#6b6862;
+    --line:#e5e2dc; --card:#fff; --accent:#0f6cbd; --accent-soft:#eef5fc;
+    --ok:#1f7a45; --ok-soft:#eaf6ef; --ng:#b3261e; --ng-soft:#fdeeed;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#17181a; --fg:#e9e8e5; --muted:#a3a09a;
+           --line:#2e3033; --card:#1f2123; --accent:#6cb6f5; --accent-soft:#1b2733;
+           --ok:#5fd08a; --ok-soft:#16261d; --ng:#ff8a80; --ng-soft:#2a1a19; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.75;-webkit-text-size-adjust:100%}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  header{border-bottom:1px solid var(--line);padding:16px 0}
+  .site{font-size:.85rem;color:var(--muted);text-decoration:none}
+  h1{font-size:1.35rem;margin:28px 0 6px;line-height:1.5}
+  .sub{color:var(--muted);font-size:.92rem;margin:0 0 28px}
+  h2{font-size:1.05rem;margin:36px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+  h3{font-size:.95rem;margin:22px 0 6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:3px}
+  input,select{width:100%;padding:9px 10px;font-size:1rem;color:var(--fg);
+    background:var(--bg);border:1px solid var(--line);border-radius:8px}
+  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+  button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);
+    background:var(--card);color:var(--fg);padding:9px 14px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;margin:14px 0 0;min-width:0}
+  legend{font-size:.85rem;font-weight:600;padding:0 4px}
+  .grp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .grp3 label{min-height:2.6em}
+  .chk{display:flex;gap:8px;align-items:flex-start;font-size:.86rem;color:var(--fg);margin:6px 0 0}
+  .chk input{width:auto;margin:5px 0 0;flex:none}
+  .hint{font-size:.78rem;color:var(--muted);margin:8px 0 0}
+  .result{margin-top:20px;border:1px solid var(--accent);background:var(--accent-soft);
+    border-radius:12px;padding:18px}
+  .big{font-size:2rem;font-weight:700;color:var(--accent);line-height:1.2;margin:2px 0 0}
+  .big small{font-size:1rem;font-weight:600;margin-left:2px}
+  .sub2{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+  .checks{list-style:none;padding:0;margin:14px 0 0}
+  .checks li{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;margin-bottom:8px}
+  .checks .hd{font-size:.9rem;font-weight:600;margin:0}
+  .checks .dt{font-size:.82rem;color:var(--muted);margin:3px 0 0}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:5px;
+    padding:1px 7px;margin-right:7px;vertical-align:2px}
+  .tag.ok{background:var(--ok-soft);color:var(--ok)}
+  .tag.ng{background:var(--ng-soft);color:var(--ng)}
+  .tag.info{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+  .tablewrap{overflow-x:auto;margin-top:14px}
+  table{border-collapse:collapse;width:100%;font-size:.86rem;white-space:nowrap}
+  th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted);font-weight:600}
+  .cap{font-size:.85rem;font-weight:600;margin:18px 0 0}
+  .note{border-left:3px solid var(--accent);background:var(--accent-soft);
+    padding:14px 16px;border-radius:0 8px 8px 0;font-size:.88rem;margin:24px 0}
+  .law{background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:12px 14px;margin:14px 0;font-size:.86rem}
+  .law p{margin:0 0 6px;font-size:.86rem}
+  .law p:last-child{margin-bottom:0}
+  .formula{background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:10px 14px;margin:12px 0;font-size:.9rem;overflow-x:auto;white-space:nowrap}
+  p,li{font-size:.94rem}
+  ul{padding-left:1.2em}
+  .src{font-size:.85rem;color:var(--muted)}
+  .src li{font-size:.85rem;overflow-wrap:anywhere}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;
+    color:var(--muted);font-size:.85rem}
+  footer a{color:var(--muted);margin-right:14px}
+  a{color:var(--accent)}
+  @media (max-width:400px){
+    .big{font-size:1.7rem}
+  }
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><a class="site" href="../../">← くらしの計算室</a></div></header>
+
+<main class="wrap">
+
+<h1>訪問介護のサービス提供責任者の必要数の計算</h1>
+<p class="sub">
+  前3か月の実利用者数を入れると、<strong>指定居宅サービス等の事業の人員、設備及び運営に関する基準 第5条</strong>と厚生労働省の通知の取扱いで、
+  <strong>サービス提供責任者の必要数</strong>、<strong>常勤換算方法による員数</strong>（小数第1位に切り上げ）と、そのうち<strong>常勤で置く人数</strong>を出します。
+  利用者40人又はその端数ごとに1人。通院等乗降介助だけの利用者は0.1人、要件を満たす事業所の50人ごとの特例、非常勤のサービス提供責任者を入れた配置の判定にも対応します。
+</p>
+
+<div class="card">
+  <div class="opts">
+    <div>
+      <label for="mode">利用者の数の出し方</label>
+      <select id="mode">
+        <option value="avg">前3か月の実利用者数の平均（第5条第3項）</option>
+        <option value="new">新規に指定を受ける（推定数）</option>
+      </select>
+    </div>
+    <div id="estWrap">
+      <label for="estimate">推定数（人・小数第1位まで）</label>
+      <input id="estimate" type="number" inputmode="decimal" min="0" max="3000" step="0.1" value="">
+    </div>
+  </div>
+
+  <div id="monthsWrap">
+    <fieldset>
+      <legend>1か月目（3か月前）</legend>
+      <div class="grp3">
+        <div><label for="m1care">要介護者（人）</label><input id="m1care" type="number" inputmode="numeric" min="0" max="3000" step="1" value=""></div>
+        <div><label for="m1yobo">相当サービスの利用者（人）</label><input id="m1yobo" type="number" inputmode="numeric" min="0" max="3000" step="1" value=""></div>
+        <div><label for="m1tsuin">通院等乗降介助のみ（人）</label><input id="m1tsuin" type="number" inputmode="numeric" min="0" max="3000" step="1" value=""></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>2か月目（2か月前）</legend>
+      <div class="grp3">
+        <div><label for="m2care">要介護者（人）</label><input id="m2care" type="number" inputmode="numeric" min="0" max="3000" step="1" value=""></div>
+        <div><label for="m2yobo">相当サービスの利用者（人）</label><input id="m2yobo" type="number" inputmode="numeric" min="0" max="3000" step="1" value=""></div>
+        <div><label for="m2tsuin">通院等乗降介助のみ（人）</label><input id="m2tsuin" type="number" inputmode="numeric" min="0" max="3000" step="1" value=""></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>3か月目（前月）</legend>
+      <div class="grp3">
+        <div><label for="m3care">要介護者（人）</label><input id="m3care" type="number" inputmode="numeric" min="0" max="3000" step="1" value=""></div>
+        <div><label for="m3yobo">相当サービスの利用者（人）</label><input id="m3yobo" type="number" inputmode="numeric" min="0" max="3000" step="1" value=""></div>
+        <div><label for="m3tsuin">通院等乗降介助のみ（人）</label><input id="m3tsuin" type="number" inputmode="numeric" min="0" max="3000" step="1" value=""></div>
+      </div>
+    </fieldset>
+    <p class="hint">
+      暦月ごとの実利用者の数（その月に1回でも利用した人の数）です。「要介護者」には通院等乗降介助だけを利用した人を含めず、右の欄に分けて入れます（0.1人で数えます）。
+      「相当サービス」は、総合事業の介護予防訪問介護相当サービスの指定も受けて同じ事業所で一体的に運営しているときの、その利用者です（緩和した基準の訪問型サービスAなどの利用者は数えません）。
+    </p>
+  </div>
+
+  <fieldset>
+    <legend>50人ごとの特例（第5条第5項）— 3つすべてに当てはまるとき</legend>
+    <label class="chk"><input id="r1" type="checkbox"><span>常勤のサービス提供責任者を3人以上配置している</span></label>
+    <label class="chk"><input id="r2" type="checkbox"><span>サービス提供責任者の業務に主として従事する者（訪問介護員として行ったサービス提供時間が1月あたり30時間以内の人）を1人以上配置している</span></label>
+    <label class="chk"><input id="r3" type="checkbox"><span>サービス提供責任者の業務が効率的に行われている（業務支援ソフトでのシフト管理、タブレット等での情報共有、主担当・副担当の体制など）</span></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>いまの配置（任意・入れると足りるかを判定）</legend>
+    <div class="opts">
+      <div><label for="fulltime">常勤のサービス提供責任者（人）</label><input id="fulltime" type="number" inputmode="numeric" min="0" max="100" step="1" value=""></div>
+      <div><label for="base">常勤の訪問介護員等が週に勤務すべき時間数</label><input id="base" type="number" inputmode="decimal" min="0" max="60" step="0.5" value="" placeholder="例: 40"></div>
+    </div>
+    <p class="hint">非常勤のサービス提供責任者の週の勤務時間（時間）</p>
+    <div class="grp3">
+      <div><label for="p1">1人目</label><input id="p1" type="number" inputmode="decimal" min="0" max="60" step="0.5" value=""></div>
+      <div><label for="p2">2人目</label><input id="p2" type="number" inputmode="decimal" min="0" max="60" step="0.5" value=""></div>
+      <div><label for="p3">3人目</label><input id="p3" type="number" inputmode="decimal" min="0" max="60" step="0.5" value=""></div>
+    </div>
+  </fieldset>
+  <div class="actions">
+    <button type="button" data-preset="tokyo">東京都の資料の例（3か月）</button>
+    <button type="button" data-preset="relaxed">50人ごとの特例（約250人）</button>
+    <button type="button" data-preset="new">新規指定（推定45人）</button>
+    <button type="button" data-preset="clear">すべて消す</button>
+  </div>
+</div>
+
+<div class="result" aria-live="polite">
+  <div id="headLabel">サービス提供責任者の必要数（常勤換算しない場合）</div>
+  <p class="big" id="headline">— <small>人</small></p>
+  <p class="sub2" id="summary">前3か月の利用者の数を入力してください。</p>
+
+  <p class="cap">必要数の比較</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>数え方</th><th>常勤換算しない</th><th>常勤換算する</th><th>うち常勤</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <p class="cap" id="monthsCap">利用者の数</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>月</th><th>要介護者</th><th>相当サービス</th><th>通院等のみ</th><th>月の利用者数</th></tr></thead>
+      <tbody id="mrows"></tbody>
+    </table>
+  </div>
+
+  <ul class="checks" id="checks"></ul>
+</div>
+
+<div class="note">
+  <strong>この結果は概算です。</strong>
+  国の厚生労働省令の条文と、厚生労働省の解釈通知（老企第25号）・標準様式の取扱いによる人数です。
+  実際の基準は、省令に従って<strong>都道府県・市町村の条例</strong>で定められています。
+  サービス提供責任者になれる資格（介護福祉士・実務者研修修了者など）、訪問介護員等の常勤換算2.5人以上（第5条第1項）、兼務・育児や介護のための短時間勤務の扱いは、このツールでは判定しません。
+  通所介護は<a href="../day-service-staff-ratio/">デイサービスの人員配置基準の計算</a>、入所の施設は<a href="../care-staff-ratio/">介護施設の人員配置基準の計算</a>で計算できます。
+  <strong>実際の配置が基準を満たすかは、指定権者（都道府県・市町村の介護保険担当課）や社会保険労務士などの専門家にご確認ください。</strong>
+</div>
+
+<h2>この計算の根拠</h2>
+
+<h3>40人又はその端数ごとに1人（第5条第2項）</h3>
+<div class="law">
+  <p>２　指定訪問介護事業者は、指定訪問介護事業所ごとに、常勤の訪問介護員等のうち、利用者（…）の数が四十又はその端数を増すごとに一人以上の者をサービス提供責任者としなければならない。この場合において、当該サービス提供責任者の員数については、利用者の数に応じて常勤換算方法によることができる。</p>
+  <p>（指定居宅サービス等の事業の人員、設備及び運営に関する基準 第5条第2項。利用者の括弧書きは、介護予防訪問介護に相当する第一号訪問事業の指定も受けて同じ事業所で一体的に運営しているときは、その利用者も含める、という意味です）</p>
+</div>
+<p>
+  「端数を増すごとに」なので、40人までは1人、40人を少しでも超えれば2人、80人を超えれば3人です（利用者40.1人でも2人）。
+  これは<strong>最小限の員数</strong>で、1人が担当する利用者の上限ではない、と通知は書いています。
+</p>
+
+<h3>利用者の数は前3月の平均（第5条第3項・通知）</h3>
+<div class="law">
+  <p>３　前項の利用者の数は、前三月の平均値とする。ただし、新規に指定を受ける場合は、推定数による。</p>
+  <p>ロ　利用者の数については、前３月の平均値を用いる。この場合、前３月の平均値は、暦月ごとの実利用者の数を合算し、３で除して得た数とする。なお、新たに事業を開始し、又は再開した事業所においては、適切な方法により利用者の数を推定するものとする。</p>
+  <p>ハ　当該指定訪問介護事業所が提供する指定訪問介護のうち、通院等乗降介助に該当するもののみを利用した者の当該月における利用者の数については、0.1人として計算すること。</p>
+  <p>（厚生労働省「指定居宅サービス等及び指定介護予防サービス等に関する基準について」平成11年9月17日 老企第25号 第三の一の1(2)①）</p>
+</div>
+<p>
+  平均は割り切れないことがありますが、このツールは<strong>丸めずに</strong>比べます（52.333…人のまま40で割ります）。
+</p>
+
+<h3>常勤換算方法による員数（通知②イ・ロ）</h3>
+<div class="formula">常勤換算の員数 ＝ 利用者の数 ÷ 40（小数第1位に切り上げ）　／　うち常勤 ＝ 40人超200人以下：員数 − 1、200人超：員数 × 2 ÷ 3（一の位に切り上げ）</div>
+<div class="law">
+  <p>②　利用者の数に応じて常勤換算方法によることができることとされたが、その具体的取扱は次のとおりとする。なお、サービス提供責任者として配置することができる非常勤職員については、当該事業所における勤務時間が、当該事業所において定められている常勤の訪問介護員等が勤務すべき時間数（32時間を下回る場合は32時間を基本とする。）の２分の１以上に達している者でなければならない。</p>
+  <p>イ　利用者の数が40人を超える事業所については、常勤換算方法とすることができる。この場合において、配置すべきサービス提供責任者の員数は、利用者の数を40で除して得られた数（小数第１位に切り上げた数）以上とする。</p>
+  <p>ロ　イに基づき、常勤換算方法とする事業所については、以下に掲げる員数以上の常勤のサービス提供責任者を配置するものとする。ａ　利用者の数が40人超200人以下の事業所　常勤換算方法としない場合に必要となるサービス提供責任者の員数から１を減じて得られる数以上　ｂ　利用者の数が200人超の事業所　常勤換算方法としない場合に必要となるサービス提供責任者の員数に２を乗じて３で除して得られた数（一の位に切り上げた数）以上</p>
+  <p>（老企第25号 第三の一の1(2)②。厚生労働省の平成27年改正の新旧対照表の改正後の欄で確認）</p>
+</div>
+<p>
+  <strong>40人以下の事業所は常勤換算できません</strong>（常勤のサービス提供責任者1人が要ります）。
+  常勤換算は「勤務延時間数 ÷ 常勤の従業者が勤務すべき時間数（32時間を下回る場合は32時間）」で、1人あたり常勤の時間までしか数えません（通知 第二の2(1)(2)）。
+  非常勤のサービス提供責任者は、その時間の2分の1以上働く人だけです。週40時間の事業所なら週20時間以上で、1人あたり0.5人以上になるので、東京都の資料も「実際の配置は 1.5 人以上となる」（必要数1.4人の例）と書いています。
+</p>
+
+<h3>別表一（40人ごと）</h3>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>利用者の数</th><th>常勤換算しない員数</th><th>常勤換算する事業所の常勤</th></tr></thead>
+    <tbody>
+      <tr><td>40人以下</td><td>1</td><td>1</td></tr>
+      <tr><td>40人超80人以下</td><td>2</td><td>1</td></tr>
+      <tr><td>80人超120人以下</td><td>3</td><td>2</td></tr>
+      <tr><td>120人超160人以下</td><td>4</td><td>3</td></tr>
+      <tr><td>160人超200人以下</td><td>5</td><td>4</td></tr>
+      <tr><td>200人超240人以下</td><td>6</td><td>4</td></tr>
+      <tr><td>240人超280人以下</td><td>7</td><td>5</td></tr>
+      <tr><td>280人超320人以下</td><td>8</td><td>6</td></tr>
+      <tr><td>320人超360人以下</td><td>9</td><td>6</td></tr>
+      <tr><td>360人超400人以下</td><td>10</td><td>7</td></tr>
+      <tr><td>400人超440人以下</td><td>11</td><td>8</td></tr>
+      <tr><td>440人超480人以下</td><td>12</td><td>8</td></tr>
+      <tr><td>480人超520人以下</td><td>13</td><td>9</td></tr>
+      <tr><td>520人超560人以下</td><td>14</td><td>10</td></tr>
+      <tr><td>560人超600人以下</td><td>15</td><td>10</td></tr>
+      <tr><td>600人超640人以下</td><td>16</td><td>11</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="hint">通知の別表一（常勤換算方法を採用する事業所で必要となる常勤のサービス提供責任者数）。40人以下の行の「常勤換算する事業所の常勤」は、常勤換算できないので常勤1人のままです。640人を超えても通知②ロの式で計算します。</p>
+
+<h3>50人ごとの特例（第5条第5項・通知③・別表二）</h3>
+<div class="law">
+  <p>５　第二項の規定にかかわらず、常勤のサービス提供責任者を三人以上配置し、かつ、サービス提供責任者の業務に主として従事する者を一人以上配置している指定訪問介護事業所において、サービス提供責任者が行う業務が効率的に行われている場合にあっては、当該指定訪問介護事業所に置くべきサービス提供責任者の員数は、利用者の数が五十又はその端数を増すごとに一人以上とすることができる。</p>
+  <p>イ　「サービス提供責任者の業務に主として従事する者」とは、サービス提供責任者である者が当該事業所の訪問介護員として行ったサービス提供時間（事業所における待機時間や移動時間を除く。）が、１月あたり30時間以内であること。</p>
+  <p>この場合において、常勤換算方法を採用する事業所で必要となるサービス提供責任者については、②の規定に関わらず、別表二に示すサービス提供責任者数を配置するものとする。（老企第25号 第三の一の1(2)③。平成27年度の改正で新設）</p>
+</div>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>利用者の数</th><th>置かなければならない常勤</th><th>常勤換算する事業所の常勤</th></tr></thead>
+    <tbody>
+      <tr><td>50人以下</td><td>3</td><td>3</td></tr>
+      <tr><td>50人超100人以下</td><td>3</td><td>3</td></tr>
+      <tr><td>100人超150人以下</td><td>3</td><td>3</td></tr>
+      <tr><td>150人超200人以下</td><td>4</td><td>3</td></tr>
+      <tr><td>200人超250人以下</td><td>5</td><td>4</td></tr>
+      <tr><td>250人超300人以下</td><td>6</td><td>4</td></tr>
+      <tr><td>300人超350人以下</td><td>7</td><td>5</td></tr>
+      <tr><td>350人超400人以下</td><td>8</td><td>6</td></tr>
+      <tr><td>400人超450人以下</td><td>9</td><td>6</td></tr>
+      <tr><td>450人超500人以下</td><td>10</td><td>7</td></tr>
+      <tr><td>500人超550人以下</td><td>11</td><td>8</td></tr>
+      <tr><td>550人超600人以下</td><td>12</td><td>8</td></tr>
+      <tr><td>600人超650人以下</td><td>13</td><td>9</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  特例を使うには常勤のサービス提供責任者が3人以上いることが前提なので、利用者が少なくても常勤3人です（150人以下では40人ごとより人数が増えることがあります）。
+  50人ごとで常勤換算するときの員数は、通知の本文には式が無く、厚生労働省の標準様式（勤務形態一覧表）の「平均利用者数 ÷ 40（※）＝ 必要配置人数（小数点第1位に切り上げ）」「（※）以下の要件を全て満たす場合、利用者の数が50人またはその端数を増すごとに１人以上で可」に合わせて、利用者の数 ÷ 50 を小数第1位に切り上げています。
+  別表二は650人までなので、650人を超えるときは常勤換算の判定をしません（指定権者に確かめてください）。
+</p>
+
+<h2>よくある質問</h2>
+
+<h3>東京都の資料の例と同じになりますか</h3>
+<p>
+  東京都の「サービス提供責任者の配置基準について」の例（要介護者 43・44・44人、要支援者等 8・8・9人、通院等乗降介助のみ 3・4・3人）を入れると、各月 51.3・52.4・53.3人、平均 52.33…人、40で割って 1.308…人、<strong>小数第1位に切り上げて1.4人</strong>です。
+  資料は3か月の合計を「157.10」、平均を「５２．３６６６･･･」と書いていますが、各月の値を足すと157.0人で、平均は52.333…人です。どちらでも1.4人になり、結論は変わりません。
+</p>
+
+<h3>40人ちょうどと41人で何が変わりますか</h3>
+<p>
+  40人までは常勤のサービス提供責任者1人です。40人を超えると、常勤換算しなければ2人、常勤換算するなら1.1人以上（うち常勤1人）になります。
+  平均は端数が出るので、3か月で40・40・40.1人のような月があれば平均は40.03…人で、40人を超えます。
+</p>
+
+<h3>要支援の利用者は数えますか</h3>
+<p>
+  総合事業の<strong>介護予防訪問介護に相当するサービス</strong>の指定も受けて、同じ事業所で一体的に運営している場合は数えます（第5条第2項の括弧書き）。
+  緩和した基準による訪問型サービス（サービスAなど）の利用者は数えず、サービス提供責任者は要介護者の数で基準を満たす必要がある、と平成27年の通知は書いています。
+</p>
+
+<h3>非常勤のサービス提供責任者を何人入れれば足りますか</h3>
+<p>
+  常勤の時間の2分の1以上働く非常勤の人だけを、勤務時間 ÷ 常勤の時間で常勤換算して足します。
+  たとえば週40時間の事業所で必要数が1.4人なら、常勤1人に、週20時間（0.5人）の非常勤1人を足して1.5人です。週16時間（0.4人）の人は2分の1に届かないので、サービス提供責任者として数えられません。
+</p>
+
+<h2>出典</h2>
+<ul class="src">
+  <li>指定居宅サービス等の事業の人員、設備及び運営に関する基準（平成11年厚生省令第37号）第5条
+    <a href="https://laws.e-gov.go.jp/law/411M50000100037" rel="nofollow noopener" target="_blank">e-Gov 法令検索</a></li>
+  <li>厚生労働省「指定居宅サービス等及び指定介護予防サービス等に関する基準について」（平成11年9月17日 老企第25号）第二の2・第三の一の1(2)・別表一・別表二。平成27年改正の新旧対照表（改正後の欄）
+    <a href="https://www.mhlw.go.jp/file/06-Seisakujouhou-12300000-Roukenkyoku/0000080875.pdf" rel="nofollow noopener" target="_blank">厚生労働省 PDF</a></li>
+  <li>厚生労働省 標準様式1「従業者の勤務の体制及び勤務形態一覧表」（訪問介護）の記入欄
+    <a href="https://www.mhlw.go.jp/content/12300000/001232294.pdf" rel="nofollow noopener" target="_blank">厚生労働省 PDF</a></li>
+  <li>東京都福祉局「サービス提供責任者の配置基準について」（計算例・別表一・別表二。現行も同じ取扱いであることの確認に使用）
+    <a href="https://www.fukushi.metro.tokyo.lg.jp/documents/d/fukushi/r040401_saseki_kijun" rel="nofollow noopener" target="_blank">PDF</a></li>
+  <li>条文は e-Gov 法令API で取得した現行版（2025年4月1日施行の版）を逐語で確認し、未施行の版が無いことを確かめています。
+    導出は<a href="./calc.js">計算コード</a>のコメントに、別表一・別表二の全行と境界値の検証は<a href="./calc.test.mjs">テスト</a>に残してあります</li>
+</ul>
+<p class="src">最終確認日: 2026年12月2日</p>
+
+</main>
+
+<footer class="wrap">
+  <a href="../../">トップ</a>
+  <a href="../../privacy.html">プライバシーポリシー</a>
+  <a href="../../contact.html">お問い合わせ</a>
+  <p>&copy; 2026 くらしの計算室</p>
+</footer>
+
+<script type="module">
+import { calculate, fmtTenths, PER, PER_RELAXED } from "./calc.js";
+
+const PRESETS = {
+  tokyo: { mode: "avg", estimate: "", m: [["43", "8", "3"], ["44", "8", "4"], ["44", "9", "3"]], r: [false, false, false], fulltime: "1", base: "40", p: ["20", "", ""] },
+  relaxed: { mode: "avg", estimate: "", m: [["230", "14", "20"], ["232", "14", "22"], ["234", "15", "21"]], r: [true, true, true], fulltime: "4", base: "40", p: ["20", "20", ""] },
+  new: { mode: "new", estimate: "45", m: [["", "", ""], ["", "", ""], ["", "", ""]], r: [false, false, false], fulltime: "", base: "", p: ["", "", ""] },
+  clear: { mode: "avg", estimate: "", m: [["", "", ""], ["", "", ""], ["", "", ""]], r: [false, false, false], fulltime: "", base: "", p: ["", "", ""] },
+};
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmtFte = (t) => (t === null ? "—" : `${fmtTenths(t)}人`);
+const hours = (m) => (m % 60 ? `${Math.floor(m / 60)}時間${m % 60}分` : `${m / 60}時間`);
+
+function read() {
+  return {
+    mode: $("mode").value,
+    estimate: $("estimate").value,
+    months: [1, 2, 3].map((i) => ({ care: $(`m${i}care`).value, yobo: $(`m${i}yobo`).value, tsuin: $(`m${i}tsuin`).value })),
+    relaxed: { fulltime3: $("r1").checked, primary: $("r2").checked, efficient: $("r3").checked },
+    fulltime: $("fulltime").value,
+    baseHours: $("base").value,
+    partHours: [$("p1").value, $("p2").value, $("p3").value],
+  };
+}
+
+function render() {
+  const isNew = $("mode").value === "new";
+  $("estWrap").style.display = isNew ? "" : "none";
+  $("monthsWrap").style.display = isNew ? "none" : "";
+  const res = calculate(read());
+  if (!res.ok) {
+    $("headline").innerHTML = '— <small>人</small>';
+    $("summary").textContent = res.errors[0];
+    $("rows").innerHTML = "";
+    $("mrows").innerHTML = "";
+    $("checks").innerHTML = "";
+    return;
+  }
+  const u = res.users;
+  const use = res.use;
+  $("headline").innerHTML = `${use.persons}<small>人</small>`;
+  const per = res.relaxed ? PER_RELAXED : PER;
+  let s = `利用者の数 ${u.text}人（${res.mode === "new" ? "推定数" : "前3か月の平均"}）・${per}人又はその端数ごとに1人で${use.persons}人${res.relaxed && use.rawPersons < use.persons ? "（特例は常勤3人以上が前提）" : ""}。`;
+  if (res.relaxed) {
+    s += use.inTable ? ` 常勤換算するなら ${fmtFte(use.fteTenths)}以上・うち常勤${use.fulltimeWithFte}人以上（別表二）。` : " 650人を超えるので別表二の範囲外です（常勤換算の判定はしません）。";
+  } else if (use.fteAllowed) {
+    s += ` 常勤換算するなら ${fmtFte(use.fteTenths)}以上・うち常勤${use.fulltimeWithFte}人以上。`;
+  } else {
+    s += " 40人以下なので常勤換算はできず、常勤のサービス提供責任者1人です。";
+  }
+  $("summary").textContent = s;
+
+  const r40 = res.r40, r50 = res.r50;
+  $("rows").innerHTML =
+    `<tr><td>40人ごと（第5条第2項）${res.relaxed ? "" : "<strong>＊</strong>"}</td><td>${r40.persons}人</td><td>${r40.fteAllowed ? fmtFte(r40.fteTenths) : "できない"}</td><td>${r40.fteAllowed ? r40.fulltimeWithFte : 1}人</td></tr>` +
+    `<tr><td>50人ごと（第5条第5項）${res.relaxed ? "<strong>＊</strong>" : ""}</td><td>${r50.persons}人</td><td>${r50.inTable ? fmtFte(r50.fteTenths) : "範囲外"}</td><td>${r50.inTable ? `${r50.fulltimeWithFte}人` : "—"}</td></tr>`;
+
+  if (res.mode === "avg") {
+    $("monthsCap").textContent = "利用者の数（＊は使った数え方）";
+    $("mrows").innerHTML = res.months.map((m, i) =>
+      `<tr><td>${i + 1}か月目</td><td>${m.care}</td><td>${m.yobo}</td><td>${m.tsuin}（${fmtTenths(m.tsuin)}）</td><td>${fmtTenths(m.tenths)}</td></tr>`).join("") +
+      `<tr><td>平均（合計÷3）</td><td></td><td></td><td></td><td><strong>${esc(u.text)}</strong></td></tr>`;
+  } else {
+    $("monthsCap").textContent = "＊は使った数え方";
+    $("mrows").innerHTML = `<tr><td>推定数</td><td></td><td></td><td></td><td><strong>${esc(u.text)}</strong></td></tr>`;
+  }
+
+  const checks = [];
+  if (res.relaxedDropped) checks.push({ status: "ng", title: "50人ごとの特例は使えません", detail: res.relaxedDropped });
+  const st = res.staff;
+  if (st) {
+    const total = `常勤${st.fulltime}人${st.partSum ? `＋非常勤 ${fmtTenths(st.totalTenthsFloor - st.fulltime * 10)}人分` : ""} ＝ 常勤換算 ${fmtTenths(st.totalTenthsFloor)}人`;
+    if (st.verdict === "ok") {
+      checks.push({ status: "ok", title: `いまの配置で足ります（${total}）`,
+        detail: st.need.fteTenths === null ? `常勤のサービス提供責任者${st.need.fulltime}人以上が要ります。` : `常勤換算 ${fmtTenths(st.need.fteTenths)}人以上・うち常勤${st.need.fulltime}人以上が要ります。常勤換算は小数第2位以下を切り捨てて表示しています。` });
+    } else if (st.verdict === "out_of_table") {
+      checks.push({ status: "ng", title: `650人を超えるので、常勤だけで${st.need.fulltime}人に届くかしか判定できません（常勤${st.fulltime}人）`,
+        detail: "別表二の範囲外です。非常勤を入れた常勤換算の員数は指定権者に確かめてください。" });
+    } else {
+      const lackFt = st.fulltime < st.need.fulltime;
+      checks.push({ status: "ng", title: `いまの配置では足りません（${total}）`,
+        detail: (lackFt ? `常勤のサービス提供責任者が${st.need.fulltime}人以上要ります。` : "") +
+          (st.need.fteTenths !== null ? `常勤換算で ${fmtTenths(st.need.fteTenths)}人以上要ります。` : "40人以下の事業所は常勤換算できないので、常勤のサービス提供責任者1人が要ります。") });
+    }
+    for (const p of st.parts) {
+      if (p.status === "short") checks.push({ status: "ng", title: `週${hours(p.minutes)}の非常勤は数えていません`,
+        detail: `サービス提供責任者にできる非常勤は、常勤の時間（${hours(st.base)}${st.baseIsFloor ? "。32時間を下回るので32時間" : ""}）の2分の1（${hours(Math.ceil(st.base / 2))}）以上働く人です（通知②）。` });
+      if (p.status === "fulltime") checks.push({ status: "ng", title: `週${hours(p.minutes)}の人は常勤に当たります`,
+        detail: "常勤の従業者が勤務すべき時間数に達しているので、常勤の人数に入れてください（非常勤としては数えていません）。" });
+    }
+    if (st.partsUnused) checks.push({ status: "info", title: "非常勤のサービス提供責任者は、この事業所では数に入りません",
+      detail: res.relaxed ? "650人を超えるので別表二の範囲外です。" : "利用者40人以下の事業所は常勤換算できません（通知②イ）。" });
+  }
+  if (!res.relaxed && !res.relaxedChecked && res.r50.persons <= res.r40.persons && res.users.over40) {
+    checks.push({ status: "info", title: `要件を満たせば50人ごとの特例で ${res.r50.persons}人（常勤）にできます`,
+      detail: "常勤のサービス提供責任者3人以上・主として従事する者1人以上・業務の効率化の3つがそろう事業所だけです（第5条第5項）。" });
+  }
+  checks.push({ status: "info", title: "毎月、実利用者数・前3か月の平均・必要配置人数を記録して保存します",
+    detail: "利用者の数は暦月ごとに変わるので、必要数も毎月変わります（東京都の資料）。厚生労働省の標準様式（勤務形態一覧表）に確認欄があります。" });
+  checks.push({ status: "info", title: "サービス提供責任者は常勤の訪問介護員等から、介護福祉士などの資格のある人を充てます",
+    detail: "資格の要件（平成24年厚生労働省告示第118号）と、同じ敷地の定期巡回・夜間対応型訪問介護との兼務の可否は、このツールでは判定しません。" });
+  $("checks").innerHTML = checks.map((x) =>
+    `<li><p class="hd"><span class="tag ${x.status}">${{ ok: "足りる", ng: "要確認", info: "参考" }[x.status]}</span>${esc(x.title)}</p>` +
+    `<p class="dt">${esc(x.detail)}</p></li>`).join("");
+}
+
+function applyPreset(p) {
+  $("mode").value = p.mode;
+  $("estimate").value = p.estimate;
+  [1, 2, 3].forEach((i) => { $(`m${i}care`).value = p.m[i - 1][0]; $(`m${i}yobo`).value = p.m[i - 1][1]; $(`m${i}tsuin`).value = p.m[i - 1][2]; });
+  $("r1").checked = p.r[0]; $("r2").checked = p.r[1]; $("r3").checked = p.r[2];
+  $("fulltime").value = p.fulltime;
+  $("base").value = p.base;
+  $("p1").value = p.p[0]; $("p2").value = p.p[1]; $("p3").value = p.p[2];
+  render();
+}
+
+for (const el of document.querySelectorAll(".card input, .card select")) {
+  el.addEventListener("input", render);
+  el.addEventListener("change", render);
+}
+for (const btn of document.querySelectorAll("[data-preset]")) {
+  btn.addEventListener("click", () => applyPreset(PRESETS[btn.dataset.preset]));
+}
+applyPreset(PRESETS.tokyo);
+</script>
+
+</body>
+</html>

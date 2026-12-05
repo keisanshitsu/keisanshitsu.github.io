@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アスベストの事前調査と報告が要るかの判定 — 外壁塗装・リフォーム・解体</title>
+<meta name="description" content="外壁塗装・屋根・内装のリフォームや解体の作業の内容、工事する部分の新築の着工日、税込の請負代金（解体は床面積）を入れると、石綿の事前調査が要るか、書面の確認だけで済むか、有資格者が要るか、労働基準監督署と自治体への報告（100万円以上・80㎡以上）が要るかを判定します。">
+<link rel="canonical" href="https://keisanshitsu.github.io/tools/asbestos-chosa/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="くらしの計算室">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="アスベストの事前調査と報告が要るかの判定 — 外壁塗装・リフォーム・解体">
+<meta property="og:description" content="作業の内容・着工日・請負代金から、石綿障害予防規則と大気汚染防止法の事前調査・有資格者・報告が要るかを判定します。塗装の上塗りなど調査の対象とならない作業の区別つき。">
+<meta property="og:url" content="https://keisanshitsu.github.io/tools/asbestos-chosa/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "アスベストの事前調査と報告が要るかの判定",
+  "description": "リフォーム・解体の作業の内容、新築の着工日、請負代金から、石綿の事前調査・有資格者・報告が要るかを判定します。",
+  "url": "https://keisanshitsu.github.io/tools/asbestos-chosa/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "くらしの計算室",
+    "url": "https://keisanshitsu.github.io/"
+  }
+}
+</script>
+<style>
+  :root{
+    --bg:#fbfbfa; --fg:#1c1b19; --muted:#6b6862;
+    --line:#e5e2dc; --card:#fff; --accent:#0f6cbd; --accent-soft:#eef5fc;
+    --ok:#1f7a45; --ok-soft:#eaf6ef; --ng:#b3261e; --ng-soft:#fdeeed;
+    --chk:#8a5a00; --chk-soft:#fdf4e3;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#17181a; --fg:#e9e8e5; --muted:#a3a09a;
+           --line:#2e3033; --card:#1f2123; --accent:#6cb6f5; --accent-soft:#1b2733;
+           --ok:#5fd08a; --ok-soft:#16261d; --ng:#ff8a80; --ng-soft:#2a1a19;
+           --chk:#f0c060; --chk-soft:#2a2414; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.75;-webkit-text-size-adjust:100%}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  header{border-bottom:1px solid var(--line);padding:16px 0}
+  .site{font-size:.85rem;color:var(--muted);text-decoration:none}
+  h1{font-size:1.35rem;margin:28px 0 6px;line-height:1.5}
+  .sub{color:var(--muted);font-size:.92rem;margin:0 0 28px}
+  h2{font-size:1.05rem;margin:36px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+  h3{font-size:.95rem;margin:22px 0 6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:3px}
+  input,select{width:100%;padding:9px 10px;font-size:1rem;color:var(--fg);
+    background:var(--bg);border:1px solid var(--line);border-radius:8px}
+  input:disabled,select:disabled{opacity:.45}
+  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+  button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);
+    background:var(--card);color:var(--fg);padding:9px 14px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .field{margin-top:12px}
+  .field:first-child{margin-top:0}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  @media (max-width:560px){ .row2{grid-template-columns:1fr} }
+  .hint{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+  .result{margin-top:20px;border:1px solid var(--accent);background:var(--accent-soft);
+    border-radius:12px;padding:18px}
+  .big{font-size:1.5rem;font-weight:700;color:var(--accent);line-height:1.4;margin:2px 0 0}
+  .big.req{color:var(--ng)}
+  .big.no{color:var(--ok)}
+  .big.chk{color:var(--chk)}
+  .sub2{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+  .checks{list-style:none;padding:0;margin:14px 0 0}
+  .checks li{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;margin-bottom:8px}
+  .checks .hd{font-size:.9rem;font-weight:600;margin:0}
+  .checks .dt{font-size:.82rem;color:var(--muted);margin:3px 0 0}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:5px;
+    padding:1px 7px;margin-right:7px;vertical-align:2px}
+  .tag.ok{background:var(--ok-soft);color:var(--ok)}
+  .tag.ng{background:var(--ng-soft);color:var(--ng)}
+  .tag.chk{background:var(--chk-soft);color:var(--chk)}
+  .tag.info{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+  .tablewrap{overflow-x:auto;margin-top:14px}
+  table{border-collapse:collapse;width:100%;font-size:.86rem}
+  th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;white-space:nowrap}
+  .note{border-left:3px solid var(--accent);background:var(--accent-soft);
+    padding:14px 16px;border-radius:0 8px 8px 0;font-size:.88rem;margin:24px 0}
+  .law{background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:12px 14px;margin:14px 0;font-size:.86rem}
+  .law p{margin:0 0 6px;font-size:.86rem}
+  .law p:last-child{margin-bottom:0}
+  p,li{font-size:.94rem}
+  ul{padding-left:1.2em}
+  .src{font-size:.85rem;color:var(--muted)}
+  .src li{font-size:.85rem;overflow-wrap:anywhere}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;
+    color:var(--muted);font-size:.85rem}
+  footer a{color:var(--muted);margin-right:14px}
+  a{color:var(--accent)}
+  @media (max-width:400px){
+    .big{font-size:1.3rem}
+  }
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><a class="site" href="../../">← くらしの計算室</a></div></header>
+
+<main class="wrap">
+
+<h1>アスベスト（石綿）の事前調査と報告が要るかの判定</h1>
+<p class="sub">
+  外壁塗装・屋根・内装のリフォームや解体を<strong>業者に頼むとき</strong>、作業の内容、工事する部分が新築されたときの着工日、税込の請負代金（解体は床面積）を入れると、
+  石綿障害予防規則と大気汚染防止法で、<strong>工事の前の事前調査が要るか</strong>、<strong>書面の確認だけで済むか</strong>、<strong>有資格者が調べる必要があるか</strong>、
+  <strong>労働基準監督署と自治体への報告が要るか</strong>を判定します。対象は建築物（家・店舗・マンションの部屋など）です。
+</p>
+
+<div class="card">
+  <div class="field">
+    <label for="work">工事の種類</label>
+    <select id="work">
+      <option value="renovate" selected>改修・補修（塗装・張り替え・設備の取付・内装・原状回復など）</option>
+      <option value="demolish">解体（建物の壁・柱・床を同時に撤去する）</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="action">作業の内容（工事全体の中で、今の材料にいちばん手を加える作業）</label>
+    <select id="action"></select>
+    <p class="hint">外壁塗装でも、高圧洗浄やケレンで今の塗膜をはがす、シーリングを打ち替えるなら「削る・はがす」です。迷うときは「分からない」を選んでください。</p>
+  </div>
+  <div class="row2">
+    <div>
+      <label for="doc">工事する部分の新築工事の着工日を書面で確かめられるか</label>
+      <select id="doc">
+        <option value="yes" selected>確かめられる（設計図書・工事の記録など）</option>
+        <option value="no">確かめられない・分からない</option>
+      </select>
+    </div>
+    <div>
+      <label for="start">その着工日</label>
+      <input id="start" type="date" min="1868-01-01" max="2100-12-31" value="1995-04-01">
+    </div>
+  </div>
+  <p class="hint">増築した部分だけを工事するなら、その増築の着工日です。完成した日や引き渡しの日ではありません。</p>
+  <div class="row2">
+    <div>
+      <label for="price">請負代金（円・消費税込み）</label>
+      <input id="price" type="number" inputmode="numeric" min="0" step="1" value="1200000">
+      <p class="hint">材料費・足場などの仮設費も含めた工事全体の額。同じ業者に分けて頼む工事は合計します。</p>
+    </div>
+    <div>
+      <label for="area">解体する部分の床面積の合計（㎡）</label>
+      <input id="area" type="number" inputmode="decimal" min="0" step="0.01" value="">
+    </div>
+  </div>
+  <div class="actions">
+    <button type="button" data-preset="paint">外壁塗装（1995年の家・120万円）</button>
+    <button type="button" data-preset="overcoat">上塗りだけ（40万円）</button>
+    <button type="button" data-preset="aircon">エアコンの取付（壁に穴・8万円）</button>
+    <button type="button" data-preset="newer">2012年の家の屋根（150万円）</button>
+    <button type="button" data-preset="demolish">木造の家の解体（99㎡）</button>
+  </div>
+</div>
+
+<div class="result" aria-live="polite">
+  <div>石綿の事前調査と報告</div>
+  <p class="big" id="headline">—</p>
+  <p class="sub2" id="summary">工事の種類と作業の内容、着工日、請負代金を入れてください。</p>
+  <ul class="checks" id="checks"></ul>
+</div>
+
+<div class="note">
+  <strong>この結果は概算の目安です。</strong>
+  判定は石綿障害予防規則 第3条・第4条の2、大気汚染防止法 第18条の15・同施行規則と、厚生労働省の施行通知（下の出典）に沿っています。
+  <strong>工作物（煙突・プラントなど）・船舶、石綿が有った場合の作業の方法と届出、都道府県・市の条例の上乗せ、自分で工事する場合（DIY）は判定していません。</strong>
+  作業が「調査の対象とならない作業」に当たるかは、実際の工事の内容で決まります。
+  <strong>最終的な判断は、工事を頼む業者（元請業者）と、所轄の労働基準監督署、都道府県・市の大気汚染防止法の担当窓口などの専門家にご確認ください。</strong>
+</div>
+
+<h2>この判定の根拠</h2>
+
+<h3>事前調査は、規模にかかわらず原則すべての解体・改修で要る</h3>
+<div class="law">
+  <p>事業者は、建築物、工作物又は船舶（鋼製の船舶に限る。以下同じ。）の解体又は改修（封じ込め又は囲い込みを含む。）の作業（以下「解体等の作業」という。）を行うときは、石綿による労働者の健康障害を防止するため、あらかじめ、当該建築物、工作物又は船舶（それぞれ解体等の作業に係る部分に限る。以下「解体等対象建築物等」という。）について、石綿等の使用の有無を調査しなければならない。（石綿障害予防規則 第3条第1項）</p>
+</div>
+<p>
+  大気汚染防止法も、解体・改造・補修の作業を伴う建設工事の<strong>元請業者</strong>に同じ調査を義務づけ、<strong>調査の結果を書面で発注者（施主）に説明する</strong>こととしています（第18条の15第1項）。
+  厚生労働省は、エアコンの取付、壁紙の張替え、外壁工事や塗装、賃貸の原状回復などの小規模な工事も対象と案内しています。
+  <strong>請負代金が少ない工事でも、調査・記録・掲示は要ります</strong>（100万円は報告の基準であって、調査の基準ではありません）。
+</p>
+
+<h3>調査の対象とならない作業（厚生労働省の施行通知）</h3>
+<p>通知は、石綿の粉じんが出ないことが明らかなので解体等の作業に当たらず、事前調査は要らない作業として、次を挙げています。</p>
+<div class="law">
+  <p>（ア）除去等を行う材料が、木材、金属、石、ガラス等のみで構成されているもの、畳、電球等の石綿等が含まれていないことが明らかなものであって、手作業や電動ドライバー等の電動工具により容易に取り外すことが可能又はボルト、ナット等の固定具を取り外すことで除去又は取り外しが可能である等、当該材料の除去等を行う時に周囲の材料を損傷させるおそれのない作業。</p>
+  <p>（イ）釘を打って固定する、又は刺さっている釘を抜く等、材料に、石綿が飛散する可能性がほとんどないと考えられる極めて軽微な損傷しか及ぼさない作業。なお、電動工具等を用いて、石綿等が使用されている可能性がある壁面等に穴を開ける作業は、これには該当せず、事前調査を行う必要があること。</p>
+  <p>（ウ）既存の塗装の上に新たに塗装を塗る作業等、現存する材料等の除去は行わず、新たな材料を追加するのみの作業。（基発0804第8号）</p>
+</div>
+<p>
+  外壁塗装は（ウ）に当たるように見えますが、ふつうは塗る前に<strong>高圧洗浄・ケレン（古い塗膜をはがす下地調整）・シーリングの打ち替え</strong>をします。
+  同じ通知は、石綿を含む仕上塗材について「<strong>高圧水洗工法、超音波ケレン工法等により除去する作業</strong>」という言い方をしており（電動工具の規定の対象からは外したうえで）、これらを除去の作業として扱っています。
+  このツールは、<strong>今の塗膜や仕上塗材をはがす作業が1つでもあれば、調査が要る側</strong>で判定します。
+  エアコンの取付で壁に穴をあける作業は（イ）に当たりません。
+</p>
+
+<h3>2006年（平成18年）9月1日以降に着工した建物は、書面の確認で足りる</h3>
+<div class="law">
+  <p>建築物若しくは工作物の新築工事…の着工日…が平成十八年九月一日以降である解体等対象建築物等…　当該着工日等を設計図書等の文書で確認する方法（石綿障害予防規則 第3条第3項第3号）</p>
+  <p>事業者は、事前調査については、前項各号に規定する場合を除き、適切に当該調査を実施するために必要な知識を有する者として厚生労働大臣が定めるものに行わせなければならない。（同 第4項）</p>
+</div>
+<p>
+  工事する部分の新築工事の着工日が2006年9月1日以降と<strong>書面で確かめられれば</strong>、その着工日を確かめることが事前調査になり、目視や分析、有資格者の調査は要りません（大気汚染防止法施行規則 第16条の5第1号ただし書も同じ）。
+  書面が無いときは、2006年9月以降に建てたと思っていても、この方法は使えません。
+  それ以外の建物は、<strong>設計図書などの書面と目視で、工事する部分のすべての材料を調べ</strong>（第3条第2項）、分からない材料は分析するか、石綿が有るものとみなして対策をとります（第3条第5項）。
+  調査をするのは、建築物石綿含有建材調査者などの有資格者です（一戸建て住宅等は一戸建て等石綿含有建材調査者も可。2023年10月1日以降に着工する工事から）。
+</p>
+
+<h3>報告が要る工事（解体は80㎡以上、改修は100万円以上）</h3>
+<div class="law">
+  <p>一　建築物の解体工事（当該工事に係る部分の床面積の合計が八十平方メートル以上であるものに限る。）</p>
+  <p>二　建築物の改修工事（当該工事の請負代金の額が百万円以上であるものに限る。）（石綿障害予防規則 第4条の2第1項）</p>
+  <p>第一項各号に掲げる工事を同一の事業者が二以上の契約に分割して請け負う場合においては、これを一の契約で請け負つたものとみなして、同項の規定を適用する。（同 第4項）</p>
+</div>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>工事</th><th>報告が要る規模</th><th>測り方（施行通知）</th></tr></thead>
+    <tbody>
+      <tr><td>解体</td><td>床面積の合計 80㎡以上</td><td>解体工事は、建物の壁・柱・床を同時に撤去する工事。解体する部分の床面積</td></tr>
+      <tr><td>改修</td><td>請負代金 100万円以上</td><td>材料費も含めた工事全体の請負代金で、消費税も含む額</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  報告は工事の前に、元請業者が<strong>石綿事前調査結果報告システム</strong>で、労働基準監督署（石綿障害予防規則）と都道府県等（大気汚染防止法 第18条の15第6項・施行規則 第16条の11）に行います。
+  2006年9月1日以降の着工を書面で確かめた建物でも、規模を満たせば報告は要ります（報告する事項が着工日などに限られるだけです。第4条の2第2項）。
+  「100万円」「80㎡」はちょうどを含みます（以上）。
+</p>
+
+<h3>掲示・記録・発注者（施主）の役割</h3>
+<ul>
+  <li>調査の結果を、工事の現場の見やすい場所に掲示します（石綿障害予防規則 第3条第8項・大気汚染防止法 第18条の15第5項）。記録は3年間保存します（第3条第7項）</li>
+  <li><strong>発注者は、元請業者が行う調査に要する費用を適正に負担する</strong>など、調査に協力しなければなりません（大気汚染防止法 第18条の15第2項）。
+    調査や費用・工期について、法令の遵守を妨げるおそれのある条件を付けないよう配慮します（石綿障害予防規則 第8条第2項・第9条）</li>
+</ul>
+
+<h2>よくある質問</h2>
+
+<h3>外壁塗装の見積もりに「アスベスト調査費」が入っていました</h3>
+<p>
+  高圧洗浄やケレン、シーリングの打ち替えがある外壁塗装・屋根塗装は、多くの場合、事前調査の対象です。調査は元請業者の義務で、その費用は発注者が適正に負担するものです。
+  ただし、2006年9月1日以降に着工したことを書面で確かめられる家なら、着工日を確かめるだけで調査になり、目視や分析の費用は要りません。
+  見積もりの調査費がどの方法の分かは、業者に確かめてください。塗る面積や屋根の面積は<a href="../paint-quantity/">塗料の必要量</a>・<a href="../roof-area/">屋根面積の計算</a>で出せます。
+</p>
+
+<h3>2006年9月1日以降の家なら、何も要りませんか</h3>
+<p>
+  要らなくなるのは、目視・分析と有資格者の調査です。<strong>書面で着工日を確かめることが事前調査そのもの</strong>で、その記録・掲示と、規模を満たす工事の報告は残ります。
+</p>
+
+<h3>自分で工事する（DIY）場合は</h3>
+<p>
+  大気汚染防止法は、請負契約によらずに自分で工事する人（自主施工者）にも調査と記録を求めています（第18条の15第4項）。
+  個人が、粉じんの量が著しく少ない軽微な改造・補修だけを自分で行う場合は、有資格者でなく自分で調査できます（施行規則 第16条の5第2号ただし書）。
+  報告の100万円は、業者に頼んだとした場合の適正な請負代金相当額で見ます（第16条の11第1項第2号）。このツールは業者に頼む場合だけを判定しています。
+</p>
+
+<h3>調査で石綿が見つかったら</h3>
+<p>
+  石綿の種類（吹付け材・保温材・成形板・仕上塗材など）に応じて、作業の方法や届出など別の手続きが要ります。この判定の範囲の外なので、元請業者と所轄の労働基準監督署・自治体に確かめてください。
+  リフォームで建築確認が要るかは<a href="../reform-kakunin-yohi/">リフォームの建築確認の要否</a>で判定できます。
+</p>
+
+<h2>出典</h2>
+<ul class="src">
+  <li>石綿障害予防規則（平成17年厚生労働省令第21号）第3条・第4条の2・第8条・第9条
+    <a href="https://laws.e-gov.go.jp/law/417M60000100021" rel="nofollow noopener" target="_blank">e-Gov 法令検索</a></li>
+  <li>大気汚染防止法（昭和43年法律第97号）第18条の15
+    <a href="https://laws.e-gov.go.jp/law/343AC0000000097" rel="nofollow noopener" target="_blank">e-Gov 法令検索</a></li>
+  <li>大気汚染防止法施行規則（昭和46年厚生省・通商産業省令第1号）第16条の5・第16条の11
+    <a href="https://laws.e-gov.go.jp/law/346M50000500001" rel="nofollow noopener" target="_blank">e-Gov 法令検索</a></li>
+  <li>厚生労働省労働基準局長「石綿障害予防規則等の一部を改正する省令等の施行について」（令和2年8月4日 基発0804第8号、令和3年3月29日 基発0329第3号で一部改正）— 事前調査の対象とならない作業（P7）、解体工事・改修工事の定義と請負代金の考え方（P14）
+    <a href="https://jsite.mhlw.go.jp/yamanashi-roudoukyoku/content/contents/000858478.pdf" rel="nofollow noopener" target="_blank">PDF（山梨労働局）</a></li>
+  <li>環境省ホームページ掲載の講習資料「建築物等の解体等に係る石綿ばく露防止及び石綿飛散漏えい防止対策徹底マニュアル 実践‼事前調査の方法と注意点」（2022年1月13日・日本アスベスト調査診断協会）— 事前調査は大気汚染防止法・石綿障害予防規則のいずれでも原則すべての解体等で要り、（ア）〜（ウ）の作業は要らないこと
+    <a href="https://www.env.go.jp/content/000063559.pdf" rel="nofollow noopener" target="_blank">PDF</a></li>
+  <li>厚生労働省 石綿総合情報ポータルサイト「小規模工事等の着工前に必要な手続きについて」— 小規模工事も対象、有資格者の種類、請負金額に消費税を含むこと
+    <a href="https://ishiwata.mhlw.go.jp/procedures" rel="nofollow noopener" target="_blank">ページ</a></li>
+  <li>条文は e-Gov 法令API で取得した現行版（石綿障害予防規則は2026年4月1日施行の版、大気汚染防止法と同施行規則は2026年7月1日施行の版）を逐語で確認し、石綿障害予防規則の未施行の版（2027年4月1日施行）も第3条・第4条の2 の本文が同じことを確かめています。
+    導出は<a href="./calc.js">計算コード</a>のコメントに、境界値の検証は<a href="./calc.test.mjs">テスト</a>に残してあります</li>
+</ul>
+<p class="src">最終確認日: 2026年12月5日</p>
+
+</main>
+
+<footer class="wrap">
+  <a href="../../">トップ</a>
+  <a href="../../privacy.html">プライバシーポリシー</a>
+  <a href="../../contact.html">お問い合わせ</a>
+  <p>&copy; 2026 くらしの計算室</p>
+</footer>
+
+<script type="module">
+import { calculate, ACTIONS, REPORT_AREA_M2, REPORT_PRICE_YEN } from "./calc.js";
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const yen = (v) => Number(v).toLocaleString("ja-JP") + "円";
+const m2 = (v) => Number(v).toLocaleString("ja-JP", { maximumFractionDigits: 2 }) + "㎡";
+const jdate = (s) => { const [y, m, d] = s.split("-").map(Number); return `${y}年${m}月${d}日`; };
+const TAGS = { ok: "要らない", ng: "要る", chk: "要確認", info: "参考" };
+
+$("action").innerHTML = Object.entries(ACTIONS)
+  .map(([v, a]) => `<option value="${v}">${esc(a.label)}</option>`).join("");
+
+function syncDisabled() {
+  const demolish = $("work").value === "demolish";
+  $("action").disabled = demolish;
+  $("price").disabled = demolish;
+  $("area").disabled = !demolish;
+  $("start").disabled = $("doc").value !== "yes";
+}
+
+function render() {
+  syncDisabled();
+  const res = calculate({
+    work: $("work").value,
+    action: $("action").value,
+    doc: $("doc").value,
+    startDate: $("start").value,
+    priceYen: $("price").value,
+    areaM2: $("area").value,
+  });
+
+  const hl = $("headline");
+  hl.className = "big";
+  if (!res.ok) {
+    hl.textContent = "—";
+    $("summary").textContent = res.errors[0];
+    $("checks").innerHTML = "";
+    return;
+  }
+
+  const scale = res.reportBy === "area" ? `解体する床面積${m2(res.value)}` : `請負代金${yen(res.value)}（税込）`;
+  if (res.verdict === "survey-and-report") {
+    hl.textContent = "事前調査と報告が要ります";
+    hl.classList.add("req");
+    $("summary").textContent = `工事の前に石綿の事前調査をし、${scale}は${res.reportBy === "area" ? `${REPORT_AREA_M2}㎡以上` : `${yen(REPORT_PRICE_YEN)}以上`}なので、調査の結果を労働基準監督署と自治体に報告します。`;
+  } else if (res.verdict === "survey-only") {
+    hl.textContent = "事前調査が要ります（報告は要りません）";
+    hl.classList.add("req");
+    $("summary").textContent = `工事の前に石綿の事前調査が要ります。${scale}は${res.reportBy === "area" ? `${REPORT_AREA_M2}㎡未満` : `${yen(REPORT_PRICE_YEN)}未満`}なので報告は要りませんが、記録と掲示は要ります。`;
+  } else if (res.verdict === "exempt") {
+    hl.textContent = "事前調査は要りません";
+    hl.classList.add("no");
+    $("summary").textContent = `「${ACTIONS[res.action].label}」は、施行通知の「事前調査の対象とならない作業」${res.exemptBasis}に当たります。工事全体がこの作業だけの場合です。`;
+  } else {
+    hl.textContent = "対象外の作業だけなら要りません（要確認）";
+    hl.classList.add("chk");
+    $("summary").textContent = `「${ACTIONS[res.action].label}」は通知${res.exemptBasis}の対象外の作業ですが、${scale}の工事に、はがす・削る作業が1つでも入れば調査と報告が要ります。`;
+  }
+
+  const checks = [];
+  if (res.surveyRequired) {
+    checks.push({ status: "ng", title: "事前調査が要ります",
+      detail: "石綿障害予防規則 第3条第1項・大気汚染防止法 第18条の15第1項。元請業者が工事の前に行い、結果を書面で発注者に説明します。" });
+    if (res.method === "date-only") {
+      checks.push({ status: "ok", title: `書面で着工日（${jdate(res.startDate)}）を確かめる方法で足ります`,
+        detail: "2006年9月1日以降の着工（第3条第3項第3号・大気汚染防止法施行規則 第16条の5第1号ただし書）。目視・分析は要りません。着工日を確かめた書面を記録に残します。" });
+      checks.push({ status: "ok", title: "有資格者の調査は要りません",
+        detail: "第3条第4項は、第3項各号（書面の確認で足りる場合）を有資格者に行わせる義務から除いています。" });
+    } else {
+      const why = res.doc === "yes" ? `着工日（${jdate(res.startDate)}）が2006年9月1日より前` : "着工日を書面で確かめられない";
+      checks.push({ status: "ng", title: "書面と目視で、工事する部分のすべての材料を調べます",
+        detail: `${why}ため、第3条第2項の方法になります。分からない材料は分析するか、石綿が有るものとみなして対策をとります（第3条第5項）。` });
+      checks.push({ status: "ng", title: "有資格者が調査します",
+        detail: "建築物石綿含有建材調査者など（一戸建て住宅等は一戸建て等石綿含有建材調査者も可）。第3条第4項・大気汚染防止法施行規則 第16条の5第2号。" });
+    }
+  } else {
+    checks.push({ status: "ok", title: `事前調査は要りません（施行通知${res.exemptBasis}）`,
+      detail: "工事全体がこの作業だけの場合です。今の塗膜・仕上塗材・シーリングなどをはがす、削る、電動工具で穴をあける作業が入るなら、調査が要ります。" });
+  }
+
+  if (res.report === "required") {
+    checks.push({ status: "ng", title: "工事の前に報告が要ります",
+      detail: `${res.reportBy === "area" ? "第4条の2第1項第1号（解体・床面積80㎡以上）" : "第4条の2第1項第2号（改修・請負代金100万円以上）"}。元請業者が石綿事前調査結果報告システムで、労働基準監督署と都道府県等に報告します。` +
+        (res.method === "date-only" ? "書面の確認で足りる建物は、報告する事項が着工日などに限られます（第4条の2第2項）。" : "") });
+  } else if (res.report === "check") {
+    checks.push({ status: "chk", title: "請負代金が100万円以上なので、工事の内容を確かめてください",
+      detail: "対象外の作業だけなら調査も報告も要りませんが、100万円以上の工事にシーリングの打ち替え・下地処理などはがす作業が1つでも入れば、調査と報告が要ります。迷うときは所轄の労働基準監督署に確かめてください。" });
+  } else {
+    checks.push({ status: "ok", title: "報告は要りません",
+      detail: res.reportBy === "area"
+        ? "解体する部分の床面積の合計が80㎡未満です（第4条の2第1項第1号）。"
+        : "請負代金（税込・材料費や仮設費を含む）が100万円未満です（第4条の2第1項第2号）。同じ業者に分けて頼む工事は合計して判定します（同第4項）。" });
+  }
+
+  if (res.surveyRequired) {
+    checks.push({ status: "info", title: "調査の結果を現場に掲示し、記録を3年間保存します",
+      detail: "石綿障害予防規則 第3条第7項・第8項、大気汚染防止法 第18条の15第3項・第5項。報告が要らない工事でも同じです。" });
+    checks.push({ status: "info", title: "調査の費用は発注者（施主）が適正に負担します",
+      detail: "大気汚染防止法 第18条の15第2項。調査や費用・工期について、法令の遵守を妨げる条件を付けないよう配慮します（石綿障害予防規則 第9条）。" });
+  }
+  if (res.unknownUsed) {
+    checks.push({ status: "info", title: "「分からない」は、はがす・削る作業がある側で判定しています",
+      detail: "高圧洗浄やケレンで塗膜をはがすか、シーリングを打ち替えるか、電動工具で穴をあけるかを業者に確かめてください。" });
+  }
+  $("checks").innerHTML = checks.map((x) =>
+    `<li><p class="hd"><span class="tag ${x.status}">${TAGS[x.status]}</span>${esc(x.title)}</p>` +
+    `<p class="dt">${esc(x.detail)}</p></li>`).join("");
+}
+
+const PRESETS = {
+  paint: { work: "renovate", action: "remove", doc: "yes", start: "1995-04-01", price: 1200000, area: "" },
+  overcoat: { work: "renovate", action: "overcoat", doc: "yes", start: "1995-04-01", price: 400000, area: "" },
+  aircon: { work: "renovate", action: "remove", doc: "no", start: "1995-04-01", price: 80000, area: "" },
+  newer: { work: "renovate", action: "remove", doc: "yes", start: "2012-06-15", price: 1500000, area: "" },
+  demolish: { work: "demolish", action: "remove", doc: "no", start: "1980-05-01", price: "", area: 99 },
+};
+
+function applyPreset(p) {
+  $("work").value = p.work;
+  $("action").value = p.action;
+  $("doc").value = p.doc;
+  $("start").value = p.start;
+  $("price").value = p.price;
+  $("area").value = p.area;
+  render();
+}
+
+for (const el of document.querySelectorAll(".card input, .card select")) {
+  el.addEventListener("input", render);
+  el.addEventListener("change", render);
+}
+for (const btn of document.querySelectorAll("[data-preset]")) {
+  btn.addEventListener("click", () => applyPreset(PRESETS[btn.dataset.preset]));
+}
+applyPreset(PRESETS.paint);
+</script>
+
+</body>
+</html>

@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-05",
+  "checked_on": "2026-12-06",
   "note": "条の比較を済ませた時点の版の一覧。sweep_law_revisions.mjs --write が書く。手で直さない。not_base は law_revisions が 404 を返すID（改正法など）",
   "laws": {
     "129AC0000000089": {
@@ -5000,6 +5000,17 @@
           "date": "2014-12-01",
           "status": "PreviousEnforced",
           "updated": "2024-02-16T13:32:53+09:00"
+        }
+      ]
+    },
+    "135AC1000000050": {
+      "title": "明治三十五年法律第五十号（年齢計算ニ関スル法律）",
+      "revisions": [
+        {
+          "id": "135AC1000000050_19021222_000000000000000",
+          "date": "1902-12-22",
+          "status": "CurrentEnforced",
+          "updated": "2024-02-07T14:38:54+09:00"
         }
       ]
     }

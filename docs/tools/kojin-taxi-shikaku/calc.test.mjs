@@ -198,6 +198,10 @@ export default function cases() {
     const c1 = (s) => drivingHalfDays([row("taxi", s, s + 999)], d0, lo25, false).fullDays;
     t.push(eq("Ｃ．１． 25年の窓の始まりからは数える", c1(lo25), 1000));
     t.push(eq("Ｃ．１． 窓の始まりの前日は数えない", c1(lo25 - 1), 999));
+    // 判定（evaluateAt）が使う窓も25年であること（窓を広げる欠陥を注入して見逃したので足した）
+    const ev25 = evaluateAt({ bureau: "kanto", birth: toDn("1970-01-01"), rows: [row("taxi", lo25 - 500, lo25 + 999, false)], lastAccident: null, shobunEnd: null, violations: [] }, d0);
+    t.push(eq("Ｃ．１． 判定も25年の窓の外の500日を数えない", ev25.items.c1.fullDays, 1000));
+    t.push(eq("Ｃ．１． 判定の窓の始まりは 2001-12-07", fromDn(ev25.items.c1.from), "2001-12-07"));
     const lo3 = windowStartShort(d0, 3);
     t.push(eq("Ｃ．２． 3年の窓の始まりは 2023-12-07", fromDn(lo3), "2023-12-07"));
     const ev = (days) => evaluateAt({ bureau: "kanto", birth: toDn("1975-01-01"), rows: [row("taxi", lo3, lo3 + days - 1), row("other", d0 - 9000, d0 - 1500, false)], lastAccident: null, shobunEnd: null, violations: [] }, d0);

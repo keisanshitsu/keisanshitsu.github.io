@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>個人タクシーの申請資格の判定 — 年齢と運転経歴で、いつ申請できるか（関東・近畿）</title>
+<meta name="description" content="生年月日と、タクシー・ハイヤー・バス・トラックの運転経歴、事故と違反の日を入れると、関東運輸局・近畿運輸局の個人タクシーの審査基準（65歳未満・35歳未満は同一の会社で10年・40歳以上は25年間に10年など）を満たすかと、今の勤務を続けた場合に最短でいつ満たすかを判定します。">
+<link rel="canonical" href="https://keisanshitsu.github.io/tools/kojin-taxi-shikaku/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="くらしの計算室">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="個人タクシーの申請資格の判定 — 年齢と運転経歴で、いつ申請できるか（関東・近畿）">
+<meta property="og:description" content="運転経歴と事故・違反の日から、個人タクシーの審査基準の年齢区分ごとの要件を満たすかと、最短で申請できる日を出します。トラックの経歴の50%換算、関東の離職30日の扱いつき。">
+<meta property="og:url" content="https://keisanshitsu.github.io/tools/kojin-taxi-shikaku/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "個人タクシーの申請資格の判定",
+  "description": "生年月日・運転経歴・事故と違反の日から、関東運輸局・近畿運輸局の個人タクシーの審査基準の年齢と運転経歴の要件を満たすかと、最短で満たす日を判定します。",
+  "url": "https://keisanshitsu.github.io/tools/kojin-taxi-shikaku/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "くらしの計算室",
+    "url": "https://keisanshitsu.github.io/"
+  }
+}
+</script>
+<style>
+  :root{
+    --bg:#fbfbfa; --fg:#1c1b19; --muted:#6b6862;
+    --line:#e5e2dc; --card:#fff; --accent:#0f6cbd; --accent-soft:#eef5fc;
+    --ok:#1f7a45; --ok-soft:#eaf6ef; --ng:#b3261e; --ng-soft:#fdeeed;
+    --chk:#8a5a00; --chk-soft:#fdf4e3;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#17181a; --fg:#e9e8e5; --muted:#a3a09a;
+           --line:#2e3033; --card:#1f2123; --accent:#6cb6f5; --accent-soft:#1b2733;
+           --ok:#5fd08a; --ok-soft:#16261d; --ng:#ff8a80; --ng-soft:#2a1a19;
+           --chk:#f0c060; --chk-soft:#2a2414; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.75;-webkit-text-size-adjust:100%}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  header{border-bottom:1px solid var(--line);padding:16px 0}
+  .site{font-size:.85rem;color:var(--muted);text-decoration:none}
+  h1{font-size:1.35rem;margin:28px 0 6px;line-height:1.5}
+  .sub{color:var(--muted);font-size:.92rem;margin:0 0 28px}
+  h2{font-size:1.05rem;margin:36px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+  h3{font-size:.95rem;margin:22px 0 6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .sec{font-size:.86rem;font-weight:600;margin:20px 0 4px}
+  label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:3px}
+  input,select{width:100%;min-width:0;padding:9px 10px;font-size:1rem;color:var(--fg);
+    background:var(--bg);border:1px solid var(--line);border-radius:8px}
+  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+  button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);
+    background:var(--card);color:var(--fg);padding:9px 14px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .field{margin-top:12px}
+  .field:first-child{margin-top:0}
+  .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+  @media (max-width:560px){ .row2{grid-template-columns:minmax(0,1fr)} }
+  .hint{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+  .hist{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
+  .hist .hn{font-size:.78rem;font-weight:600;color:var(--muted)}
+  .hist .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:6px}
+  .hist .g2.k{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+  @media (max-width:480px){ .hist .g2.k{grid-template-columns:minmax(0,1fr)} }
+  .hist select,.hist input,.viol select,.viol input{padding:7px 6px;font-size:.92rem}
+  .viol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px;margin-top:8px}
+  .result{margin-top:20px;border:1px solid var(--accent);background:var(--accent-soft);
+    border-radius:12px;padding:18px}
+  .big{font-size:1.4rem;font-weight:700;color:var(--accent);line-height:1.45;margin:2px 0 0}
+  .big.req{color:var(--ng)}
+  .big.no{color:var(--ok)}
+  .big.chk{color:var(--chk)}
+  .sub2{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+  .checks{list-style:none;padding:0;margin:14px 0 0}
+  .checks li{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;margin-bottom:8px}
+  .checks .hd{font-size:.9rem;font-weight:600;margin:0}
+  .checks .dt{font-size:.82rem;color:var(--muted);margin:3px 0 0}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:5px;
+    padding:1px 7px;margin-right:7px;vertical-align:2px}
+  .tag.ok{background:var(--ok-soft);color:var(--ok)}
+  .tag.ng{background:var(--ng-soft);color:var(--ng)}
+  .tag.chk{background:var(--chk-soft);color:var(--chk)}
+  .tag.info{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+  .tablewrap{overflow-x:auto;margin-top:14px}
+  table{border-collapse:collapse;width:100%;font-size:.86rem}
+  th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  .note{border-left:3px solid var(--accent);background:var(--accent-soft);
+    padding:14px 16px;border-radius:0 8px 8px 0;font-size:.88rem;margin:24px 0}
+  .law{background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:12px 14px;margin:14px 0;font-size:.86rem}
+  .law p{margin:0 0 6px;font-size:.86rem}
+  .law p:last-child{margin-bottom:0}
+  p,li{font-size:.94rem}
+  ul{padding-left:1.2em}
+  .src{font-size:.85rem;color:var(--muted)}
+  .src li{font-size:.85rem;overflow-wrap:anywhere}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;
+    color:var(--muted);font-size:.85rem}
+  footer a{color:var(--muted);margin-right:14px}
+  a{color:var(--accent)}
+  @media (max-width:400px){
+    .big{font-size:1.22rem}
+  }
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><a class="site" href="../../">← くらしの計算室</a></div></header>
+
+<main class="wrap">
+
+<h1>個人タクシーの申請資格の判定（年齢と運転経歴）</h1>
+<p class="sub">
+  生年月日と、これまでの<strong>タクシー・ハイヤー・バス・トラックなどの運転の仕事の経歴</strong>、事故と違反の日を入れると、
+  関東運輸局・近畿運輸局の個人タクシーの審査基準の<strong>年齢区分ごとの要件</strong>（65歳未満、35歳未満は同じ会社で10年、
+  40歳以上は25年間に10年 など）を満たすかと、<strong>今の勤務を続けた場合に最短でいつ満たすか</strong>を判定します。
+  対象は、人口がおおむね30万人以上の都市を含む営業区域（東京23区・横浜・さいたま・千葉・大阪市など）での新規の許可と譲渡譲受です。
+</p>
+
+<div class="card">
+  <div class="row2" style="margin-top:0">
+    <div>
+      <label for="bureau">申請する運輸局</label>
+      <select id="bureau">
+        <option value="kanto" selected>関東運輸局（東京・神奈川・埼玉・千葉ほか）</option>
+        <option value="kinki">近畿運輸局（大阪・京都・兵庫ほか）</option>
+      </select>
+    </div>
+    <div>
+      <label for="license">第二種運転免許（普通・中型・大型）</label>
+      <select id="license">
+        <option value="yes" selected>持っている</option>
+        <option value="no">持っていない</option>
+      </select>
+    </div>
+  </div>
+  <div class="row2">
+    <div>
+      <label for="birth">生年月日</label>
+      <input id="birth" type="date" min="1900-01-01" max="2100-12-31">
+    </div>
+    <div>
+      <label for="apply">申請する日</label>
+      <input id="apply" type="date" min="1900-01-01" max="2100-12-31">
+    </div>
+  </div>
+
+  <p class="sec">運転の仕事の経歴（勤務先ごとに1行・新しい順でも古い順でも可）</p>
+  <p class="hint">「申請する営業区域」は、個人タクシーを始めたい交通圏（例: 特別区・武三交通圏、大阪市域交通圏）。今も続けている勤務は「辞めた日」を空けてください。休職していた期間は行を分けて、休職の期間を入れないでください。軽自動車の運転（軽貨物の配送など）とバイクは数えません。</p>
+  <div id="rows"></div>
+
+  <p class="sec">事故・違反・処分</p>
+  <div class="row2" style="margin-top:4px">
+    <div>
+      <label for="accident">最後の交通事故・違反の日（無ければ空ける）</label>
+      <input id="accident" type="date" min="1900-01-01" max="2100-12-31">
+      <p class="hint">自動車安全運転センターの無事故・無違反証明書に載るもの。35歳未満などの「10年間無事故無違反」に使います。</p>
+    </div>
+    <div>
+      <label for="shobun">運転免許の取消しなどの処分の期間が終わった日（無ければ空ける）</label>
+      <input id="shobun" type="date" min="1900-01-01" max="2100-12-31">
+      <p class="hint">期間の無い処分は処分の日。運送事業の使用停止、刑法などの違反による処分も含みます。</p>
+    </div>
+  </div>
+  <label style="margin-top:12px">直近3年ほどの違反・免停（日付と種類。無ければ空ける）</label>
+  <div id="viols"></div>
+
+  <div class="actions">
+    <button type="button" data-preset="p45">45歳・タクシー1年（関東）</button>
+    <button type="button" data-preset="p33">33歳・トラック8年からタクシーへ（関東）</button>
+    <button type="button" data-preset="p31">31歳・同じ会社で10年（近畿）</button>
+    <button type="button" data-preset="p37">37歳・トラック18年＋タクシー2年半（近畿）</button>
+  </div>
+</div>
+
+<div class="result" aria-live="polite">
+  <div>個人タクシーの申請資格（年齢・運転経歴・法令遵守）</div>
+  <p class="big" id="headline">—</p>
+  <p class="sub2" id="summary">生年月日と運転の仕事の経歴を入れてください。</p>
+  <ul class="checks" id="checks"></ul>
+</div>
+
+<div class="note">
+  <strong>この結果は概算の目安です。</strong>
+  判定は関東運輸局・近畿運輸局の審査基準の年齢・運転経歴・法令遵守の要件（下の出典）に沿っていますが、
+  <strong>期間を何日と数えるか、休職の扱い、勤務がタクシー・ハイヤーの運転に当たるかは、在職証明書などの挙証資料で運輸局が判断します。</strong>
+  法令試験・資金・営業所・車庫・健康診断などの要件と、準特定地域の参入枠は判定していません。
+  <strong>最終的な判断は、申請先の運輸局（運輸支局）や、個人タクシーの申請に詳しい行政書士などの専門家にご確認ください。</strong>
+</div>
+
+<h2>この判定の根拠</h2>
+
+<h3>年齢は「申請日に65歳未満」。年は誕生日の前日にとる</h3>
+<div class="law">
+  <p>申請日現在で６５歳未満であること。（関東運輸局 審査基準 Ⅰ．２．）</p>
+  <p>申請日現在の年齢が６５歳未満であること。（近畿運輸局 審査基準 Ⅰ．２．）</p>
+</div>
+<p>
+  年齢は生まれた日から数え（年齢計算ニ関スル法律）、民法 第143条の暦による計算で、<strong>誕生日の前日の終わりに1つ上がります</strong>。
+  このツールは、65歳に達する日（65歳の誕生日の前日）からは申請できないものとして、<strong>申請できる最後の日を65歳の誕生日の2日前</strong>としています。
+  35歳・40歳の区分の境目も、誕生日の前日に替わるものとして判定します。
+</p>
+
+<h3>年齢区分ごとの運転経歴（関東と近畿で区分が違う）</h3>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>申請日の年齢</th><th>関東運輸局（別表２）</th><th>近畿運輸局（Ⅰ．３．）</th></tr></thead>
+    <tbody>
+      <tr><td>35歳未満</td><td colspan="2">申請する営業区域で、申請日まで続けて<strong>10年以上、同じタクシー・ハイヤー会社</strong>に運転者として雇われている。<strong>申請日以前10年間 無事故無違反</strong></td></tr>
+      <tr><td>35歳以上40歳未満</td><td>申請する営業区域で運転を職業とした期間が<strong>10年以上</strong>（トラック等は50%）、そのうちタクシー・ハイヤーが<strong>5年以上</strong>、申請する営業区域のタクシー・ハイヤーが申請日まで<strong>続けて3年以上</strong>。10年間無事故無違反なら40歳以上の要件でもよい</td><td rowspan="2">申請日を含む前25年間に、運転を職業とした期間が<strong>10年以上</strong>（トラック等は50%）。申請する営業区域で、3年以内に<strong>2年以上</strong>タクシー・ハイヤーの運転</td></tr>
+      <tr><td>40歳以上65歳未満</td><td>申請日以前25年間に、運転を職業とした期間が<strong>10年以上</strong>（トラック等は50%）。申請する営業区域で、3年以内に<strong>2年以上</strong>タクシー・ハイヤーの運転</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="law">
+  <p>Ａ．35歳未満　１．申請する営業区域において、申請日以前継続して10年以上同一のタクシー又はハイヤー事業者に運転者として雇用されていること。２．申請日以前10年間無事故無違反であること。</p>
+  <p>Ｂ．35歳以上40歳未満　１．申請日以前、申請する営業区域において自動車の運転を専ら職業とした期間（他人に運転専従者として雇用されていた期間で、個人タクシー事業者又はその代務運転者であった期間を含む。）が10年以上であること。この場合、一般旅客自動車運送事業用自動車以外の自動車の運転を職業とした期間は50％に換算する。２．１．の運転経歴のうちタクシー・ハイヤーの運転を職業としていた期間が５年以上であること。３．申請する営業区域においてタクシー・ハイヤーの運転を職業としていた期間が申請日以前継続して３年以上であること。４．申請日以前10年間無事故無違反である者については、40歳以上65歳未満の要件によることができるものとする。</p>
+  <p>Ｃ．40歳以上65歳未満　１．申請日以前25年間のうち、自動車の運転を専ら職業とした期間（…）が10年以上であること。この場合、一般旅客自動車運送事業用自動車以外の自動車の運転を職業とした期間は50％に換算する。２．申請する営業区域において、申請日以前３年以内に２年以上タクシー・ハイヤーの運転を職業としていた者であること。（関東運輸局 審査基準 別表２）</p>
+</div>
+<div class="law">
+  <p>（１）３５歳未満　① 申請する営業区域において、申請日を含み申請日前継続して１０年以上同一のタクシー又はハイヤー事業者に運転者として雇用されていること。② 申請日を含み申請日前１０年間無事故無違反であること。</p>
+  <p>（２）３５歳以上６５歳未満　① 申請日を含み申請日前２５年間のうち、自動車〔…〕の運転を専ら職業とした期間（…）が１０年以上であること。この場合、一般旅客自動車運送事業用自動車以外の自動車の運転を職業とした期間は５０％に換算する。② 申請する営業区域において、申請日を含み申請日前３年以内に２年以上タクシー・ハイヤーの運転を職業としていた者であること。（近畿運輸局 審査基準 Ⅰ．３．）</p>
+</div>
+
+<h3>数える運転・50%にする運転</h3>
+<ul>
+  <li><strong>100%で数える</strong>: タクシー・ハイヤー・バス（一般旅客自動車運送事業の車）の運転者。個人タクシーの事業者・代務運転者の期間も含みます</li>
+  <li><strong>50%で数える</strong>: それ以外の車の運転を職業とした期間（トラック、会社の車・役員車の運転手、送迎など）</li>
+  <li><strong>数えない</strong>: 軽自動車の運転（民間患者輸送の車を除く）とバイク。審査基準は、数える自動車を「普通自動車（四輪以上の自動車に限る。）、小型自動車（四輪以上の自動車に限る。）及び軽自動車（民間患者輸送事業の用に供する自動車に限る。）」としています</li>
+  <li><strong>運行管理者・整備管理者</strong>: タクシー・ハイヤーの運転者として雇われ、引き続き選任された期間は、「3年以内に2年」と関東の「続けて3年」のタクシー・ハイヤーの期間に数えます（運転の10年には数えません）</li>
+</ul>
+
+<h3>関東の「続けて3年」は、会社を替えたときの離職30日まで</h3>
+<div class="law">
+  <p>「申請日以前継続して３年以上あること」の判断については、申請日以前３年間における雇用先の変更に伴う離職期間の合計が３０日以内である場合に限って、雇用が継続しているものとみなす。（関東運輸局 細部取扱い Ⅰ．３．）</p>
+</div>
+<p>近畿には同じ定めがありません。近畿の35歳以上の要件は「3年以内に2年以上」で、続けていることを求めていません。</p>
+
+<h3>法令遵守（5年・3年）</h3>
+<div class="law">
+  <p>(１) 申請日以前５年間及び申請日以降に、次に掲げる処分を受けていないこと。また、過去にこれらの処分を受けたことがある場合には、申請日の５年前においてその処分期間が終了していること。（① 運送事業の輸送施設の使用停止以上の処分　② 道路交通法の違反による運転免許の取消し処分　ほか⑦まで）</p>
+  <p>(２) 申請日以前３年間及び申請日以降に、道路交通法の違反（同法の違反であって、その原因となる行為をいう。）がなく、運転免許の効力の停止を受けていないこと。ただし、申請日の１年前以前において、点数(同法の違反により付される点数をいう。)が１点付されることとなる違反があった場合、又は点数が付されない違反があった場合のいずれか１回に限っては、違反がないものとみなす。（関東運輸局 審査基準 Ⅰ．４．。近畿も同じ趣旨）</p>
+</div>
+
+<h3>このツールの期間の数え方（足りない側に倒しています）</h3>
+<ul>
+  <li>期間は<strong>日で数え</strong>、始めた日も辞めた日も数えます。<strong>10年＝3,653日・5年＝1,827日・3年＝1,096日・2年＝731日</strong>（365.25日×年数の切り上げ）と比べます。うるう日が2回の暦の10年ちょうど（3,652日）は、1日足りないと出ることがあります</li>
+  <li>期間が重なっている日は1回だけ数えます（タクシーとトラックが重なる日は100%で）</li>
+  <li>35歳未満の「同じ会社で続けて10年」は、申請日を含む1つの勤務の行の始めた日から数えます</li>
+  <li>「最短でいつ満たすか」は、辞めた日を空けた勤務がそのまま続き、新しい事故・違反が無いとして、1日ずつ先へ進めて最初に満たす日です</li>
+</ul>
+
+<h2>年齢・運転経歴のほかに要るもの</h2>
+<ul>
+  <li><strong>法令の試験</strong>（運輸局が実施）に合格すること</li>
+  <li><strong>資金</strong>: 設備資金と運転資金（関東は各80万円以上、近畿は各70万円以上・譲受の設備資金は50万円）に、車庫と保険料を足した額の<strong>100%以上の自己資金</strong>（自己名義の預貯金など）を、申請日から常に持っていること</li>
+  <li><strong>営業所と車庫</strong>: 申請する営業区域に住んでいて、住居が営業所。車庫は営業所から直線で2km以内</li>
+  <li><strong>健康状態と運転の適性</strong>: 医療機関での診断と、自動車事故対策機構などの適性診断</li>
+  <li><strong>申請の時期</strong>: 準特定地域は毎年度5月・9月・1月の受付期間に、運輸局が公示する参入枠の範囲で。特定地域を営業区域とする新規の申請は受け付けません</li>
+</ul>
+
+<h2>よくある質問</h2>
+
+<h3>東京23区や大阪市で、いま新規に申請できますか</h3>
+<p>
+  審査基準は、準特定地域を営業区域とする新規の申請を、毎年度<strong>5月1日〜31日・9月1日〜30日・1月1日〜31日</strong>に受け付けるとしています。
+  実際に許可される件数は、年度ごとに運輸局が公示する<strong>参入枠</strong>の範囲です（近畿運輸局は令和8年度の大阪市域交通圏の枠を48件、8月18日時点の残りを21件と公示しています）。
+  個人タクシーの事業者から事業を譲り受ける<strong>譲渡譲受</strong>は通年の受付で、譲受人にも同じ年齢・運転経歴の要件が掛かります。最新の受付と枠は、申請先の運輸局のページで確かめてください。
+</p>
+
+<h3>タクシー会社を替えると不利になりますか</h3>
+<p>
+  <strong>35歳未満は「同じ会社で続けて10年」</strong>なので、会社を替えると数え直しになります。
+  関東の35歳以上40歳未満は、申請する営業区域でタクシー・ハイヤーを続けて3年以上（会社を替えたときの離職は合計30日まで）が要ります。
+  関東の40歳以上と近畿の35歳以上は「3年以内に2年以上」で、会社を問いません。会社を選ぶときは、勤務の形と給与の仕組みも確かめておくと安心です
+  （<a href="../taxi-kakujitsu-kousoku/">隔日勤務の拘束時間</a>・<a href="../buaikyu-saitei-chingin/">歩合給の最低賃金</a>・<a href="../buaikyu-zangyodai/">歩合給の残業代</a>）。
+</p>
+
+<h3>トラックやバスの運転手だった期間は数えますか</h3>
+<p>
+  バスは100%、トラックなどは50%で数えます。たとえば40歳以上でトラックを12年運転してきた人は、50%で6年分になり、残りの4年分をタクシーで足すことになります（ほかに、申請する営業区域で3年以内に2年以上のタクシー・ハイヤーが要ります）。
+  トラックの運転時間の決まりは<a href="../driver-kousoku-jikan/">トラック・タクシーの拘束時間</a>で確かめられます。
+</p>
+
+<h3>違反が1回あると申請できませんか</h3>
+<p>
+  申請日以前3年間に違反や免停が無いことが要りますが、<strong>申請日の1年前の日以前の、1点以下（点数の付かないものを含む）の違反1回だけ</strong>は無いものとみなされます。
+  35歳未満と、関東の35歳以上40歳未満で40歳以上の要件を使う場合は、別に10年間無事故無違反が要ります。
+</p>
+
+<h2>出典</h2>
+<ul class="src">
+  <li>関東運輸局 公示「個人タクシー事業の許可及び譲渡譲受認可申請事案の審査基準について」（平成13年12月27日・最終改正 令和8年2月17日）— Ⅰ．２．年齢・３．運転経歴等・４．法令遵守状況・５．資金計画・12．申請の時期、別表２
+    <a href="https://wwwtb.mlit.go.jp/kanto/content/000107995.pdf" rel="nofollow noopener" target="_blank">PDF</a></li>
+  <li>関東運輸局 公示「個人タクシー事業の許可申請、譲渡譲受及び相続認可申請に係る細部取扱いについて」（平成14年1月31日）— Ⅰ．３．別表２ Ｂ．３．の取扱い（離職30日）
+    <a href="https://wwwtb.mlit.go.jp/kanto/content/000284962.pdf" rel="nofollow noopener" target="_blank">PDF</a></li>
+  <li>近畿運輸局 公示「個人タクシー事業の許可、譲渡譲受認可及び相続認可等申請に関する審査基準について」（平成14年1月18日 近運旅二公示第3号・最終改正 令和8年2月20日 近運自二公示第37号）— Ⅰ．２．〜５．・12．、Ⅳ．１．(2)
+    <a href="https://wwwtb.mlit.go.jp/kinki/content/kotaku-shinsa190801.pdf" rel="nofollow noopener" target="_blank">PDF</a></li>
+  <li>近畿運輸局「「個人タクシー事業の許可、譲渡譲受認可及び相続認可等申請に関する審査基準について」の細部取扱について」（令和8年2月20日 近運自二第1190号）— 無事故・無違反証明書・運転記録証明書による確認
+    <a href="https://wwwtb.mlit.go.jp/kinki/content/000263177.pdf" rel="nofollow noopener" target="_blank">PDF</a></li>
+  <li>近畿運輸局 公示「令和8年度の準特定地域における特例許可を行う個人タクシーの参入残余枠（令和8年8月18日時点）の公示」（近運自二公示第12号）
+    <a href="https://wwwtb.mlit.go.jp/kinki/content/000379346.pdf" rel="nofollow noopener" target="_blank">PDF</a></li>
+  <li>年齢計算ニ関スル法律（明治35年法律第50号）
+    <a href="https://laws.e-gov.go.jp/law/135AC1000000050" rel="nofollow noopener" target="_blank">e-Gov 法令検索</a></li>
+  <li>民法（明治29年法律第89号）第143条（暦による期間の計算）
+    <a href="https://laws.e-gov.go.jp/law/129AC0000000089" rel="nofollow noopener" target="_blank">e-Gov 法令検索</a></li>
+  <li>審査基準は運輸局のページに掲載の PDF を2026年12月6日に取得して逐語で確認しました。民法 第143条は、e-Gov 法令API で現行版（2026年6月24日施行）と未施行の5つの版がすべて同じ文であることを確かめています。
+    導出は<a href="./calc.js">計算コード</a>のコメントに、境界値の検証は<a href="./calc.test.mjs">テスト</a>に残してあります</li>
+</ul>
+<p class="src">最終確認日: 2026年12月6日</p>
+
+</main>
+
+<footer class="wrap">
+  <a href="../../">トップ</a>
+  <a href="../../privacy.html">プライバシーポリシー</a>
+  <a href="../../contact.html">お問い合わせ</a>
+  <p>&copy; 2026 くらしの計算室</p>
+</footer>
+
+<script type="module">
+import { calculate, KINDS, VIOLATION_TYPES, BUREAUS, NEED, LIFT_GAP_DAYS, MAX_VIOLATIONS } from "./calc.js";
+
+const ROWS = 6;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const jdate = (s) => { const [y, m, d] = s.split("-").map(Number); return `${y}年${m}月${d}日`; };
+const num = (v) => Number(v).toLocaleString("ja-JP", { maximumFractionDigits: 1 });
+const days = (v) => `${num(v)}日（約${num(Math.floor((v / 365.25) * 10) / 10)}年）`;
+const TAGS = { ok: "満たす", ng: "満たさない", chk: "要確認", info: "参考" };
+const BRACKET = {
+  kanto: { u35: "35歳未満（別表２ Ａ）", "35to40": "35歳以上40歳未満（別表２ Ｂ）", "40plus": "40歳以上65歳未満（別表２ Ｃ）" },
+  kinki: { u35: "35歳未満（Ⅰ．３．（１））", "35plus": "35歳以上65歳未満（Ⅰ．３．（２））" },
+};
+const localToday = () => {
+  const d = new Date(), p = (v) => String(v).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+};
+
+const kindOpts = Object.entries(KINDS).map(([v, k]) => `<option value="${v}">${esc(k.label)}</option>`).join("");
+$("rows").innerHTML = Array.from({ length: ROWS }, (_, i) => `
+  <div class="hist" data-row="${i}">
+    <div class="hn">経歴${i + 1}</div>
+    <div class="g2 k">
+      <div><label for="k${i}">種類</label><select id="k${i}" data-k="kind">${kindOpts}</select></div>
+      <div><label for="a${i}">区域</label><select id="a${i}" data-k="area"><option value="in">申請する営業区域</option><option value="other">ほかの区域</option></select></div>
+    </div>
+    <div class="g2">
+      <div><label for="s${i}">始めた日</label><input id="s${i}" type="date" data-k="start" min="1900-01-01" max="2100-12-31"></div>
+      <div><label for="e${i}">辞めた日（続けているなら空ける）</label><input id="e${i}" type="date" data-k="end" min="1900-01-01" max="2100-12-31"></div>
+    </div>
+  </div>`).join("");
+const vOpts = Object.entries(VIOLATION_TYPES).map(([v, t]) => `<option value="${v}">${esc(t.label)}</option>`).join("");
+$("viols").innerHTML = Array.from({ length: 3 }, (_, i) => `
+  <div class="viol">
+    <div><label for="vd${i}">日付</label><input id="vd${i}" type="date" min="1900-01-01" max="2100-12-31"></div>
+    <div><label for="vt${i}">種類</label><select id="vt${i}">${vOpts}</select></div>
+  </div>`).join("");
+
+function readRows() {
+  return Array.from({ length: ROWS }, (_, i) => ({
+    kind: $(`k${i}`).value, area: $(`a${i}`).value, start: $(`s${i}`).value, end: $(`e${i}`).value,
+  }));
+}
+function readViols() {
+  return Array.from({ length: 3 }, (_, i) => ({ date: $(`vd${i}`).value, type: $(`vt${i}`).value })).slice(0, MAX_VIOLATIONS);
+}
+
+function itemLines(res) {
+  const b = res.bureau, n = res.now, it = n.items, out = [];
+  const st = (ok) => (ok ? "ok" : "ng");
+  const a1 = () => out.push({ status: st(it.a1.ok), title: "同じタクシー・ハイヤー会社に続けて10年以上（申請する営業区域）",
+    detail: `申請日を含む勤務: ${days(it.a1.value)}／必要 ${num(NEED.y10)}日。会社を替えると数え直しです。` });
+  const a2 = (label) => out.push({ status: st(it.a2.ok), title: label || "申請日以前10年間 無事故無違反",
+    detail: it.a2.lastEvent === null ? "事故・違反の日は入っていません。無事故・無違反証明書で確かめます。"
+      : `最後の事故・違反は ${jdate(fromDnStr(it.a2.lastEvent))}。` + (it.a2.ok ? "10年の窓の外です。" : "申請日以前10年の窓の中にあります。") });
+  const c1 = () => out.push({ status: st(it.c1.ok), title: "25年間に運転を職業とした期間が10年以上（トラック等は50%）",
+    detail: `${jdate(fromDnStr(it.c1.from))}から申請日まで: 換算 ${days(it.c1.value2 / 2)}（100%の日 ${num(it.c1.fullDays)}・50%の日 ${num(it.c1.halfDays)}）／必要 ${num(NEED.y10)}日。区域は問いません。` });
+  const c2 = () => out.push({ status: st(it.c2.ok), title: "申請する営業区域で、3年以内に2年以上タクシー・ハイヤー",
+    detail: `${jdate(fromDnStr(it.c2.from))}から申請日まで: ${days(it.c2.value)}／必要 ${num(NEED.y2)}日。会社は問いません。` });
+
+  if (n.bracket === "u35") { a1(); a2(); }
+  else if (n.bracket === "35to40") {
+    out.push({ status: st(it.b1.ok), title: "申請する営業区域で運転を職業とした期間が10年以上（トラック等は50%）",
+      detail: `換算 ${days(it.b1.value2 / 2)}（100%の日 ${num(it.b1.fullDays)}・50%の日 ${num(it.b1.halfDays)}）／必要 ${num(NEED.y10)}日。ほかの区域の経歴は数えません。` });
+    out.push({ status: st(it.b2.ok), title: "そのうちタクシー・ハイヤーが5年以上",
+      detail: `${days(it.b2.value)}／必要 ${num(NEED.y5)}日。` });
+    out.push({ status: st(it.b3.ok), title: "申請する営業区域のタクシー・ハイヤーを続けて3年以上（離職は合計30日まで）",
+      detail: `${jdate(fromDnStr(it.b3.from))}から申請日までの${num(NEED.y3)}日のうち、勤めていなかった日 ${num(Math.max(0, it.b3.gap))}日（${LIFT_GAP_DAYS}日まで）。` +
+        (!it.b3.coversNow ? "申請日に勤めていません。" : "") + (!it.b3.coversStart ? "3年前の日に勤めていません。" : "") });
+    out.push({ status: "info", title: "Ｂ．４．: 10年間無事故無違反なら、40歳以上の要件（下の3つ）でもよい",
+      detail: n.route === "B4" ? "35歳以上40歳未満の要件は満たしませんが、この経路で満たします。" : n.route === "B" ? "35歳以上40歳未満の要件で満たしています。" : "どちらの要件も満たしていません。" });
+    a2("Ｂ．４．の条件: 申請日以前10年間 無事故無違反"); c1(); c2();
+  } else { c1(); c2(); }
+  return out;
+}
+const fromDnStr = (dn) => {
+  const dt = new Date(dn * 86400000), p = (v) => String(v).padStart(2, "0");
+  return `${dt.getUTCFullYear()}-${p(dt.getUTCMonth() + 1)}-${p(dt.getUTCDate())}`;
+};
+
+function render() {
+  const res = calculate({
+    bureau: $("bureau").value,
+    birth: $("birth").value,
+    applyDate: $("apply").value,
+    license: $("license").value,
+    rows: readRows(),
+    lastAccident: $("accident").value,
+    shobunEnd: $("shobun").value,
+    violations: readViols(),
+  });
+  const hl = $("headline");
+  hl.className = "big";
+  if (!res.ok) {
+    hl.textContent = "—";
+    $("summary").textContent = res.errors[0];
+    $("checks").innerHTML = "";
+    return;
+  }
+  const n = res.now, bl = BRACKET[res.bureau][n.bracket];
+  const earliestTxt = res.earliest
+    ? `${jdate(res.earliest.date)}（${BRACKET[res.bureau][res.earliest.bracket]}${res.earliest.route === "B4" ? "・Ｂ．４．の経路" : ""}）`
+    : null;
+  if (!n.ageOk) {
+    hl.textContent = "65歳に達しているため、新規の申請はできません";
+    hl.classList.add("req");
+    $("summary").textContent = `申請する日の年齢は${n.age}歳です。申請できるのは${jdate(res.lastDay)}（65歳の誕生日の2日前）までです。`;
+  } else if (res.eligibleNow) {
+    hl.textContent = "年齢・運転経歴・法令遵守の要件を満たします";
+    hl.classList.add("no");
+    $("summary").textContent = `申請する日の年齢は${n.age}歳で、${bl}の要件です。法令試験・資金・営業所・車庫などの要件は別に要ります。`;
+  } else if (n.ok && !res.license) {
+    hl.textContent = "第二種運転免許があれば満たします";
+    hl.classList.add("chk");
+    $("summary").textContent = `年齢・運転経歴・法令遵守は${bl}の要件を満たしています。有効な第二種運転免許（普通・中型・大型）が要ります。`;
+  } else if (res.earliest) {
+    hl.textContent = `まだ満たしません — 最短で${jdate(res.earliest.date)}`;
+    hl.classList.add("chk");
+    $("summary").textContent = `申請する日の年齢は${n.age}歳（${bl}）。辞めた日を空けた勤務がそのまま続き、新しい事故・違反が無いとすると、最短で${earliestTxt}に満たします。` +
+      (res.license ? "" : "第二種運転免許も要ります。");
+  } else {
+    hl.textContent = "このままでは65歳までに満たしません";
+    hl.classList.add("req");
+    $("summary").textContent = `申請する日の年齢は${n.age}歳（${bl}）。` +
+      (res.ongoing ? `今の勤務を続けても、申請できる最後の日（${jdate(res.lastDay)}）までに要件がそろいません。` : "続けている勤務（辞めた日が空いた行）が無いため、経歴の年数は増えません。申請する営業区域でタクシー・ハイヤーの運転に就く日を入れると、最短の日を出します。");
+  }
+
+  const checks = [];
+  checks.push({ status: n.ageOk ? "ok" : "ng", title: `年齢 ${n.age}歳（65歳未満）`,
+    detail: `${BRACKET[res.bureau][n.bracket]}の要件で判定します。申請できる最後の日は${jdate(res.lastDay)}です（65歳の誕生日の前日に65歳に達するため）。` });
+  checks.push({ status: res.license ? "ok" : "ng", title: "有効な第二種運転免許（普通・中型・大型）",
+    detail: res.license ? "持っている、として判定しています。" : "持っていないので申請できません。運転経歴の判定は続けて表示します。" });
+  checks.push(...itemLines(res));
+  checks.push({ status: n.shobunOk ? "ok" : "ng", title: "申請日以前5年間に免許の取消しなどの処分が無い（処分期間が5年前までに終わっている）",
+    detail: n.shobunOk ? "入力した処分の期間の終わりは5年前の日以前、または処分なしです。" : "処分の期間の終わりが申請日の5年前の日より後です。" });
+  checks.push({ status: n.v3.ok ? "ok" : "ng", title: "申請日以前3年間に違反・免停が無い",
+    detail: n.v3.count === 0 ? "3年の窓の中に違反・免停はありません。"
+      : n.v3.forgiven ? "1年前の日以前の1点以下の違反1回は、違反がないものとみなされます（1回に限る）。"
+      : `3年の窓の中に${n.v3.count}件あります（1年前の日以前の1点以下の違反1回だけが、みなしの対象です）。` });
+  const f = BUREAUS[res.bureau];
+  checks.push({ status: "info", title: "自己資金（判定していません）",
+    detail: `設備資金${num(f.fundsNew.equipment / 10000)}万円以上・運転資金${num(f.fundsNew.operating / 10000)}万円以上に、車庫の資金と保険料を足した額の100%以上を、自己名義の預貯金などで申請日から常に持っていること。` +
+      (res.bureau === "kinki" ? "譲受の場合、設備資金は50万円と読み替えます。" : "") });
+  checks.push({ status: "info", title: "申請の時期（判定していません）",
+    detail: "準特定地域を営業区域とする新規の申請は、毎年度5月・9月・1月の受付期間に、運輸局が公示する参入枠の範囲で。特定地域は新規の申請を受け付けません。譲渡譲受は通年です。" });
+  $("checks").innerHTML = checks.map((x) =>
+    `<li><p class="hd"><span class="tag ${x.status}">${TAGS[x.status]}</span>${esc(x.title)}</p>` +
+    `<p class="dt">${esc(x.detail)}</p></li>`).join("");
+}
+
+const PRESETS = {
+  p45: { bureau: "kanto", birth: "1981-05-20", accident: "", shobun: "", rows: [["taxi", "in", "2025-12-06", ""]], viols: [] },
+  p33: { bureau: "kanto", birth: "1993-06-10", accident: "", shobun: "", rows: [["other", "other", "2015-04-01", "2023-03-31"], ["taxi", "in", "2026-12-01", ""]], viols: [] },
+  p31: { bureau: "kinki", birth: "1995-01-15", accident: "", shobun: "", rows: [["taxi", "in", "2016-11-20", ""]], viols: [] },
+  p37: { bureau: "kinki", birth: "1989-06-01", accident: "2026-08-28", shobun: "", rows: [["other", "other", "2005-09-01", "2023-11-30"], ["taxi", "in", "2023-12-12", "2024-12-31"], ["taxi", "in", "2025-07-01", ""]], viols: [["2026-08-28", "v0"]] },
+};
+function applyPreset(p) {
+  $("bureau").value = p.bureau;
+  $("birth").value = p.birth;
+  $("license").value = "yes";
+  $("accident").value = p.accident;
+  $("shobun").value = p.shobun;
+  for (let i = 0; i < ROWS; i++) {
+    const r = p.rows[i] || ["taxi", "in", "", ""];
+    $(`k${i}`).value = r[0]; $(`a${i}`).value = r[1]; $(`s${i}`).value = r[2]; $(`e${i}`).value = r[3];
+  }
+  for (let i = 0; i < 3; i++) {
+    const v = p.viols[i] || ["", "v1"];
+    $(`vd${i}`).value = v[0]; $(`vt${i}`).value = v[1];
+  }
+  render();
+}
+
+let timer = null;
+const schedule = () => { clearTimeout(timer); timer = setTimeout(render, 120); };
+for (const el of document.querySelectorAll(".card input, .card select")) {
+  el.addEventListener("input", schedule);
+  el.addEventListener("change", render);
+}
+for (const btn of document.querySelectorAll("[data-preset]")) {
+  btn.addEventListener("click", () => applyPreset(PRESETS[btn.dataset.preset]));
+}
+$("apply").value = localToday();
+applyPreset(PRESETS.p45);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>キッチンの内装制限の判定 — こんろの周りをどこまで不燃にするか（告示第225号の範囲を計算）</title>
+<meta name="description" content="一戸建ての台所が建築基準法の内装制限を受けるか（2階建ての1階など）を判定し、受けるなら平成21年国土交通省告示第225号の方法で、こんろの口の位置と天井の高さから、壁ごと・天井の不燃にする範囲をcmで出します。残りは木材などで仕上げられます。">
+<link rel="canonical" href="https://keisanshitsu.github.io/tools/kitchen-naisou-seigen/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="くらしの計算室">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="キッチンの内装制限の判定 — こんろの周りをどこまで不燃にするか">
+<meta property="og:description" content="台所が内装制限を受けるかと、告示第225号でこんろの周りの不燃にする範囲（壁ごとの幅・高さと天井の半径）を、口の位置と天井の高さから計算します。">
+<meta property="og:url" content="https://keisanshitsu.github.io/tools/kitchen-naisou-seigen/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "キッチンの内装制限の判定",
+  "description": "一戸建ての台所が建築基準法の内装制限を受けるかを判定し、受けるなら告示第225号の方法でこんろの周りの不燃にする範囲（壁ごとの幅・高さと天井の範囲）を計算します。",
+  "url": "https://keisanshitsu.github.io/tools/kitchen-naisou-seigen/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "くらしの計算室",
+    "url": "https://keisanshitsu.github.io/"
+  }
+}
+</script>
+<style>
+  :root{
+    --bg:#fbfbfa; --fg:#1c1b19; --muted:#6b6862;
+    --line:#e5e2dc; --card:#fff; --accent:#0f6cbd; --accent-soft:#eef5fc;
+    --ok:#1f7a45; --ok-soft:#eaf6ef; --ng:#b3261e; --ng-soft:#fdeeed;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#17181a; --fg:#e9e8e5; --muted:#a3a09a;
+           --line:#2e3033; --card:#1f2123; --accent:#6cb6f5; --accent-soft:#1b2733;
+           --ok:#5fd08a; --ok-soft:#16261d; --ng:#ff8a80; --ng-soft:#2a1a19; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.75;-webkit-text-size-adjust:100%}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  header{border-bottom:1px solid var(--line);padding:16px 0}
+  .site{font-size:.85rem;color:var(--muted);text-decoration:none}
+  h1{font-size:1.35rem;margin:28px 0 6px;line-height:1.5}
+  .sub{color:var(--muted);font-size:.92rem;margin:0 0 28px}
+  h2{font-size:1.05rem;margin:36px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+  h3{font-size:.95rem;margin:22px 0 6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:3px}
+  input,select{width:100%;padding:9px 10px;font-size:1rem;color:var(--fg);
+    background:var(--bg);border:1px solid var(--line);border-radius:8px}
+  input:disabled{opacity:.45}
+  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+  input[type=checkbox]{width:auto;margin:0 6px 0 0;vertical-align:-2px}
+  .chk{display:inline-block;font-size:.9rem;color:var(--fg);margin:0 14px 6px 0}
+  button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);
+    background:var(--card);color:var(--fg);padding:9px 14px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  @media (max-width:560px){ .grid3{grid-template-columns:1fr 1fr} }
+  .sec{padding:14px 0 4px;border-top:1px solid var(--line);margin-top:14px}
+  .sec:first-child{border-top:0;margin-top:0;padding-top:0}
+  .ptitle{font-size:.9rem;font-weight:600;margin:0 0 8px}
+  .brow{display:grid;grid-template-columns:3.2em 1fr 1fr;gap:8px;align-items:end;margin-top:6px}
+  .bno{font-size:.85rem;color:var(--muted);padding-bottom:9px}
+  .hint{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+  .result{margin-top:20px;border:1px solid var(--accent);background:var(--accent-soft);
+    border-radius:12px;padding:18px}
+  .big{font-size:1.6rem;font-weight:700;color:var(--accent);line-height:1.35;margin:2px 0 0}
+  .big.req{color:var(--ng)}
+  .big.no{color:var(--ok)}
+  .sub2{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+  .checks{list-style:none;padding:0;margin:14px 0 0}
+  .checks li{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;margin-bottom:8px}
+  .checks .hd{font-size:.9rem;font-weight:600;margin:0}
+  .checks .dt{font-size:.82rem;color:var(--muted);margin:3px 0 0}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:5px;
+    padding:1px 7px;margin-right:7px;vertical-align:2px}
+  .tag.ok{background:var(--ok-soft);color:var(--ok)}
+  .tag.ng{background:var(--ng-soft);color:var(--ng)}
+  .tag.info{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+  .tablewrap{overflow-x:auto;margin-top:14px}
+  table{border-collapse:collapse;width:100%;font-size:.86rem;white-space:nowrap}
+  th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left}
+  th{color:var(--muted);font-weight:600}
+  .wraptbl table{white-space:normal}
+  .cap{font-size:.85rem;font-weight:600;margin:18px 0 0}
+  .ceil{font-size:.88rem;margin:10px 0 0}
+  .note{border-left:3px solid var(--accent);background:var(--accent-soft);
+    padding:14px 16px;border-radius:0 8px 8px 0;font-size:.88rem;margin:24px 0}
+  .law{background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:12px 14px;margin:14px 0;font-size:.86rem}
+  .law p{margin:0 0 6px;font-size:.86rem}
+  .law p:last-child{margin-bottom:0}
+  p,li{font-size:.94rem}
+  ul{padding-left:1.2em}
+  .src{font-size:.85rem;color:var(--muted)}
+  .src li{font-size:.85rem;overflow-wrap:anywhere}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;
+    color:var(--muted);font-size:.85rem}
+  footer a{color:var(--muted);margin-right:14px}
+  a{color:var(--accent)}
+  @media (max-width:400px){
+    .big{font-size:1.4rem}
+  }
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><a class="site" href="../../">← くらしの計算室</a></div></header>
+
+<main class="wrap">
+
+<h1>キッチンの内装制限の判定（こんろの周りをどこまで不燃にするか）</h1>
+<p class="sub">
+  一戸建ての住宅の台所が、建築基準法の<strong>内装制限</strong>（壁と天井の仕上げを燃えにくくする決まり）を受けるかを判定し、
+  受けるなら<strong>平成21年国土交通省告示第225号</strong>の方法で、<strong>こんろの周りのどこまでを不燃にすれば、残りを木材などで仕上げられるか</strong>を、
+  口ごとの位置と天井の高さから壁ごと・天井ごとに cm で出します。対面キッチンや板張りの LDK を考えるときの目安にしてください。
+</p>
+
+<div class="card">
+  <div class="sec">
+    <p class="ptitle">建物と台所</p>
+    <div class="grid3">
+      <div>
+        <label for="stories">階数（地階を含む）</label>
+        <input id="stories" type="number" inputmode="numeric" min="1" max="10" step="1" value="2">
+      </div>
+      <div>
+        <label for="area">延べ面積（㎡）</label>
+        <input id="area" type="number" inputmode="decimal" min="0" max="100000" step="0.01" value="105">
+      </div>
+      <div>
+        <label for="floor">台所のある階</label>
+        <select id="floor">
+          <option value="no" selected>最上階以外（2階建ての1階など）</option>
+          <option value="yes">最上階</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:10px">
+      <div>
+        <label for="fireproof">主要構造部が耐火構造か</label>
+        <select id="fireproof">
+          <option value="no" selected>耐火構造ではない</option>
+          <option value="yes">特定主要構造部を耐火構造にしている</option>
+          <option value="unknown">分からない</option>
+        </select>
+      </div>
+      <div>
+        <label for="windowless">台所のある室が「無窓の居室」か</label>
+        <select id="windowless">
+          <option value="no" selected>当たらない</option>
+          <option value="yes">当たる</option>
+          <option value="unknown">分からない</option>
+        </select>
+      </div>
+    </div>
+    <p class="hint">耐火構造かは確認申請書・設計図書で確かめます。分からなければ、制限を受ける側で判定します。無窓の居室は、床面積が50㎡を超え、開放できる窓などの面積が床面積の50分の1未満の居室など（施行令 第128条の3の2）です。</p>
+  </div>
+
+  <div class="sec">
+    <p class="ptitle">こんろ</p>
+    <div class="grid3">
+      <div>
+        <label for="equipment">加熱機器</label>
+        <select id="equipment">
+          <option value="gas" selected>ガスこんろ</option>
+          <option value="ih">IH クッキングヒーターだけ</option>
+        </select>
+      </div>
+      <div>
+        <label for="kw">一口あたりの発熱量</label>
+        <select id="kw">
+          <option value="ok" selected>すべての口が 4.2kW 以下</option>
+          <option value="over">4.2kW を超える口がある</option>
+          <option value="unknown">分からない</option>
+        </select>
+      </div>
+      <div>
+        <label for="otherFire">同じ室のストーブ・暖炉・いろり</label>
+        <select id="otherFire">
+          <option value="no" selected>ない</option>
+          <option value="yes">ある</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="ptitle">寸法（cm）</p>
+    <div class="grid">
+      <div>
+        <label for="ceiling">天井の高さ（床から）</label>
+        <input id="ceiling" type="number" inputmode="decimal" min="100" max="1000" step="0.1" value="240">
+      </div>
+      <div>
+        <label for="h0">こんろの加熱部の中心点の高さ（床から）</label>
+        <input id="h0" type="number" inputmode="decimal" min="0" max="300" step="0.1" value="88">
+      </div>
+    </div>
+    <p class="hint">「こんろ垂直距離」は加熱部（バーナー）の中心点から天井までで、天井の高さから中心点の高さを引いて求めます。天板の高さとは違うことがあります。</p>
+
+    <p class="ptitle" style="margin-top:14px">こんろの近くの壁</p>
+    <label class="chk"><input id="wBack" type="checkbox" checked>奥の壁がある</label>
+    <label class="chk"><input id="wLeft" type="checkbox" checked>左の壁がある</label>
+    <label class="chk"><input id="wRight" type="checkbox">右の壁がある</label>
+    <div style="max-width:16em">
+      <label for="rightX">右の壁の面の位置（左の基準から）</label>
+      <input id="rightX" type="number" inputmode="decimal" min="0" max="2000" step="0.1" value="">
+    </div>
+    <p class="hint">左右の位置は<strong>左の壁の面から</strong>（左の壁が無ければ、自分で決めた基準線から）、奥からの距離は<strong>奥の壁の面から</strong>（無ければ天板の奥の端から）測ります。範囲は80cmと「235cm − こんろ垂直距離」より遠い壁にはかからないので、遠い壁は入れなくてかまいません。</p>
+
+    <p class="ptitle" style="margin-top:14px">口ごとの加熱部の中心点の位置</p>
+    <div id="burnerRows"></div>
+    <p class="hint">使わない行は空欄のままにします。位置は実物を測ってください（下の例の値は説明用です）。</p>
+  </div>
+
+  <div class="actions">
+    <button type="button" data-preset="wallL">1階の壁付け（左に壁）</button>
+    <button type="button" data-preset="near">奥の口が壁から20cm</button>
+    <button type="button" data-preset="high">吹き抜けで天井が高い</button>
+    <button type="button" data-preset="island">アイランド（壁なし）</button>
+    <button type="button" data-preset="top">2階建ての2階</button>
+  </div>
+</div>
+
+<div class="result" aria-live="polite">
+  <div>台所の内装制限</div>
+  <p class="big" id="headline">—</p>
+  <p class="sub2" id="summary">建物と台所、こんろの寸法を入れてください。</p>
+
+  <div id="rangeBlock">
+    <p class="cap">不燃にする範囲（告示第225号・壁ごと）</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>壁</th><th>範囲</th><th>壁に沿った位置</th><th>床からの高さ</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="ceil" id="ceilText"></p>
+  </div>
+
+  <ul class="checks" id="checks"></ul>
+</div>
+
+<div class="note">
+  <strong>この結果は概算の目安です。</strong>
+  判定は建築基準法 第35条の2、施行令 第128条の4・第128条の5 と、平成21年国土交通省告示第225号（令和2年告示第1593号による改正後）に沿っています。
+  告示の文言には読み方が分かれうるところがあり、このツールは<strong>不燃にする範囲を広く出す側</strong>で読んでいます（下の「範囲の読み方」）。
+  <strong>ストーブ・暖炉・いろりの範囲、住宅以外の用途、IH だけの台所の扱い、LDK を垂れ壁で区切る扱い、消防の火災予防条例の離隔距離は判定していません。</strong>
+  <strong>最終的な判断は、設計者・施工会社と、工事する地域の特定行政庁（建築指導課など）や指定確認検査機関などの専門家にご確認ください。</strong>
+</div>
+
+<h2>この判定の根拠</h2>
+
+<h3>内装制限を受ける台所（施行令 第128条の4第4項）</h3>
+<div class="law">
+  <p>…建築物の調理室、浴室その他の室でかまど、こんろその他火を使用する設備若しくは器具を設けたものは、政令で定めるものを除き、政令で定める技術的基準に従つて、その壁及び天井（天井のない場合においては、屋根）の室内に面する部分の仕上げを防火上支障がないようにしなければならない。（建築基準法 第35条の2）</p>
+  <p>…階数が二以上の住宅（住宅で事務所、店舗その他これらに類する用途を兼ねるものを含む。…）の用途に供する建築物（特定主要構造部を耐火構造としたものを除く。）の最上階以外の階…に存する調理室…でかまど、こんろ…その他火を使用する設備又は器具を設けたもの（次条第六項において「内装の制限を受ける調理室等」という。）（施行令 第128条の4第4項）</p>
+</div>
+<p>
+  一戸建ての住宅では、<strong>2階建て以上の家の、最上階以外の階にある台所</strong>が制限を受けます。
+  2階建ての1階の台所は受け、<strong>2階（最上階）の台所や平屋の台所は受けません</strong>。
+  地階も階数に入ります（地階の倉庫・機械室などで水平投影面積が建築面積の8分の1以下のものを除く。施行令 第2条第1項第8号）。地下1階・地上1階の家は階数2で、地階の台所は最上階以外の階です。
+  特定主要構造部を耐火構造にした建物は除かれます。
+</p>
+
+<h3>制限を受けたらどうするか（施行令 第128条の5第6項と告示第225号）</h3>
+<div class="law">
+  <p>内装の制限を受ける調理室等は、その壁及び天井の室内に面する部分の仕上げを第一項第二号に掲げる仕上げとしなければならない。（施行令 第128条の5第6項）</p>
+  <p>二　次のイ又はロに掲げる仕上げ　イ　準不燃材料でしたもの　ロ　イに掲げる仕上げに準ずるものとして国土交通大臣が定める方法により国土交通大臣が定める材料の組合せによつてしたもの（同 第1項第2号）</p>
+</div>
+<p>
+  基本は<strong>台所の壁と天井の全部を準不燃材料</strong>で仕上げます。
+  その代わりに使えるのが告示第225号の方法で、<strong>こんろの周りの決まった範囲だけを不燃にすれば、残りの壁と天井は難燃材料か木材等（平成12年建設省告示第1439号第1第2号）で仕上げられます</strong>。
+  令和2年の改正（告示第1593号）で、一戸建て以外の住宅の台所なども使えるようになりました。ただし、施行令 第128条の5第1項〜第5項で別に制限を受ける室（無窓の居室など）と、ホテル・旅館・飲食店などの厨房は除かれます。
+</p>
+
+<h3>告示第225号のこんろの範囲（第一第一号）</h3>
+<div class="law">
+  <p>一　こんろ（専ら調理のために用いるものであつて、一口における一秒間当たりの発熱量が四・二キロワット以下のものに限る。…）を設けた室（こんろの加熱部の中心点を水平方向に二十五センチメートル移動したときにできる軌跡上の各点を、垂直上方に八十センチメートル移動したときにできる軌跡の範囲内の部分…に壁又は天井が含まれる場合にあつては、当該壁又は天井の間柱及び下地を特定不燃材料としたものに限る。）</p>
+  <p>イ　こんろの加熱部の中心点から天井までの垂直距離（…「こんろ垂直距離」…）が二百三十五センチメートル以上の場合にあつては、当該中心点を水平方向に八十センチメートル移動したときにできる軌跡上の各点を、垂直上方に二百三十五センチメートル移動したときにできる軌跡の範囲内の部分（…「こんろ可燃物燃焼部分」…）の壁及び天井の室内に面する部分の仕上げを、…</p>
+  <p>ロ　こんろ垂直距離が二百三十五センチメートル未満の場合にあつては、こんろの加熱部の中心点を水平方向に八十センチメートル移動したときにできる軌跡上の各点を、垂直上方にこんろ垂直距離だけ移動したときにできる軌跡の範囲内の部分及び当該中心点の垂直上方にある天井部の点を二百三十五センチメートルからこんろ垂直距離を減じた距離だけ移動したときにできる軌跡の範囲内の部分…</p>
+  <p>ハ　イ又はロの規定にかかわらず、こんろの加熱部の中心点を水平方向に二十五センチメートル移動したときにできる軌跡上の各点を、垂直上方に八十センチメートル移動したときにできる軌跡の範囲内の部分の壁及び天井の室内に面する部分の仕上げを特定不燃材料でするものとする。</p>
+  <p>ニ　イ又はロに規定する部分以外の部分の壁及び天井の室内に面する部分の仕上げを難燃材料又は…木材等…でするものとする。</p>
+</div>
+<div class="tablewrap wraptbl">
+  <table>
+    <thead><tr><th>範囲</th><th>形（口ごと）</th><th>仕上げ</th></tr></thead>
+    <tbody>
+      <tr><td>ハ</td><td>中心点から水平25cm・上へ80cm の円柱</td><td>特定不燃材料。範囲に入る壁・天井は間柱・下地も特定不燃材料</td></tr>
+      <tr><td>イ（こんろ垂直距離235cm以上）</td><td>中心点から水平80cm・上へ235cm の円柱</td><td rowspan="2">間柱・下地が特定不燃材料なら特定不燃材料。<br>それ以外は、せっこうボード12.5mm以上／繊維混入ケイ酸カルシウム板か繊維強化セメント板5.6mm以上を2枚以上／モルタル12mm以上</td></tr>
+      <tr><td>ロ（235cm未満）</td><td>水平80cm で天井までの円柱＋天井の点から「235cm − こんろ垂直距離」の範囲</td></tr>
+      <tr><td>ニ</td><td>上の範囲の外</td><td>難燃材料か木材等</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  <strong>特定不燃材料</strong>は、平成12年建設省告示第1400号の不燃材料のうち、コンクリート、れんが、瓦、陶磁器質タイル、繊維強化セメント板、厚さ3mm以上のガラス繊維混入セメント板、厚さ5mm以上の繊維混入ケイ酸カルシウム板、鉄鋼、金属板、モルタル、しっくい、石、厚さ12mm以上のせっこうボード（ボード用原紙の厚さ0.6mm以下）、ロックウール、グラスウール板です（第9号のアルミニウムと第11号のガラスは除かれます）。
+  範囲に回り縁・窓台などがあれば、その仕上げも特定不燃材料にします。
+  告示の第二は、こんろ可燃物燃焼部分の仕上げの表面に<strong>火炎の伝搬を著しく助長するような溝を設けない</strong>こと、イ（2）・ロの場合は必要に応じて着火を防止する措置をとることも求めています。
+</p>
+
+<h3>範囲の読み方（このツールが選んだもの）</h3>
+<ul>
+  <li><strong>ロの天井の範囲</strong>は、告示が「天井部の点を…移動したときにできる軌跡」とだけ書き、向きを書いていません。このツールは<strong>天井の点を中心とする半径（235cm − こんろ垂直距離）の球</strong>と読み、天井面では円、近くの壁では天井との入隅から下に半円状にかかるとして出します（告示の制定案は「球の範囲内の部分」と書いていました）。天井面の円だけと読むより広くなります</li>
+  <li>壁が範囲の境界にちょうど接する（中心点から25cm・80cm ちょうど）場合も、範囲に入るとします</li>
+  <li>壁の上の幅は cm 単位で外側へ切り上げ、天井の円の半径も切り上げます。天井から壁にかかる半円は、口ごとの範囲を囲む長方形でまとめて表示します</li>
+  <li>ハの「当該壁又は天井の間柱及び下地」がその壁のどこまでを指すかは、告示に書かれていません。範囲に入る部分を示すので、どこまで替えるかは特定行政庁に確かめてください</li>
+</ul>
+<p>
+  狭く出すと、木で仕上げた部分が違反になり、やり直しは仕上げを剥がす工事になります。広く出しても不燃の材料が少し増えるだけなので、広い側に倒しています。
+</p>
+
+<h2>よくある質問</h2>
+
+<h3>IH クッキングヒーターだけなら内装制限はかかりませんか</h3>
+<p>
+  政令と告示は「かまど、こんろ…その他火を使用する設備又は器具」と書くだけで、IH がこれに当たるかは書いていません。
+  このツールは IH を選んでも、当たる場合の範囲を出します。扱いは工事する地域の特定行政庁に確かめてください。
+</p>
+
+<h3>対面キッチンで LDK がひと続きのときは</h3>
+<p>
+  台所と LDK の間に壁などの区切りが無ければ、こんろを設けた室は LDK 全体です。告示第225号の方法を使わなければ、LDK の壁と天井の全部を準不燃材料にすることになります。
+  台所の部分を垂れ壁などで区切って別の室とみなす扱いは、特定行政庁ごとの基準によるので、このツールでは判定していません。
+  告示の方法なら、こんろの周りの範囲を不燃にすれば LDK の残りは木材などで仕上げられます。
+</p>
+
+<h3>消防の決まり（火災予防条例）とは別ですか</h3>
+<p>
+  別です。火を使う設備の位置や周りの可燃物との距離などは、市町村の火災予防条例で別に定められていて、建築基準法の内装制限を満たしても、そちらも満たす必要があります。このツールは火災予防条例を判定していません。
+</p>
+
+<h3>関連する計算</h3>
+<p>
+  台所の入れ替えや間取りの変更で建築確認が要るかは<a href="../reform-kakunin-yohi/">リフォームで建築確認が要るかの判定</a>、
+  24時間換気は<a href="../ventilation-volume/">必要換気量の計算</a>、壁と天井に張るせっこうボードの枚数は<a href="../gypsum-board-quantity/">石膏ボードの必要枚数</a>で出せます。
+</p>
+
+<h2>出典</h2>
+<ul class="src">
+  <li>建築基準法（昭和25年法律第201号）第35条の2
+    <a href="https://laws.e-gov.go.jp/law/325AC0000000201" rel="nofollow noopener" target="_blank">e-Gov 法令検索</a></li>
+  <li>建築基準法施行令（昭和25年政令第338号）第128条の3の2・第128条の4・第128条の5
+    <a href="https://laws.e-gov.go.jp/law/325CO0000000338" rel="nofollow noopener" target="_blank">e-Gov 法令検索</a></li>
+  <li>平成21年国土交通省告示第225号「準不燃材料でした内装の仕上げに準ずる仕上げを定める件」（平成28年告示第707号による改正後の本文）
+    <a href="https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006430.pdf" rel="nofollow noopener" target="_blank">PDF（国土交通省）</a></li>
+  <li>令和2年国土交通省告示第1593号（告示第225号の一部改正・新旧対照表）
+    <a href="https://www.mlit.go.jp/jutakukentiku/build/content/001381500.pdf" rel="nofollow noopener" target="_blank">PDF</a>
+    ／技術的助言 国住指第3311号（令和2年12月28日）
+    <a href="https://www.mlit.go.jp/jutakukentiku/build/content/001381501.pdf" rel="nofollow noopener" target="_blank">PDF</a></li>
+  <li>平成12年建設省告示第1400号「不燃材料を定める件」
+    <a href="https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006465.pdf" rel="nofollow noopener" target="_blank">PDF（国土交通省）</a></li>
+  <li>告示第225号の制定案（球の範囲の書き方の参考）
+    <a href="https://www.mlit.go.jp/common/000014150.pdf" rel="nofollow noopener" target="_blank">PDF</a></li>
+  <li>条文は e-Gov 法令API で取得した現行版（建築基準法・施行令とも2026年11月24日施行の版）を逐語で確認し、建築基準法の未施行の3版（2027年1月22日・5月26日、2028年7月30日施行）とも第35条の2の本文が同じことを確かめています（施行令に未施行の版はありません）。告示第225号は国土交通省の告示の制定・改正の一覧で、令和2年の改正の後に改正が無いことを確かめています。
+    導出は<a href="./calc.js">計算コード</a>のコメントに、境界値の検証は<a href="./calc.test.mjs">テスト</a>に残してあります</li>
+</ul>
+<p class="src">最終確認日: 2026年12月9日</p>
+
+</main>
+
+<footer class="wrap">
+  <a href="../../">トップ</a>
+  <a href="../../privacy.html">プライバシーポリシー</a>
+  <a href="../../contact.html">お問い合わせ</a>
+  <p>&copy; 2026 くらしの計算室</p>
+</footer>
+
+<script type="module">
+import { calculate } from "./calc.js";
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const TAGS = { ok: "受けない", ng: "要対応", info: "参考" };
+const ROWS = 4;
+
+$("burnerRows").innerHTML = Array.from({ length: ROWS }, (_, i) => `
+  <div class="brow">
+    <div class="bno">口${i + 1}</div>
+    <div><label for="bx${i}">左右の位置</label><input id="bx${i}" type="number" inputmode="decimal" min="0" max="2000" step="0.1"></div>
+    <div><label for="by${i}">奥からの距離</label><input id="by${i}" type="number" inputmode="decimal" min="0" max="2000" step="0.1"></div>
+  </div>`).join("");
+
+const cm = (v) => (v < 0 ? `−${-v}` : `${v}`);
+const spanText = (spans) => spans.map((s) => `${cm(s.from)}〜${cm(s.to)}cm`).join("、");
+const alongText = (w) => (w.along === "x" ? "左右 " : "奥から ");
+
+function read() {
+  return {
+    stories: $("stories").value,
+    totalAreaM2: $("area").value,
+    onTopFloor: $("floor").value,
+    fireproof: $("fireproof").value,
+    windowless: $("windowless").value,
+    equipment: $("equipment").value,
+    kw: $("kw").value,
+    otherFire: $("otherFire").value,
+    ceilingCm: $("ceiling").value,
+    burnerHeightCm: $("h0").value,
+    walls: { back: $("wBack").checked, left: $("wLeft").checked, right: $("wRight").checked, rightX: $("rightX").value },
+    burners: Array.from({ length: ROWS }, (_, i) => ({ x: $(`bx${i}`).value, y: $(`by${i}`).value })),
+  };
+}
+
+function render() {
+  $("rightX").disabled = !$("wRight").checked;
+  $("floor").disabled = Number($("stories").value) === 1;
+  const res = calculate(read());
+  const hl = $("headline");
+  hl.className = "big";
+  const checks = [];
+
+  if (!res.ok) {
+    hl.textContent = "—";
+    $("summary").textContent = res.errors[0];
+    $("rangeBlock").hidden = true;
+    $("checks").innerHTML = "";
+    return;
+  }
+
+  const bld = `${res.stories === 1 ? "平屋" : `${res.stories}階建て`}の${res.top ? "最上階" : "最上階以外の階"}`;
+  $("rangeBlock").hidden = res.verdict !== "restricted";
+
+  if (res.verdict === "out-of-scope") {
+    hl.textContent = "このツールの範囲外です";
+    $("summary").textContent = "階数3以上で延べ500㎡超、2階建てで延べ1,000㎡超、平屋で延べ3,000㎡超の建物は、居室も内装制限を受けます（施行令 第128条の4第2項・第3項、第128条の5第4項）。告示第225号の方法は、そうした規定で制限を受ける室には使えません。設計者に確かめてください。";
+  } else if (res.verdict === "restricted-all") {
+    hl.textContent = "内装制限を受けます（壁・天井の全部を準不燃材料に）";
+    hl.classList.add("req");
+    $("summary").textContent = res.reason === "windowless"
+      ? "台所のある室が無窓の居室に当たるので、施行令 第128条の5第5項で壁と天井の仕上げが制限され、告示第225号の方法（こんろの周りだけを不燃にする方法）は使えません。壁と天井の全部を準不燃材料で仕上げます。"
+      : "一口の発熱量が4.2kWを超えるこんろは告示第225号の「こんろ」に当たらず、国交省の技術的助言は、告示の条件に合わない火気使用設備がある室は壁と天井を準不燃材料で仕上げるよう求めています。";
+  } else if (res.verdict === "not-restricted") {
+    hl.textContent = "内装制限を受けません";
+    hl.classList.add("no");
+    $("summary").textContent = res.reason === "fireproof"
+      ? "特定主要構造部を耐火構造にした建物の台所は、施行令 第128条の4第4項で除かれます。"
+      : `${res.stories === 1 ? "平屋" : bld}の台所は、施行令 第128条の4第4項の「階数が二以上の住宅の最上階以外の階」に当たらないので、火気使用室としての内装制限を受けません。`;
+  } else {
+    hl.textContent = "内装制限を受けます";
+    hl.classList.add("req");
+    $("summary").textContent = `${bld}の台所なので、壁と天井を準不燃材料で仕上げるのが基本です。告示第225号の方法なら、下の範囲だけを不燃にすれば、残りの壁と天井は難燃材料か木材等で仕上げられます（こんろ垂直距離 ${res.H}cm・${res.caseI ? "235cm以上＝イ" : "235cm未満＝ロ"}）。`;
+
+    const rows = [];
+    for (const w of res.walls) {
+      if (w.inner) rows.push([w.label, "ハ: 特定不燃材料（間柱・下地も）", alongText(w) + spanText(w.inner.spans), `${w.inner.z.from}〜${w.inner.z.to}cm`]);
+      if (w.outer) rows.push([w.label, "こんろ可燃物燃焼部分", alongText(w) + spanText(w.outer.spans), `${w.outer.z.from}〜${w.outer.z.to}cm`]);
+      if (w.cap) rows.push([w.label, "天井の点からの範囲（ロ）", alongText(w) + spanText(w.cap.spans), `${w.cap.z.from}〜${w.cap.z.to}cm`]);
+      if (!w.inner && !w.outer && !w.cap) rows.push([w.label, "範囲にかからない", "—", "—"]);
+    }
+    $("rows").innerHTML = rows.length
+      ? rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")
+      : `<tr><td colspan="4">壁が入っていません（壁の範囲はありません）</td></tr>`;
+    $("ceilText").textContent = res.ceiling
+      ? `天井: 口ごとに、加熱部の中心点の真上の点から半径 ${res.ceiling.radius}cm の円（235 − ${res.H} ＝ ${Math.round(res.ceiling.rawRadius * 100) / 100}cm を切り上げ）。全部の口の円は、左右 ${cm(res.ceiling.box.x.from)}〜${cm(res.ceiling.box.x.to)}cm・奥から ${cm(res.ceiling.box.y.from)}〜${cm(res.ceiling.box.y.to)}cm の長方形に収まります。`
+      : `天井: こんろ垂直距離が235cm以上なので、天井は範囲に入りません（壁は中心点から上へ235cm＝床から ${Math.ceil(res.outerTop)}cm まで）。`;
+
+    checks.push({ status: "ng", title: "こんろ可燃物燃焼部分の仕上げ",
+      detail: "間柱・下地が特定不燃材料なら、仕上げも特定不燃材料。そうでなければ、せっこうボード12.5mm以上、繊維混入ケイ酸カルシウム板か繊維強化セメント板5.6mm以上を2枚以上、モルタル12mm以上のいずれか。仕上げの表面に火炎の伝搬を著しく助長する溝を設けないこと（告示第225号 第一第一号イ・ロ、第二）。" });
+    checks.push({ status: "info", title: "範囲の外の壁と天井は、難燃材料か木材等で仕上げられます",
+      detail: "告示第225号 第一第一号ニ。木材等は平成12年建設省告示第1439号第1第2号に定めるものです。範囲に回り縁・窓台があれば、その仕上げは特定不燃材料にします。" });
+    if (res.walls.some((w) => w.cap)) {
+      checks.push({ status: "info", title: "「天井の点からの範囲」は、天井との入隅から下に半円状にかかる部分です",
+        detail: "このツールは告示ロの天井の範囲を球と読み、壁にかかる部分を、口ごとの範囲を囲む長方形で広めに表示しています。天井面の円だけと読む特定行政庁もありえます。" });
+    }
+    const negative = res.walls.some((w) => [w.inner, w.outer, w.cap].some((p) => p && p.spans.some((s) => s.from < 0)))
+      || (res.ceiling && (res.ceiling.box.x.from < 0 || res.ceiling.box.y.from < 0));
+    if (negative) {
+      checks.push({ status: "info", title: "マイナスの位置は、基準線より外側です",
+        detail: "左の壁や奥の壁が無いときは、基準線の外にも範囲が出ます。そこに壁や天井が無ければ、その部分は考えなくてかまいません。" });
+    }
+  }
+
+  const F = new Set(res.flags);
+  if (F.has("studs")) {
+    const nos = [...new Set(res.walls.flatMap((w) => (w.inner ? w.inner.burners : [])))].join("・");
+    checks.unshift({ status: "ng", title: `口${nos}の中心が壁から25cm以内です。その壁の間柱・下地も特定不燃材料にする必要があります`,
+      detail: "告示第225号 第一第一号のかっこ書き。木の間柱・下地のままでは告示の方法が使えず、壁と天井の全部を準不燃材料にすることになります。こんろを壁から離すか、その部分の間柱・下地を鋼製などにするかを設計者と決めてください。どこまで替えるかは特定行政庁に確かめてください。" });
+  }
+  if (F.has("fireproof-unknown")) checks.push({ status: "info", title: "耐火構造か分からないので、制限を受ける側で判定しました",
+    detail: "特定主要構造部を耐火構造にした建物なら制限を受けません（施行令 第128条の4第4項）。確認申請書・設計図書で確かめてください。" });
+  if (F.has("windowless-unknown")) checks.push({ status: "info", title: "無窓の居室に当たるなら、告示の方法は使えません",
+    detail: "施行令 第128条の5第5項で制限を受ける室は告示第225号の対象から除かれ、壁と天井の全部を準不燃材料にします。LDK が床面積50㎡を超えるなら、開放できる窓などの面積を設計者に確かめてください。" });
+  if (F.has("windowless-unknown-top")) checks.push({ status: "info", title: "無窓の居室に当たるなら、最上階でも制限を受けます",
+    detail: "施行令 第128条の5第5項は、無窓の居室を階にかかわらず制限します。" });
+  if (F.has("kw-unknown")) checks.push({ status: "info", title: "一口の発熱量が4.2kW以下かを確かめてください",
+    detail: "告示第225号の「こんろ」は、専ら調理用で一口の一秒間当たりの発熱量が4.2kW以下のものに限られます。超える口があれば告示の方法は使えません。こんろの仕様書で確かめてください。" });
+  if (F.has("ih")) checks.push({ status: "info", title: "IH だけの台所が「火を使用する設備」に当たるかは、政令にも告示にも書かれていません",
+    detail: "表示は当たる場合の範囲です。工事する地域の特定行政庁に扱いを確かめてください。" });
+  if (F.has("other-fire")) checks.push({ status: "info", title: "ストーブ・暖炉・いろりの範囲は計算していません",
+    detail: "告示第225号 第一第二号〜第四号に別の範囲の決め方があります。条件に合わない火気使用設備が同じ室にあると、国交省の技術的助言（国住指第3311号）は室の壁と天井を準不燃材料にするよう求めています。" });
+  if (res.verdict === "not-restricted") checks.push({ status: "info", title: "内装制限を受けなくても、消防の火災予防条例は別にかかります",
+    detail: "こんろと周りの可燃物との離隔距離などは市町村の火災予防条例で定められています。" });
+
+  $("checks").innerHTML = checks.map((x) =>
+    `<li><p class="hd"><span class="tag ${x.status}">${TAGS[x.status]}</span>${esc(x.title)}</p>` +
+    `<p class="dt">${esc(x.detail)}</p></li>`).join("");
+}
+
+const PRESETS = {
+  wallL: { stories: 2, floor: "no", ceiling: 240, h0: 88, walls: [true, true, false, ""], burners: [[40, 45], [70, 45], [55, 28]] },
+  near: { stories: 2, floor: "no", ceiling: 240, h0: 88, walls: [true, false, false, ""], burners: [[30, 45], [70, 45], [50, 20]] },
+  high: { stories: 2, floor: "no", ceiling: 330, h0: 88, walls: [true, true, false, ""], burners: [[40, 45], [70, 45], [55, 28]] },
+  island: { stories: 2, floor: "no", ceiling: 240, h0: 88, walls: [false, false, false, ""], burners: [[40, 45], [70, 45], [55, 28]] },
+  top: { stories: 2, floor: "yes", ceiling: 240, h0: 88, walls: [true, true, false, ""], burners: [[40, 45], [70, 45], [55, 28]] },
+};
+
+function applyPreset(p) {
+  $("stories").value = p.stories;
+  $("floor").value = p.floor;
+  $("ceiling").value = p.ceiling;
+  $("h0").value = p.h0;
+  [$("wBack").checked, $("wLeft").checked, $("wRight").checked, $("rightX").value] = p.walls;
+  for (let i = 0; i < ROWS; i++) {
+    const b = p.burners[i];
+    $(`bx${i}`).value = b ? b[0] : "";
+    $(`by${i}`).value = b ? b[1] : "";
+  }
+  render();
+}
+
+for (const el of document.querySelectorAll(".card input, .card select")) {
+  el.addEventListener("input", render);
+  el.addEventListener("change", render);
+}
+for (const btn of document.querySelectorAll("[data-preset]")) {
+  btn.addEventListener("click", () => applyPreset(PRESETS[btn.dataset.preset]));
+}
+applyPreset(PRESETS.wallL);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>介護福祉士修学資金の返還免除まで何日 — 在職1,825日・従事900日の計算</title>
+<meta name="description" content="介護福祉士修学資金・実務者研修受講資金・再就職準備金の返還免除に届くかを、勤務先ごとの在職期間と勤務した日数から計算。国の標準（5年＝在職1,825日かつ従事900日、2年＝730日かつ360日）で、あと何日・いつ届くかと、転職の空白・休職の扱いを出します。">
+<link rel="canonical" href="https://keisanshitsu.github.io/tools/kaigo-shugaku-menjo/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="くらしの計算室">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="介護福祉士修学資金の返還免除まで何日 — 在職1,825日・従事900日の計算">
+<meta property="og:description" content="勤務先ごとの在職期間と勤務した日数から、介護福祉士修学資金・実務者研修受講資金・再就職準備金の返還免除（5年＝在職1,825日かつ従事900日など）にあと何日か、いつ届くかを計算します。">
+<meta property="og:url" content="https://keisanshitsu.github.io/tools/kaigo-shugaku-menjo/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "介護福祉士修学資金等の返還免除までの日数の計算",
+  "description": "厚生労働省の通知（介護福祉士修学資金等貸付制度の運営について 11（7））の標準で、勤務先ごとの在職期間と業務に従事した日数から、介護福祉士修学資金・社会福祉士修学資金・介護福祉士実務者研修受講資金・再就職準備金・障害福祉分野就職支援金の返還免除に届くかと、届く見込みの日を計算します。",
+  "url": "https://keisanshitsu.github.io/tools/kaigo-shugaku-menjo/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "くらしの計算室",
+    "url": "https://keisanshitsu.github.io/"
+  }
+}
+</script>
+<style>
+  :root{
+    --bg:#fbfbfa; --fg:#1c1b19; --muted:#6b6862;
+    --line:#e5e2dc; --card:#fff; --accent:#0f6cbd; --accent-soft:#eef5fc;
+    --ok:#1f7a45; --ok-soft:#eaf6ef; --ng:#b3261e; --ng-soft:#fdeeed;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#17181a; --fg:#e9e8e5; --muted:#a3a09a;
+           --line:#2e3033; --card:#1f2123; --accent:#6cb6f5; --accent-soft:#1b2733;
+           --ok:#5fd08a; --ok-soft:#16261d; --ng:#ff8a80; --ng-soft:#2a1a19; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.75;-webkit-text-size-adjust:100%}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  header{border-bottom:1px solid var(--line);padding:16px 0}
+  .site{font-size:.85rem;color:var(--muted);text-decoration:none}
+  h1{font-size:1.35rem;margin:28px 0 6px;line-height:1.5}
+  .sub{color:var(--muted);font-size:.92rem;margin:0 0 28px}
+  h2{font-size:1.05rem;margin:36px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+  h3{font-size:.95rem;margin:22px 0 6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:3px}
+  input,select{width:100%;padding:9px 10px;font-size:1rem;color:var(--fg);
+    background:var(--bg);border:1px solid var(--line);border-radius:8px}
+  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+  button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);
+    background:var(--card);color:var(--fg);padding:9px 14px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media (max-width:420px){ .grid{grid-template-columns:minmax(0,1fr)} }
+  .full{grid-column:1/-1}
+  .job{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px}
+  .job .ttl{font-size:.85rem;font-weight:600;margin:0 0 8px}
+  .hint{font-size:.78rem;color:var(--muted);margin:8px 0 0}
+  .result{margin-top:20px;border:1px solid var(--accent);background:var(--accent-soft);
+    border-radius:12px;padding:18px}
+  .big{font-size:1.7rem;font-weight:700;color:var(--accent);line-height:1.3;margin:2px 0 0}
+  .sub2{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+  .checks{list-style:none;padding:0;margin:14px 0 0}
+  .checks li{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;margin-bottom:8px}
+  .checks .hd{font-size:.9rem;font-weight:600;margin:0}
+  .checks .dt{font-size:.82rem;color:var(--muted);margin:3px 0 0}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:5px;
+    padding:1px 7px;margin-right:7px;vertical-align:2px}
+  .tag.ok{background:var(--ok-soft);color:var(--ok)}
+  .tag.ng{background:var(--ng-soft);color:var(--ng)}
+  .tag.info{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+  .tablewrap{overflow-x:auto;margin-top:14px}
+  table{border-collapse:collapse;width:100%;font-size:.86rem;white-space:nowrap}
+  th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted);font-weight:600}
+  .cap{font-size:.85rem;font-weight:600;margin:18px 0 0}
+  .note{border-left:3px solid var(--accent);background:var(--accent-soft);
+    padding:14px 16px;border-radius:0 8px 8px 0;font-size:.88rem;margin:24px 0}
+  .law{background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:12px 14px;margin:14px 0;font-size:.86rem}
+  .law p{margin:0 0 6px;font-size:.86rem}
+  .law p:last-child{margin-bottom:0}
+  .formula{background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:10px 14px;margin:12px 0;font-size:.9rem;overflow-x:auto;white-space:nowrap}
+  p,li{font-size:.94rem}
+  ul{padding-left:1.2em}
+  .src{font-size:.85rem;color:var(--muted)}
+  .src li{font-size:.85rem;overflow-wrap:anywhere}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;
+    color:var(--muted);font-size:.85rem}
+  footer a{color:var(--muted);margin-right:14px}
+  a{color:var(--accent)}
+  @media (max-width:400px){
+    .big{font-size:1.45rem}
+  }
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><a class="site" href="../../">← くらしの計算室</a></div></header>
+
+<main class="wrap">
+
+<h1>介護福祉士修学資金等の返還免除までの日数の計算</h1>
+<p class="sub">
+  介護福祉士修学資金は、登録した後に都道府県内の介護の仕事を<strong>5年</strong>（実務者研修受講資金・再就職準備金は<strong>2年</strong>）続けると返還が免除されます。
+  その「5年」を国の通知は<strong>在職期間が通算1,825日以上、かつ、業務に従事した期間が900日以上</strong>と数えることを標準にしています。
+  勤務先ごとの入職日・退職日と勤務した日数を入れると、<strong>いま何日か・あと何日か・今の勤務を続けていつ届くか</strong>を出します。
+  転職の間の空白、休職（育児休業など）、パートで勤務日数が少ない場合の扱いも示します。
+</p>
+
+<div class="card">
+  <div class="grid">
+    <div class="full">
+      <label for="type">借りた資金</label>
+      <select id="type">
+        <option value="kaigo5">介護福祉士修学資金・社会福祉士修学資金（5年）</option>
+        <option value="kaigo3">同（過疎地域で従事・中高年離職者＝3年）</option>
+        <option value="jitsumu">介護福祉士実務者研修受講資金（2年）</option>
+        <option value="saishushoku">離職した介護人材の再就職準備金（2年）</option>
+        <option value="shogai">障害福祉分野就職支援金（2年）</option>
+      </select>
+    </div>
+    <div id="regBox">
+      <label for="registration">介護福祉士（社会福祉士）の登録日</label>
+      <input id="registration" type="date" value="">
+    </div>
+    <div>
+      <label for="asOf">基準日（ふつうは今日）</label>
+      <input id="asOf" type="date" value="">
+    </div>
+  </div>
+  <p class="hint" id="kisanHint">修学資金・実務者研修受講資金は、登録日と介護の仕事を始めた日の<strong>遅いほう</strong>から数えます。再就職準備金・障害福祉分野就職支援金は、働き始めた日から数えます。</p>
+
+  <div id="jobs"></div>
+  <p class="hint">
+    貸付を受けた都道府県の区域内で、返還免除の対象の業務（介護職員など）に就いた勤務先だけを、古い順に入れてください（法人の人事異動で区域外に出た期間は入れてかまいません）。
+    「実際に勤務した日数」は起算日より後に出勤した日の数です（勤務先が証明する業務従事期間の日数）。分からなければ「週の勤務日数」から推定します。
+  </p>
+
+  <div class="actions">
+    <button type="button" data-preset="tenshoku">修学資金・転職して1か月空いた</button>
+    <button type="button" data-preset="part">再就職準備金・週3日のパート</button>
+    <button type="button" data-preset="ikukyu">実務者研修・育休をはさむ</button>
+    <button type="button" data-preset="clear">すべて消す</button>
+  </div>
+</div>
+
+<div class="result" aria-live="polite">
+  <div id="kicker">返還免除の目安</div>
+  <p class="big" id="headline">—</p>
+  <p class="sub2" id="summary">借りた資金と勤務先を入れてください。</p>
+
+  <p class="cap">在職期間と業務に従事した日数</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>勤務先</th><th>数える期間</th><th>在職（日）</th><th>従事（日）</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <ul class="checks" id="checks"></ul>
+</div>
+
+<div class="note">
+  <strong>この結果は概算です。</strong>
+  厚生労働省の通知が「標準」として示す数え方（在職期間と業務に従事した期間の日数）で計算しています。
+  実際の数え方・対象の業務・転職の間の空白の扱いは、<strong>貸付を受けた都道府県（社会福祉協議会など）</strong>が決めます。
+  返還免除の申請は、退職や転職の前に<strong>貸付を受けた社会福祉協議会の担当窓口</strong>に確かめてください。返還や延滞の相談が必要なときは、弁護士などの専門家にご確認ください。
+  介護の職場の配置については<a href="../care-staff-ratio/">介護施設の人員配置基準の計算</a>・<a href="../houmon-kaigo-saseki/">訪問介護のサービス提供責任者の必要数の計算</a>もあります。
+</div>
+
+<h2>この計算の根拠</h2>
+
+<h3>5年・3年・2年は「在職期間」と「業務に従事した期間」の両方で数える</h3>
+<div class="law">
+  <p>（７）実施要綱第12の１に規定する返還免除対象期間、実施要綱第12の２の「３年」、12の３、４及び５の「２年」の計算については、次の①から③までに掲げる方法を標準として都道府県等が定めることとする。</p>
+  <p>① ５年 在職期間が通算1,825日以上であり、かつ、業務に従事した期間が900日以上</p>
+  <p>② ３年 在職期間が通算1,095日以上であり、かつ、業務に従事した期間が540日以上、</p>
+  <p>③ ２年 在職期間が通算730日以上であり、かつ、業務に従事した期間が360日以上、</p>
+  <p>なお、ホームヘルパー・家政婦等の業務に従事した者に係る在職期間については、市町村及び有料職業紹介所の登録期間を含めて差し支えないものとし、同時に２以上の市町村等において業務に従事した期間は１の期間として計算し、通算しないものとすること。</p>
+  <p>（厚生労働省社会・援護局長通知「介護福祉士修学資金等貸付制度の運営について」平成30年2月1日 社援発0201第3号、最終改正 令和3年5月7日 社援発0507第1号　11（7））</p>
+</div>
+<div class="formula">5年＝在職 1,825日以上 かつ 従事 900日以上　／　3年＝1,095日 かつ 540日　／　2年＝730日 かつ 360日</div>
+<p>
+  「在職期間」は勤務先に在籍していた日数、「業務に従事した期間」は実際に勤務した日数です。
+  大阪府社会福祉協議会の令和7年度の募集要領は「５年間とは、在職期間（休職期間は除く）が通算 1,825 日以上であり、かつ、業務に従事した日数が 900 日以上を指します。」と書き、
+  岩手県社会福祉協議会の貸付要領（令和6年1月15日改正）は「勤務期間の算定は、次の各号に掲げる要件を標準として、一日単位で行う。」と定めています。
+  埼玉県社会福祉協議会の令和7年度の手引き、千葉県社会福祉協議会の運営要領（令和8年3月27日改正）も同じ1,825日・900日です。
+</p>
+<p>
+  3つとも、従事の日数は在職の日数の約49%（900÷1,825）です。週あたりに直すと<strong>約3.45日</strong>なので、
+  <strong>平均して週3.45日より少ない勤務では、在職期間が5年（2年）に届いても従事の日数が足りず</strong>、そのぶん長く勤める必要があります。週3日なら、2年ものでも約2年3か月半かかります。
+</p>
+
+<h3>いつから数えるか（実施要綱 第12）</h3>
+<div class="law">
+  <p>（１）介護福祉士養成施設を卒業した日から１年以内に介護福祉士の登録を行い、…都道府県…の区域…内において、…返還免除対象業務…に従事し、かつ、介護福祉士の登録日と当該返還免除対象業務に従事した日のいずれか遅い日の属する月以降、５年（過疎地域…において返還免除対象業務に従事した場合又は中高年離職者（入学時に45歳以上の者であって、離職して２年以内のものをいう。）が返還免除対象業務に従事した場合は、３年）（以下「返還免除対象期間」という。）の間、引き続き、これらの業務に従事したとき。</p>
+  <p>ただし、法人における人事異動等により、貸付けを受けた者の意思によらず、貸付けを受けた都道府県の区域外において返還免除対象業務に従事した期間については、返還免除対象期間に算入して差し支えない。</p>
+  <p>また、返還免除対象業務に従事後、他種の養成施設等における修学、災害、疾病、負傷、その他やむを得ない事由により返還免除対象業務に従事できない期間が生じた場合は、返還免除対象期間には算入しないものとするが、引き続き、返還免除対象業務に従事しているものとして取り扱うこととする。</p>
+  <p>（厚生労働事務次官通知「介護福祉士修学資金等の貸付けについて」平成30年2月1日 厚生労働省発社援0201第2号、最終改正 令和3年5月7日 厚生労働省発社援0507第3号　別紙 実施要綱 第12 の1（1）。3（1）の実務者研修受講資金も「介護福祉士の登録日と当該返還免除対象業務に従事した日のいずれか遅い日の属する月以降、２年の間」。4（1）の再就職準備金は「介護職員等として就労した日から…２年の間」、5（1）の障害福祉分野就職支援金は「障害福祉職員として就労した日から…２年の間」。6 の社会福祉士修学資金は「１を準用する。」）</p>
+</div>
+<p>
+  通知は「遅い日の<strong>属する月以降</strong>」と書いていますが、このツールは月の初日に遡らず、<strong>遅いほうの日そのものから</strong>数えます（数える日が少なくなる側）。
+  月の初日から数える都道府県なら、届く日はそのぶん早まります。
+  また、入職日と退職日の両方を1日として数えています（4月1日から翌年3月31日までが365日）。入職日を数えない数え方なら、届く日は1日後です。
+</p>
+<p>
+  「その他やむを得ない事由」は「例えば育児休業等の実施要綱第12に規定する業務に従事することが困難であると客観的に判断できる場合であること。」です（局長通知 11（5））。
+  休職した日数は<strong>在職期間から引き</strong>、そのうえで勤務が続いているものとして扱います。
+</p>
+
+<h3>転職の間の空白は、都道府県によって扱いが違う</h3>
+<p>
+  国の通知は「引き続き」と書くだけで、勤務先を替えた間の空白の扱いを決めていません。都道府県の文書を読むと、扱いが分かれています。
+</p>
+<div class="law">
+  <p>■転職等により、複数の施設・事業所に従事した場合は、引き続き従事しているものとみなし、業務期間として通算します。（大阪府社会福祉協議会「令和７（2025）年度対象『介護福祉士修学資金』修学生募集要領」）</p>
+  <p>Ａ．原則、就業していない期間がある場合は返還対象となります。ただし出産や病気等の理由があれば、考慮できる場合がありますので、お問い合わせください。（千葉県「介護福祉士等修学資金Ｑ＆Ａ」の「転職等の理由により就業していない期間がありますが、免除の対象となりますか？」への回答）</p>
+</div>
+<p>
+  このツールは空白の日を数えずに合計し、空白があれば<strong>「引き続き」が切れるおそれがある</strong>と表示します。合計の日数が届いていても、免除になるとは限りません。
+  転職するなら、<strong>退職日の翌日に次の勤務先に入職する</strong>（空白を作らない）のがいちばん確実です。
+</p>
+
+<h2>よくある質問</h2>
+
+<h3>途中で辞めたら全額返すのですか</h3>
+<p>
+  返還免除の条件を満たす前に対象の業務をやめ、戻る意思が無くなれば、原則として返還になります（実施要綱 第13）。
+  一部を免除する「裁量免除」（実施要綱 第15 の3）もありますが、貸付を受けた期間（実務者研修受講資金・再就職準備金・障害福祉分野就職支援金は180日）以上従事したことが前提で、局長通知は次のように書いています。
+</p>
+<div class="law">
+  <p>なお、適用に当たっては、適用は機械的に行うことなく貸付けを受けた者の状況を十分把握の上、個別に適用すべきものであること。この場合、貸付けを受けた期間以上所定の業務に従事した者であっても、本人の責による事由により免職された者、特別な事情がなく恣意的に退職した者等については、適用すべきではないこと。（局長通知 13（1））</p>
+</div>
+<p>
+  千葉県社会福祉協議会・岩手県社会福祉協議会の要領は、裁量免除を「真にやむを得ない場合に限り」としています。
+  自分の都合で辞めた場合に一部が免除されるとは考えないほうが安全なので、このツールは<strong>裁量免除の額を計算しません</strong>。
+</p>
+
+<h3>パートや夜勤で勤務日数が少ないと、どうなりますか</h3>
+<p>
+  在職期間（在籍した日数）が1,825日に届いても、実際に勤務した日数が900日に届かなければ、まだ5年に足りません。
+  週3日の勤務を続けると、900日に届くのは在籍から約5年9か月後（900×7÷3＝2,100日）です。
+  夜勤の「2暦日にまたがる1回の勤務」を何日と数えるかは、勤務先が証明する日数によります（このツールは入れた日数をそのまま使います）。
+</p>
+
+<h3>どの職種なら対象ですか</h3>
+<p>
+  対象の業務は、昭和63年2月12日 社庶第29号の通知の別添1・別添2に定める職種と施設の長です（実施要綱 第12）。介護職員として働く場合はふつう当てはまりますが、
+  生活相談員・介護支援専門員（ケアマネジャー）を対象外とする都道府県があります（静岡県・千葉県の案内）。職種は計算に入れていないので、迷ったら社会福祉協議会に確かめてください。
+</p>
+
+<h3>福祉系高校修学資金や介護分野就職支援金は計算できますか</h3>
+<p>
+  福祉系高校修学資金と介護分野就職支援金は別の要綱（地域医療介護総合確保基金の事業）なので、このツールの範囲外です。
+  岩手県社会福祉協議会の要領のように、同じ1,825日などの数え方を当てている都道府県もあります。
+</p>
+
+<h2>出典</h2>
+<ul class="src">
+  <li>厚生労働事務次官通知「介護福祉士修学資金等の貸付けについて」（平成30年2月1日 厚生労働省発社援0201第2号、最終改正 令和3年5月7日 厚生労働省発社援0507第3号）別紙 介護福祉士修学資金等貸付制度実施要綱 第12・第13・第15（福井県社会福祉協議会の掲載）
+    <a href="https://www.f-shakyo.or.jp/files/uploads/33%20R3.5.7（次官通知）介護福祉士修学資金等の貸付けについて.pdf" rel="nofollow noopener" target="_blank">PDF</a></li>
+  <li>厚生労働省社会・援護局長通知「介護福祉士修学資金等貸付制度の運営について」（平成30年2月1日 社援発0201第3号、最終改正 令和3年5月7日 社援発0507第1号）11（5）・11（7）・13（福井県社会福祉協議会の掲載）
+    <a href="https://www.f-shakyo.or.jp/files/uploads/34%20R3.5.7（局長通知）介護福祉士修学資金等貸付制度の運営について.pdf" rel="nofollow noopener" target="_blank">PDF</a></li>
+  <li>岩手県社会福祉協議会「介護福祉士修学資金等貸付要領」（令和6年1月15日改正）第15条・第18条
+    <a href="https://iwate-shakyo.or.jp/kenmin/datafiles/shugaku/boshu_high-school_r7_06.pdf" rel="nofollow noopener" target="_blank">PDF</a></li>
+  <li>大阪府社会福祉協議会「令和7（2025）年度対象『介護福祉士修学資金』修学生募集要領」
+    <a href="https://www.osakafusyakyo.or.jp/syuugakushikin/wp-content/uploads/2025/03/①令和7年度　介護福祉士修学資金募集要領.pdf" rel="nofollow noopener" target="_blank">PDF</a></li>
+  <li>埼玉県社会福祉協議会「令和7年度 介護福祉士修学資金貸付の手引き」（令和7年10月）
+    <a href="https://jinzai.fukushi-saitama.or.jp/kanri/download.php?file=kaigoloan.2.74.pdf&amp;org=kstebikiall-202510.pdf" rel="nofollow noopener" target="_blank">PDF</a></li>
+  <li>千葉県社会福祉協議会「介護福祉士修学資金等貸付運営要領」（令和8年3月27日改正）第11条・第12条
+    <a href="https://www.chibakenshakyo.net/pdf/2026/l_hi_re/%E4%BB%8B%E8%AD%B7%E7%A6%8F%E7%A5%89%E5%A3%AB%E4%BF%AE%E5%AD%A6%E8%B3%87%E9%87%91%E7%AD%89%E8%B2%B8%E4%BB%98%E9%81%8B%E5%96%B6%E8%A6%81%E9%A0%98.pdf" rel="nofollow noopener" target="_blank">PDF</a></li>
+  <li>千葉県「介護福祉士等修学資金Ｑ＆Ａ」
+    <a href="https://www.pref.chiba.lg.jp/kenshidou/jinzai/documents/qa.docx" rel="nofollow noopener" target="_blank">Word</a></li>
+  <li>厚生労働省「介護福祉士・社会福祉士を目指す方々へ（修学資金貸付制度のご案内）」
+    <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/kaigo_koureisha/newpage_15126.html" rel="nofollow noopener" target="_blank">厚生労働省</a></li>
+  <li>国の通知2本は最終改正（令和3年5月7日）の版を読みました。それより新しい改正は見つけられず、2024〜2026年に改正された都道府県の要領・手引き（岩手 令和6年1月・大阪 令和7年度・埼玉 令和7年10月・千葉 令和8年3月）も、いずれも同じ1,825日・900日の数え方を使っています。
+    導出は<a href="./calc.js">計算コード</a>のコメントに、境界値の検証は<a href="./calc.test.mjs">テスト</a>に残してあります</li>
+</ul>
+<p class="src">最終確認日: 2026年12月12日</p>
+
+</main>
+
+<footer class="wrap">
+  <a href="../../">トップ</a>
+  <a href="../../privacy.html">プライバシーポリシー</a>
+  <a href="../../contact.html">お問い合わせ</a>
+  <p>&copy; 2026 くらしの計算室</p>
+</footer>
+
+<script type="module">
+import { calculate, TYPES, MAX_JOBS, fmtDate, isoDate } from "./calc.js";
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const todayJst = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+const num = (n) => n.toLocaleString("ja-JP");
+const short = (n) => { const [y, m, d] = isoDate(n).split("-").map(Number); return `${y}/${m}/${d}`; };
+
+$("jobs").innerHTML = Array.from({ length: MAX_JOBS }, (_, i) => `
+  <div class="job">
+    <p class="ttl">勤務先${i + 1}</p>
+    <div class="grid">
+      <div><label for="start${i}">入職日</label><input id="start${i}" type="date"></div>
+      <div><label for="end${i}">退職日（在職中なら空欄）</label><input id="end${i}" type="date"></div>
+      <div><label for="worked${i}">実際に勤務した日数（分かれば）</label><input id="worked${i}" type="number" inputmode="numeric" min="0" max="36500" step="1" placeholder="例: 480"></div>
+      <div><label for="weekly${i}">週の勤務日数</label><input id="weekly${i}" type="number" inputmode="decimal" min="0" max="7" step="0.5" placeholder="例: 5"></div>
+      <div class="full"><label for="leave${i}">休職した日数（育児休業・病気など。起算日より後の分）</label><input id="leave${i}" type="number" inputmode="numeric" min="0" max="36500" step="1" placeholder="例: 0"></div>
+    </div>
+  </div>`).join("");
+
+const PRESETS = {
+  tenshoku: { type: "kaigo5", registration: "2023-05-12",
+    jobs: [{ start: "2023-04-01", end: "2025-08-31", weekly: "5" }, { start: "2025-10-01", weekly: "4" }] },
+  part: { type: "saishushoku", registration: "",
+    jobs: [{ start: "2025-06-01", weekly: "3" }] },
+  ikukyu: { type: "jitsumu", registration: "2024-04-15",
+    jobs: [{ start: "2023-10-01", weekly: "5", leave: "300" }] },
+  clear: { type: "kaigo5", registration: "", jobs: [] },
+};
+
+function read() {
+  return {
+    type: $("type").value,
+    registration: $("registration").value,
+    asOf: $("asOf").value,
+    jobs: Array.from({ length: MAX_JOBS }, (_, i) => ({
+      start: $(`start${i}`).value, end: $(`end${i}`).value,
+      worked: $(`worked${i}`).value, weekly: $(`weekly${i}`).value, leave: $(`leave${i}`).value,
+    })),
+  };
+}
+
+function render() {
+  const t = TYPES[$("type").value];
+  $("regBox").style.display = t && t.startRule === "registration" ? "" : "none";
+  const res = calculate(read());
+  if (!res.ok) {
+    $("kicker").textContent = "返還免除の目安";
+    $("headline").textContent = "—";
+    $("summary").textContent = res.errors[0];
+    $("rows").innerHTML = "";
+    $("checks").innerHTML = "";
+    return;
+  }
+  const n = res.need;
+  const kisanText = `${fmtDate(res.kisan)}から数えて`;
+  if (res.reached) {
+    $("kicker").textContent = `${res.years}年の目安（在職${num(n.inOffice)}日・従事${num(n.worked)}日）`;
+    $("headline").textContent = "届いています";
+    $("summary").textContent = `${kisanText}、在職${num(res.inOffice)}日・従事${num(res.worked)}日（${fmtDate(res.asOf)}時点）。`;
+  } else if (res.projection.possible) {
+    $("kicker").textContent = "両方がそろう見込みの日";
+    $("headline").textContent = fmtDate(res.projection.date);
+    $("summary").textContent = `${kisanText}、在職${num(res.inOffice)}日・従事${num(res.worked)}日（${fmtDate(res.asOf)}時点）。あと在職${num(res.remainIn)}日・従事${num(res.remainWork)}日。` +
+      `今の勤務先で${res.jobs[res.jobs.length - 1].weekly !== null ? `週${res.jobs[res.jobs.length - 1].weekly}日の勤務を` : "勤務を"}休まず続けた場合、在職は${fmtDate(res.projection.inDate)}、従事は${fmtDate(res.projection.workDate)}に届きます。`;
+  } else {
+    $("kicker").textContent = `${res.years}年の目安（在職${num(n.inOffice)}日・従事${num(n.worked)}日）`;
+    $("headline").textContent = `あと在職${num(res.remainIn)}日・従事${num(res.remainWork)}日`;
+    $("summary").textContent = `${kisanText}、在職${num(res.inOffice)}日・従事${num(res.worked)}日（${fmtDate(res.asOf)}時点）。` +
+      (res.projection.reason === "ended" ? "最後の勤務先を退職しているので、このままでは届きません。" : "今の勤務先の週の勤務日数を入れると、届く見込みの日を出します。");
+  }
+
+  $("rows").innerHTML = res.jobs.map((j) =>
+    `<tr><td>勤務先${j.n}</td><td>${j.calendar ? `${short(j.from)}〜${short(j.to)}${j.ongoing ? "（在職中）" : ""}` : "起算日より前"}</td>` +
+    `<td>${num(j.inOffice)}${j.leave ? `（休職${num(j.leave)}日を除く）` : ""}</td><td>${num(j.worked)}${j.estimated ? "（推定）" : ""}</td></tr>`).join("") +
+    `<tr><td><strong>合計</strong></td><td></td><td><strong>${num(res.inOffice)}</strong></td><td><strong>${num(res.worked)}</strong></td></tr>` +
+    `<tr><td>必要（${res.years}年）</td><td></td><td>${num(n.inOffice)}</td><td>${num(n.worked)}</td></tr>`;
+
+  const checks = [];
+  for (const g of res.gaps) {
+    checks.push({ status: "ng", title: `勤務先${g.after}と勤務先${g.before}の間に${num(g.days)}日の空白があります（${short(g.from)}〜${short(g.to)}）`,
+      detail: "空白の日は数えていません。国の通知は空白の扱いを決めておらず、大阪府社協は転職を「引き続き」として通算すると書き、千葉県の Q&A は「原則、就業していない期間がある場合は返還対象」と書いています。合計が届いても免除になるとは限らないので、貸付を受けた社会福祉協議会に確かめてください。" });
+  }
+  if (!res.reached && res.projection.reason === "ended") {
+    checks.push({ status: "ng", title: "最後の勤務先を退職しているので、このままでは届きません",
+      detail: "対象の業務に戻る意思が無くなれば返還になります（実施要綱 第13）。区域内の対象の業務に再び就く場合は、空白の扱いを社会福祉協議会に確かめてください。" });
+  }
+  if (res.kisanByRegistration) {
+    const before = res.jobs.reduce((a, j) => a + j.beforeKisan, 0);
+    checks.push({ status: "info", title: `登録日（${fmtDate(res.registration)}）より前の${num(before)}日は数えていません`,
+      detail: "実施要綱 第12は「登録日と…従事した日のいずれか遅い日の属する月以降」。このツールは月の初日に遡らず、登録日から数えています。月の初日から数える都道府県なら、届く日はそのぶん早まります。" });
+  }
+  if (res.anyEstimated) {
+    checks.push({ status: "info", title: "従事の日数の一部は、週の勤務日数からの推定です",
+      detail: "在職の日数 × 週の勤務日数 ÷ 7 を切り捨てています。祝日・有給休暇・欠勤で実際の出勤日数は変わるので、勤務先の証明（業務従事期間の日数）が分かれば「実際に勤務した日数」に入れてください。" });
+  }
+  const low = res.jobs.filter((j) => j.weekly !== null && j.weekly < res.ratio);
+  if (low.length) {
+    checks.push({ status: "info", title: `週${low.map((j) => j.weekly).join("日・週")}日の勤務では、在職期間より従事の日数が後に届きます`,
+      detail: `従事の日数は在職の日数の ${num(n.worked)}÷${num(n.inOffice)}。週あたりに直すと約${res.ratio.toFixed(2)}日で、これより少ない勤務では${res.years}年より長くかかります。` });
+  }
+  if (res.jobs.some((j) => j.leave > 0)) {
+    checks.push({ status: "info", title: "休職した日数は在職期間から引いています",
+      detail: "育児休業・病気など、やむを得ない事由で従事できない期間は「返還免除対象期間には算入しないものとするが、引き続き…従事しているものとして取り扱う」（実施要綱 第12）。休職の届けは社会福祉協議会に出してください。" });
+  }
+  checks.push({ status: "info", title: "入職日と退職日の両方を1日として数えています",
+    detail: "4月1日から翌年3月31日までが365日です。入職日を数えない都道府県なら、届く日は1日後になります。" });
+  if (res.years === 3) {
+    checks.push({ status: "info", title: "3年が使えるのは、過疎地域で従事した場合と中高年離職者だけです",
+      detail: "中高年離職者は「入学時に45歳以上の者であって、離職して２年以内のもの」（実施要綱 第12）。過疎地域の範囲は都道府県の案内で確かめてください。" });
+  }
+  checks.push({ status: "info", title: "対象の職種で、貸付を受けた都道府県の中の勤務だけを入れます",
+    detail: "対象は昭和63年の通知（社庶第29号）の別添1・別添2の職種と施設の長。生活相談員・介護支援専門員などを対象外とする都道府県があります。法人の人事異動で区域外に出た期間は数えてかまいません（実施要綱 第12）。" });
+
+  $("checks").innerHTML = checks.map((x) =>
+    `<li><p class="hd"><span class="tag ${x.status}">${{ ok: "届く", ng: "要確認", info: "参考" }[x.status]}</span>${esc(x.title)}</p>` +
+    `<p class="dt">${esc(x.detail)}</p></li>`).join("");
+}
+
+function applyPreset(p) {
+  $("type").value = p.type;
+  $("registration").value = p.registration;
+  if (!$("asOf").value) $("asOf").value = todayJst();
+  for (let i = 0; i < MAX_JOBS; i++) {
+    const j = p.jobs[i] || {};
+    $(`start${i}`).value = j.start || "";
+    $(`end${i}`).value = j.end || "";
+    $(`worked${i}`).value = j.worked || "";
+    $(`weekly${i}`).value = j.weekly || "";
+    $(`leave${i}`).value = j.leave || "";
+  }
+  render();
+}
+
+for (const el of document.querySelectorAll(".card input, .card select")) {
+  el.addEventListener("input", render);
+  el.addEventListener("change", render);
+}
+for (const btn of document.querySelectorAll("[data-preset]")) {
+  btn.addEventListener("click", () => applyPreset(PRESETS[btn.dataset.preset]));
+}
+$("asOf").value = todayJst();
+applyPreset(PRESETS.tenshoku);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>防火管理者が要るか・甲種か乙種か — 飲食店・物販店・事務所の収容人員の計算</title>
+<meta name="description" content="飲食店・物品販売店舗・事務所と、それらが入る雑居ビルの収容人員を消防法施行規則 第1条の3 の算定方法で計算し、防火管理者が要るか（特定用途30人・非特定50人）と、甲種か乙種か（延べ面積300㎡・500㎡、テナントの部分の30人・50人）を判定します。">
+<link rel="canonical" href="https://keisanshitsu.github.io/tools/bouka-kanrisha/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="くらしの計算室">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="防火管理者が要るか・甲種か乙種か — 飲食店・物販店・事務所の収容人員の計算">
+<meta property="og:description" content="従業者の数・客席のいす席・床面積から消防法の収容人員を計算し、防火管理者の選任が要るか、甲種か乙種かを判定します。雑居ビルのテナントの部分にも対応。">
+<meta property="og:url" content="https://keisanshitsu.github.io/tools/bouka-kanrisha/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "防火管理者が要るかの判定（収容人員の計算）",
+  "description": "消防法施行規則 第1条の3 の算定方法で飲食店・物品販売店舗・事務所の収容人員を計算し、消防法施行令 第1条の2・第3条により防火管理者の選任が要るかと、甲種か乙種かを判定します。",
+  "url": "https://keisanshitsu.github.io/tools/bouka-kanrisha/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "くらしの計算室",
+    "url": "https://keisanshitsu.github.io/"
+  }
+}
+</script>
+<style>
+  :root{
+    --bg:#fbfbfa; --fg:#1c1b19; --muted:#6b6862;
+    --line:#e5e2dc; --card:#fff; --accent:#0f6cbd; --accent-soft:#eef5fc;
+    --ok:#1f7a45; --ok-soft:#eaf6ef; --ng:#b3261e; --ng-soft:#fdeeed;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#17181a; --fg:#e9e8e5; --muted:#a3a09a;
+           --line:#2e3033; --card:#1f2123; --accent:#6cb6f5; --accent-soft:#1b2733;
+           --ok:#5fd08a; --ok-soft:#16261d; --ng:#ff8a80; --ng-soft:#2a1a19; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.75;-webkit-text-size-adjust:100%}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  header{border-bottom:1px solid var(--line);padding:16px 0}
+  .site{font-size:.85rem;color:var(--muted);text-decoration:none}
+  h1{font-size:1.35rem;margin:28px 0 6px;line-height:1.5}
+  .sub{color:var(--muted);font-size:.92rem;margin:0 0 28px}
+  h2{font-size:1.05rem;margin:36px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+  h3{font-size:.95rem;margin:22px 0 6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:3px}
+  input,select{width:100%;padding:9px 10px;font-size:1rem;color:var(--fg);
+    background:var(--bg);border:1px solid var(--line);border-radius:8px}
+  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+  button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);
+    background:var(--card);color:var(--fg);padding:9px 14px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media (max-width:420px){ .grid{grid-template-columns:minmax(0,1fr)} }
+  .full{grid-column:1/-1}
+  .job{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px}
+  .job .ttl{font-size:.85rem;font-weight:600;margin:0 0 8px}
+  .hint{font-size:.78rem;color:var(--muted);margin:8px 0 0}
+  .result{margin-top:20px;border:1px solid var(--accent);background:var(--accent-soft);
+    border-radius:12px;padding:18px}
+  .big{font-size:1.7rem;font-weight:700;color:var(--accent);line-height:1.3;margin:2px 0 0}
+  .sub2{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+  .checks{list-style:none;padding:0;margin:14px 0 0}
+  .checks li{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;margin-bottom:8px}
+  .checks .hd{font-size:.9rem;font-weight:600;margin:0}
+  .checks .dt{font-size:.82rem;color:var(--muted);margin:3px 0 0}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:5px;
+    padding:1px 7px;margin-right:7px;vertical-align:2px}
+  .tag.ok{background:var(--ok-soft);color:var(--ok)}
+  .tag.ng{background:var(--ng-soft);color:var(--ng)}
+  .tag.info{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+  .tablewrap{overflow-x:auto;margin-top:14px}
+  table{border-collapse:collapse;width:100%;font-size:.86rem;white-space:nowrap}
+  th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted);font-weight:600}
+  .cap{font-size:.85rem;font-weight:600;margin:18px 0 0}
+  .note{border-left:3px solid var(--accent);background:var(--accent-soft);
+    padding:14px 16px;border-radius:0 8px 8px 0;font-size:.88rem;margin:24px 0}
+  .law{background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:12px 14px;margin:14px 0;font-size:.86rem}
+  .law p{margin:0 0 6px;font-size:.86rem}
+  .law p:last-child{margin-bottom:0}
+  .formula{background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:10px 14px;margin:12px 0;font-size:.9rem;overflow-x:auto;white-space:nowrap}
+  p,li{font-size:.94rem}
+  ul{padding-left:1.2em}
+  .src{font-size:.85rem;color:var(--muted)}
+  .src li{font-size:.85rem;overflow-wrap:anywhere}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;
+    color:var(--muted);font-size:.85rem}
+  footer a{color:var(--muted);margin-right:14px}
+  a{color:var(--accent)}
+  @media (max-width:400px){
+    .big{font-size:1.45rem}
+  }
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><a class="site" href="../../">← くらしの計算室</a></div></header>
+
+<main class="wrap">
+
+<h1>防火管理者が要るかの判定（収容人員の計算）</h1>
+<p class="sub">
+  飲食店・物品販売店舗は<strong>収容人員30人以上</strong>、事務所は<strong>50人以上</strong>で防火管理者を定めなければなりません（消防法 第8条・施行令 第1条の2）。
+  この収容人員は実際の客の数ではなく、<strong>従業者の数＋客席のいす席の数＋床面積を3㎡（物販の売場は4㎡）で割った数</strong>という省令の算定方法で決まります。
+  用途と従業者の数・床面積を入れると、<strong>収容人員・防火管理者が要るか・甲種か乙種か</strong>を出します。雑居ビルのテナントの部分にも対応します。
+</p>
+
+<div class="card">
+  <div class="grid">
+    <div>
+      <label for="floorArea">建物（棟）全体の延べ面積（㎡）</label>
+      <input id="floorArea" type="number" inputmode="decimal" min="0" step="0.01" placeholder="例: 600">
+    </div>
+    <div>
+      <label for="scope">入れる範囲</label>
+      <select id="scope">
+        <option value="all">建物の全部の用途を入れる</option>
+        <option value="part">自分の部分だけ（ほかは分からない）</option>
+      </select>
+    </div>
+    <div>
+      <label for="divided">管理の権原</label>
+      <select id="divided">
+        <option value="no">分かれていない（1者が建物全体を管理）</option>
+        <option value="yes">分かれている（テナントごと・区分所有）</option>
+      </select>
+    </div>
+    <div>
+      <label for="has6ro">老人ホーム・グループホームなど（（六）項ロ）の部分</label>
+      <select id="has6ro">
+        <option value="no">ない</option>
+        <option value="yes">ある</option>
+      </select>
+    </div>
+  </div>
+  <p class="hint">延べ面積は、テナントの場合も<strong>建物全体</strong>の値です（甲種か乙種かは建物全体の延べ面積で決まります）。分からなければ空欄でかまいません（要るかどうかだけ出します）。</p>
+
+  <div id="parts"></div>
+  <p class="hint">
+    用途ごとに1つずつ入れてください（雑居ビルなら、テナントごとに1つ）。「従業者の数」は正社員・アルバイトの別を問わず、ふだんいちばん多く勤務している時間帯の人数です。
+    床面積には、厨房・トイレ・廊下・階段・事務室・倉庫など客が使わない部分を入れません。
+  </p>
+
+  <div class="actions">
+    <button type="button" data-preset="izakaya">雑居ビルの居酒屋（自分の店だけ）</button>
+    <button type="button" data-preset="cafe">雑居ビルの小さなカフェ</button>
+    <button type="button" data-preset="jisha">1階が物販店・2階が事務所</button>
+    <button type="button" data-preset="office">事務所だけのビル（47人）</button>
+    <button type="button" data-preset="clear">すべて消す</button>
+  </div>
+</div>
+
+<div class="result" aria-live="polite">
+  <div id="kicker">防火管理者</div>
+  <p class="big" id="headline">—</p>
+  <p class="sub2" id="summary">用途と従業者の数を入れてください。</p>
+
+  <p class="cap">収容人員の内訳</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>部分</th><th>従業者</th><th>いす席</th><th>床面積から</th><th>収容人員</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <ul class="checks" id="checks"></ul>
+</div>
+
+<div class="note">
+  <strong>この結果は概算です。</strong>
+  消防法施行規則 第1条の3 の算定方法と、横浜市消防局の審査基準（床面積を割った端数の切り捨て・従業者の数え方）で計算しています。
+  用途の判定、床面積に含める部分、従業者の数は、<strong>所轄の消防署（予防課）</strong>が判断します。防火対象物使用開始届や防火管理者選任届を出す前に、所轄の消防署に確かめてください。
+  建物の用途や面積が分からないときは、建物の管理会社や専門家にご確認ください。
+  店舗の建物まわりは<a href="../kitchen-naisou-seigen/">火を使う部屋の内装制限の判定</a>・<a href="../ventilation-volume/">換気量の計算</a>もあります。
+</div>
+
+<h2>この計算の根拠</h2>
+
+<h3>何人で防火管理者が要るか（施行令 第1条の2）</h3>
+<div class="law">
+  <p>ロ　別表第一（一）項から（四）項まで、（五）項イ、（六）項イ、ハ及びニ、（九）項イ、（十六）項イ並びに（十六の二）項に掲げる防火対象物（同表（十六）項イ及び（十六の二）項に掲げる防火対象物にあつては、同表（六）項ロに掲げる防火対象物の用途に供される部分が存するものを除く。）で、収容人員が三十人以上のもの</p>
+  <p>ハ　別表第一（五）項ロ、（七）項、（八）項、（九）項ロ、（十）項から（十五）項まで、（十六）項ロ及び（十七）項に掲げる防火対象物で、収容人員が五十人以上のもの</p>
+  <p>（消防法施行令 第1条の2第3項第1号。第4項「収容人員の算定方法は、総務省令で定める。」）</p>
+</div>
+<p>
+  別表第一の（三）項は「イ　待合、料理店その他これらに類するもの　ロ　飲食店」、（四）項は「百貨店、マーケツトその他の物品販売業を営む店舗又は展示場」、（十五）項は「前各項に該当しない事業場」（事務所など）です。
+  （十六）項イは「複合用途防火対象物のうち、その一部が（一）項から（四）項まで、（五）項イ、（六）項又は（九）項イに掲げる防火対象物の用途に供されているもの」で、飲食店や物販店が1つでも入る雑居ビルは<strong>30人</strong>の側です。
+</p>
+<div class="formula">飲食店・物販店（とそれが入るビル）＝ 30人以上 ／ 事務所だけのビル ＝ 50人以上</div>
+<p>
+  基準は<strong>建物（棟）全体の収容人員</strong>で見ます。雑居ビルでは用途ごとの部分を1つの防火対象物とみなして算定し、合算します（施行規則 第1条の3第2項）。
+  権原が分かれている建物では、建物全体が基準に届けば、<strong>テナントごと</strong>に防火管理者を定めます（消防法 第8条の2第2項は「その権原に属する当該防火対象物の部分ごとに定めた同項の防火管理者」と書いています）。
+</p>
+
+<h3>収容人員の算定方法（施行規則 第1条の3）</h3>
+<div class="law">
+  <p>（二）項及び（三）項（遊技場以外）：次に掲げる数を合算して算定する。一　従業者の数　二　客席の部分ごとに次のイ及びロによつて算定した数の合計数　イ　固定式のいす席を設ける部分については、当該部分にあるいす席の数に対応する数。この場合において、長いす式のいす席にあつては、当該いす席の正面幅を〇・五メートルで除して得た数（一未満のはしたの数は切り捨てるものとする。）とする。　ロ　その他の部分については、当該部分の床面積を三平方メートルで除して得た数</p>
+  <p>（四）項：次に掲げる数を合算して算定する。一　従業者の数　二　主として従業者以外の者の使用に供する部分について次のイ及びロによつて算定した数の合計数　イ　飲食又は休憩の用に供する部分については、当該部分の床面積を三平方メートルで除して得た数　ロ　その他の部分については、当該部分の床面積を四平方メートルで除して得た数</p>
+  <p>（十五）項：従業者の数と、主として従業者以外の者の使用に供する部分の床面積を三平方メートルで除して得た数とを合算して算定する。</p>
+  <p>２　令別表第一（十六）項及び（十六の二）項に掲げる防火対象物については、令第一条の二第四項の総務省令で定める収容人員の算定方法は、同表各項の用途と同一の用途に供されている当該防火対象物の部分をそれぞれ一の防火対象物とみなして前項の規定を適用した場合における収容人員を合算して算定する方法とする。</p>
+  <p>（消防法施行規則 第1条の3。表の上欄は「令別表第一（二）項及び（三）項に掲げる防火対象物」の「その他のもの」・「令別表第一（四）項に掲げる防火対象物」・「令別表第一（十五）項に掲げる防火対象物」）</p>
+</div>
+<div class="formula">飲食店 ＝ 従業者 ＋ 固定いす席の数（長いすは正面幅÷0.5m）＋ その他の客席の床面積÷3㎡</div>
+<div class="formula">物販店 ＝ 従業者 ＋ 飲食・休憩の部分÷3㎡ ＋ 売場など÷4㎡　／　事務所 ＝ 従業者 ＋ 従業者以外の人が使う部分÷3㎡</div>
+
+<h3>床面積を割った端数と、従業者の数え方</h3>
+<p>
+  省令は長いす席の端数（一未満のはしたの数は切り捨て）しか書いておらず、床面積を3㎡で割った端数や、従業者の数え方は書いていません。
+  国の通知の所在は確かめられなかったので、このツールは<strong>横浜市消防局の審査基準</strong>に従います（東京消防庁の案内も端数は同じです）。
+</p>
+<div class="law">
+  <p>ア　従業者の数は、正社員又は臨時社員等の別を問わず平常時における最大勤務者数とすること。ただし、短期間かつ臨時的に雇用されるものにあっては、従業者として取り扱わない。</p>
+  <p>ア　単位面積当たりで除した際に生じる小数点以下の数は切り捨てるものであること。</p>
+  <p>イ　廊下、階段及び便所は、原則として収容人員算定の床面積に含めないものであること。</p>
+  <p>エ　長いす席の正面幅を0.4ｍ又は0.5ｍで除す場合は、１つ１つの長いすについて除算し、そのつど端数の切り捨てを行うものとし、正面幅の合計について一括してその除算を行うものではないこと。</p>
+  <p>（横浜市「消防用設備等設置規制事務審査基準」第2章第2節 第6 収容人員の算定 1(1)ア・1(2)ア・1(2)イ・1(3)エ）</p>
+  <p>※ ３項ロの場合は、１未満の端数は切り捨てて算定する。（東京消防庁「収容人員の算定方法」。（四）項・（十五）項も同じ）</p>
+</div>
+<p>
+  横浜市の審査基準は、物販店の「主として従業員以外の者の使用に供する部分」を「物品の販売の用に供する部分又は客の利便に供する部分（便所等を除く。）をいい、売場内の商品陳列ケースの部分及び通路部分を含むものとするが、事務室、従業員のロッカー室、商品置場等は含まれない」としています。
+</p>
+<p>
+  端数の扱いは消防本部によって違う可能性があるので、このツールは<strong>切り捨てない合計も計算し、それが基準に届くときは「境界」</strong>と表示します。境界のときは、要る側で準備して消防署に確かめてください。
+</p>
+
+<h3>甲種か乙種か（施行令 第3条）</h3>
+<div class="law">
+  <p>二　第一条の二第三項第一号ロ及びハに掲げる防火対象物で、延べ面積が、別表第一（一）項から（四）項まで、（五）項イ、（六）項イ、ハ及びニ、（九）項イ、（十六）項イ並びに（十六の二）項に掲げる防火対象物にあつては三百平方メートル未満、その他の防火対象物にあつては五百平方メートル未満のもの（以下この号において「乙種防火対象物」という。）</p>
+  <p>３　甲種防火対象物でその管理について権原が分かれているものの管理について権原を有する者がその権原に属する防火対象物の部分で総務省令で定めるものに係る防火管理者を定める場合における第一項（前項の規定により読み替えて適用する場合を含む。）の規定の適用については、法第八条第一項の政令で定める資格を有する者は、第一項第一号に掲げる者のほか、同項第二号イに掲げる者とすることができる。</p>
+  <p>（消防法施行令 第3条第1項第2号・第3項）</p>
+</div>
+<div class="law">
+  <p>令第三条第三項の総務省令で定める防火対象物の部分は、前条第一項第二号イからハまでに掲げるものとする。（施行規則 第2条の2の2）</p>
+  <p>ロ　防火対象物の部分で令別表第一（一）項から（四）項まで、（五）項イ、（六）項イ、ハ若しくはニ、（九）項イ、（十六）項イ又は（十六の二）項に掲げる防火対象物（同表（十六）項イ又は（十六の二）項に掲げる防火対象物にあつては、同表（六）項ロに掲げる防火対象物の用途に供される部分が存するものを除く。）の用途に供されるもののうち、当該防火対象物の部分を一の防火対象物とみなして第一条の三第一項及び第二項の規定を適用した場合における収容人員が三十人未満のもの</p>
+  <p>ハ　防火対象物の部分で令別表第一（五）項ロ、（七）項、（八）項、（九）項ロ、（十）項から（十五）項まで、（十六）項ロ又は（十七）項に掲げる防火対象物の用途に供されるもののうち、当該防火対象物の部分を一の防火対象物とみなして第一条の三第一項及び第二項の規定を適用した場合における収容人員が五十人未満のもの</p>
+  <p>（施行規則 第2条の2第1項第2号ロ・ハ）</p>
+</div>
+<div class="formula">延べ面積 300㎡未満（事務所だけのビルは500㎡未満）＝ 乙種でよい ／ それ以上 ＝ 甲種</div>
+<div class="formula">甲種の建物でも、権原が分かれていて自分の部分が 30人未満（事務所の部分は50人未満）＝ その部分は乙種でよい</div>
+<p>
+  甲種防火管理講習の修了者は、乙種の建物・部分の防火管理者にもなれます（施行令 第3条第1項第2号ロ「前号イからニまでに掲げる者」）。迷うなら甲種を受講しておけば足ります。
+</p>
+
+<h2>よくある質問</h2>
+
+<h3>客が30人も入らない小さな店でも要りますか</h3>
+<p>
+  収容人員は実際の客の数ではありません。たとえば従業者5人・客席の床面積75㎡の飲食店は、5＋75÷3＝30人で基準に届きます。
+  また、雑居ビルでは建物全体の収容人員で決まるので、自分の店が10人でも、ビル全体が30人以上ならテナントごとに防火管理者が要ります。
+  自分の部分しか分からないときは「自分の部分だけ」を選ぶと、自分の部分だけで届くか、要る場合に乙種でよいかを出します。
+</p>
+
+<h3>カウンターの椅子や長いすはどう数えますか</h3>
+<p>
+  床に固定した椅子は「固定式のいす席」として1席を1人と数え、その部分の床面積は割りません。長いす（ベンチ・ソファー席）は正面幅を0.5mで割り、1脚ごとに端数を切り捨てます（1.8mなら3人）。
+  横浜市の審査基準は、ロビーなどのソファーで常に同じ場所に置かれ、容易に移動できないものも固定式のいす席に含めるとしています。動かせるテーブル席は「その他の部分」として床面積を3㎡で割ります。
+</p>
+
+<h3>1つの建物に飲食店と事務所が入っていたら</h3>
+<p>
+  用途ごとの部分を1つの防火対象物とみなして算定し、合算します（施行規則 第1条の3第2項）。飲食店や物販店が入っていれば（十六）項イで、基準は30人・延べ面積300㎡です。
+  ただし、施行令 第1条の2第2項は「当該一の用途に供される防火対象物の部分がその管理についての権原、利用形態その他の状況により他の用途に供される防火対象物の部分の従属的な部分を構成すると認められるものがあるときは、当該一の用途は、当該他の用途に含まれるものとする。」と定めています。
+  会社の事務所の中の社員食堂のように従属する部分は、別の用途として数えないことがあります。どちらになるかは消防署が判断します。
+</p>
+
+<h3>高いビルのテナントですが、ほかに何か要りますか</h3>
+<p>
+  権原が分かれている高層建築物（高さ31mを超えるもの）や政令で定める建物などは、建物全体の<strong>統括防火管理者</strong>も協議して定めます（消防法 第8条の2）。このツールでは判定しません。
+</p>
+
+<h2>出典</h2>
+<ul class="src">
+  <li>消防法 第8条・第8条の2（昭和23年法律第186号。2025年6月1日施行の版）
+    <a href="https://laws.e-gov.go.jp/law/323AC1000000186" rel="nofollow noopener" target="_blank">e-Gov 法令検索</a></li>
+  <li>消防法施行令 第1条の2・第3条・別表第一（昭和36年政令第37号。2025年10月1日施行の版）
+    <a href="https://laws.e-gov.go.jp/law/336CO0000000037" rel="nofollow noopener" target="_blank">e-Gov 法令検索</a></li>
+  <li>消防法施行規則 第1条の3・第2条の2・第2条の2の2（昭和36年自治省令第6号。2026年6月26日施行の版）
+    <a href="https://laws.e-gov.go.jp/law/336M50000008006" rel="nofollow noopener" target="_blank">e-Gov 法令検索</a></li>
+  <li>横浜市消防局「消防用設備等設置規制事務審査基準」第2章第2節 第6 収容人員の算定（掲載ページの最終更新日 2026年4月1日）
+    <a href="https://www.city.yokohama.lg.jp/business/bunyabetsu/shobo-kyukyu/kanri/shobo-setsubi.files/0248_20260326.pdf" rel="nofollow noopener" target="_blank">PDF</a></li>
+  <li>東京消防庁「収容人員の算定方法」
+    <a href="https://www.tfd.metro.tokyo.lg.jp/content/000062477.pdf" rel="nofollow noopener" target="_blank">PDF</a></li>
+  <li>3法令は e-Gov 法令API で現行版を読み、未施行の改正が無いことを確かめました（2026年12月16日）。
+    導出は<a href="./calc.js">計算コード</a>のコメントに、境界値の検証は<a href="./calc.test.mjs">テスト</a>に残してあります</li>
+</ul>
+<p class="src">最終確認日: 2026年12月16日</p>
+
+</main>
+
+<footer class="wrap">
+  <a href="../../">トップ</a>
+  <a href="../../privacy.html">プライバシーポリシー</a>
+  <a href="../../contact.html">お問い合わせ</a>
+  <p>&copy; 2026 くらしの計算室</p>
+</footer>
+
+<script type="module">
+import { calculate, USES, MAX_PARTS, fmtCenti, fmtExact } from "./calc.js";
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const num = (n) => n.toLocaleString("ja-JP");
+const FIELDS = ["employees", "fixedSeats", "benches", "seatArea", "eatArea", "salesArea", "visitorArea"];
+const SHOW = { seats: ["fixedSeats", "benches", "seatArea"], shop: ["eatArea", "salesArea"], office: ["visitorArea"] };
+
+$("parts").innerHTML = Array.from({ length: MAX_PARTS }, (_, i) => `
+  <div class="job" id="part${i}">
+    <p class="ttl">部分${i + 1}</p>
+    <div class="grid">
+      <div><label for="use${i}">用途</label>
+        <select id="use${i}">
+          <option value="">（使わない）</option>
+          ${Object.entries(USES).map(([k, u]) => `<option value="${k}">${u.label}（${u.kou}）</option>`).join("")}
+        </select></div>
+      <div data-f="employees"><label for="employees${i}">従業者の数（人）</label><input id="employees${i}" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 6"></div>
+      <div data-f="fixedSeats"><label for="fixedSeats${i}">固定式のいす席の数（席）</label><input id="fixedSeats${i}" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 8"></div>
+      <div data-f="benches"><label for="benches${i}">長いす席の正面幅（m・1脚ずつ）</label><input id="benches${i}" type="text" inputmode="decimal" placeholder="例: 1.8, 2.4"></div>
+      <div data-f="seatArea" class="full"><label for="seatArea${i}">客席のうち固定式のいす席以外の部分の床面積（㎡）</label><input id="seatArea${i}" type="number" inputmode="decimal" min="0" step="0.01" placeholder="例: 45"></div>
+      <div data-f="eatArea"><label for="eatArea${i}">飲食・休憩に使う部分の床面積（㎡）</label><input id="eatArea${i}" type="number" inputmode="decimal" min="0" step="0.01" placeholder="例: 0"></div>
+      <div data-f="salesArea"><label for="salesArea${i}">売場など、そのほかの客が使う部分の床面積（㎡）</label><input id="salesArea${i}" type="number" inputmode="decimal" min="0" step="0.01" placeholder="例: 80"></div>
+      <div data-f="visitorArea" class="full"><label for="visitorArea${i}">主に従業者以外の人が使う部分の床面積（㎡・来客用の待合など）</label><input id="visitorArea${i}" type="number" inputmode="decimal" min="0" step="0.01" placeholder="例: 0"></div>
+    </div>
+  </div>`).join("");
+
+const PRESETS = {
+  izakaya: { floorArea: "600", scope: "part", divided: "yes", has6ro: "no",
+    parts: [{ use: "3ro", employees: "6", fixedSeats: "8", benches: "1.8, 1.8", seatArea: "45" }] },
+  cafe: { floorArea: "800", scope: "part", divided: "yes", has6ro: "no",
+    parts: [{ use: "3ro", employees: "3", seatArea: "40" }] },
+  jisha: { floorArea: "280", scope: "all", divided: "no", has6ro: "no",
+    parts: [{ use: "4", employees: "5", salesArea: "80" }, { use: "15", employees: "12" }] },
+  office: { floorArea: "450", scope: "all", divided: "no", has6ro: "no",
+    parts: [{ use: "15", employees: "47", visitorArea: "8.5" }] },
+  clear: { floorArea: "", scope: "all", divided: "no", has6ro: "no", parts: [] },
+};
+
+function read() {
+  return {
+    floorArea: $("floorArea").value,
+    scope: $("scope").value,
+    divided: $("divided").value === "yes",
+    has6ro: $("has6ro").value === "yes",
+    parts: Array.from({ length: MAX_PARTS }, (_, i) => Object.fromEntries([["use", $(`use${i}`).value], ...FIELDS.map((f) => [f, $(`${f}${i}`).value])])),
+  };
+}
+
+function showFields() {
+  for (let i = 0; i < MAX_PARTS; i++) {
+    const u = USES[$(`use${i}`).value];
+    const show = u ? ["employees", ...SHOW[u.method]] : [];
+    for (const el of $(`part${i}`).querySelectorAll("[data-f]")) el.style.display = show.includes(el.dataset.f) ? "" : "none";
+    // 使っている部分の次の1つまでを見せる
+    const prevUsed = i === 0 || $(`use${i - 1}`).value !== "";
+    $(`part${i}`).style.display = prevUsed || u ? "" : "none";
+  }
+}
+
+const QUAL = {
+  otsu: { status: "ok", label: "乙種でよい" },
+  otsu_part: { status: "ok", label: "乙種でよい" },
+  kou: { status: "ng", label: "甲種" },
+  kou_if: { status: "ng", label: "甲種（建物が甲種なら）" },
+  boundary: { status: "ng", label: "境界（甲種にしておくと確実）" },
+};
+
+function render() {
+  showFields();
+  const res = calculate(read());
+  if (!res.ok) {
+    $("kicker").textContent = "防火管理者";
+    $("headline").textContent = "—";
+    $("summary").textContent = res.errors[0];
+    $("rows").innerHTML = "";
+    $("checks").innerHTML = "";
+    return;
+  }
+
+  $("rows").innerHTML = res.parts.map((x) => {
+    const benchText = x.benches.length ? `${num(x.seats + x.benchPersons)}（長いす${x.benches.length}脚で${num(x.benchPersons)}）` : num(x.seats);
+    const areaText = x.areas.length ? x.areas.map((a) => `${fmtCenti(a.centi)}÷${a.unit / 100}＝${num(a.trunc)}`).join("・") : "0";
+    return `<tr><td>部分${x.n} ${esc(x.label)}</td><td>${num(x.employees)}</td><td>${benchText}</td><td>${areaText}</td><td><strong>${num(x.trunc)}</strong></td></tr>`;
+  }).join("") + (res.parts.length > 1 || res.outOfScope ? `<tr><td><strong>合計</strong></td><td></td><td></td><td></td><td><strong>${num(res.parts.reduce((a, x) => a + x.trunc, 0))}</strong></td></tr>` : "");
+
+  if (res.outOfScope) {
+    $("kicker").textContent = "判定の範囲外";
+    $("headline").textContent = "このツールでは判定しません";
+    $("summary").textContent = "（六）項ロ（老人ホーム・グループホーム・障害者支援施設など）の部分がある建物は、収容人員10人以上で防火管理者が要ります（施行令 第1条の2第3項第1号イ）。その部分の算定方法（従業者と要保護者の数）はこのツールに無いので、所轄の消防署に確かめてください。";
+    $("checks").innerHTML = "";
+    return;
+  }
+
+  const T = res.persons;
+  const basis = res.group === "tokutei" ? "飲食店・物販店（とそれが入る建物）は30人以上" : res.group === "hitokutei" ? "事務所だけの建物は50人以上" : "建物のほかの用途しだいで30人または50人以上";
+  const totalText = `収容人員 ${num(res.trunc)}人`;
+  const one = res.parts.length === 1 ? res.partQualif[0] : null;
+  const kind = () => {
+    if (res.divided && res.building !== "otsu" && res.building !== null) {
+      if (one) return { kou: "甲種", kou_if: "甲種か乙種かは建物の用途しだい", otsu_part: "乙種でよい", boundary: "甲種にしておくと確実" }[one.qual];
+      return "部分ごとに甲種か乙種か";
+    }
+    return { otsu: "乙種でよい", kou: "甲種", depends: "甲種か乙種かは建物の用途しだい" }[res.building] ?? null;
+  };
+
+  if (res.verdict === "required") {
+    const k = kind();
+    $("kicker").textContent = res.scope === "part" ? "入れた部分だけで基準に届くので" : "防火管理者";
+    $("headline").textContent = k ? `要る（${k}）` : "要る";
+    $("summary").textContent = `${totalText}（${basis}で要る）。${res.floorArea === null ? "建物全体の延べ面積を入れると、甲種か乙種かを出します。" : ""}`;
+  } else if (res.verdict === "boundary") {
+    $("kicker").textContent = "端数の扱いで分かれる";
+    $("headline").textContent = "境界（要る側で準備を）";
+    $("summary").textContent = `床面積を割った端数を切り捨てると${totalText}で${T}人に届きませんが、切り捨てない合計は${fmtExact(res.exact)}人で届きます。消防署に確かめてください。`;
+  } else if (res.verdict === "not_required") {
+    $("kicker").textContent = "防火管理者（消防法 第8条）";
+    $("headline").textContent = "要らない";
+    $("summary").textContent = `${totalText}（${basis}で要る）。` + (res.nearMiss ? "あと1人で届きます。" : "");
+  } else {
+    $("kicker").textContent = "入れた部分だけでは決まらない";
+    $("headline").textContent = "建物全体で決まる";
+    $("summary").textContent = `入れた部分の${totalText}。建物全体で${res.group === "tokutei" ? "30" : "30人（飲食店・物販店などがある建物）または50"}人以上なら、テナントごとに防火管理者が要ります。`;
+  }
+
+  const checks = [];
+  const cond = res.verdict === "undetermined" ? "要る場合、" : "";
+  if (res.building && res.verdict !== "not_required") {
+    const A = `${fmtCenti(res.floorArea)}㎡`;
+    if (res.building === "otsu") checks.push({ status: "ok", title: `${cond}延べ面積${A}なので乙種防火対象物です`,
+      detail: `${res.group === "hitokutei" ? "事務所だけの建物は500㎡" : "飲食店・物販店（とそれが入る建物）は300㎡"}未満が乙種防火対象物（施行令 第3条第1項第2号）。乙種防火管理講習の修了者を防火管理者にできます（甲種の修了者でもかまいません）。` });
+    else if (res.building === "kou") checks.push({ status: "ng", title: `${cond}延べ面積${A}なので甲種防火対象物です`,
+      detail: `${res.group === "hitokutei" ? "事務所だけの建物は500㎡" : res.group === "tokutei" ? "飲食店・物販店（とそれが入る建物）は300㎡" : "300㎡・500㎡のどちらでも"}以上。防火管理者は甲種防火管理講習の修了者などです（施行令 第3条第1項第1号）。${res.divided ? "権原が分かれているので、部分ごとに乙種でよい場合があります（下）。" : ""}` });
+    else checks.push({ status: "ng", title: `${cond}延べ面積${A}は、建物のほかの用途しだいで甲種にも乙種にもなります`,
+      detail: "建物に飲食店・物販店などがあれば300㎡以上で甲種、事務所など（（十五）項）だけなら500㎡未満で乙種です（施行令 第3条第1項第2号）。" });
+  }
+  if (res.divided && res.building && res.building !== "otsu" && res.verdict !== "not_required") {
+    for (const q of res.partQualif) {
+      const x = res.parts.find((p) => p.n === q.n);
+      const L = QUAL[q.qual];
+      if (!L) continue;
+      const why = q.qual === "otsu_part"
+        ? `この部分を1つの防火対象物とみなした収容人員（${num(x.trunc)}人）が${q.limit}人未満なので、乙種防火管理講習の修了者でもかまいません（施行令 第3条第3項・施行規則 第2条の2の2）。`
+        : q.qual === "boundary"
+        ? `端数を切り捨てると${num(x.trunc)}人で${q.limit}人未満ですが、切り捨てない数は${fmtExact(x.exact)}人で届きます。甲種を受講しておけば、どちらでも足ります。`
+        : `この部分の収容人員（${num(x.trunc)}人）が${q.limit}人以上なので、乙種の特例（施行規則 第2条の2の2）は使えません。`;
+      checks.push({ status: L.status, title: `部分${q.n}（${x.label}・${num(x.trunc)}人）の防火管理者: ${L.label}`, detail: (cond ? "建物全体が基準に届いた場合: " : "") + why });
+    }
+  }
+  if (res.verdict === "boundary") checks.push({ status: "ng", title: "床面積を割った端数で結論が変わります",
+    detail: `省令は床面積を割った端数の扱いを書いていません。横浜市の審査基準と東京消防庁の案内は切り捨てですが、消防本部によって違う可能性があります。切り捨てない合計は${fmtExact(res.exact)}人です。` });
+  if (res.nearMiss) checks.push({ status: "ng", title: "あと1人で基準に届きます",
+    detail: "従業者が1人増える（繁忙期の最大勤務者数を含む）、客席を少し広げる、だけで要るようになります。従業者の数は「平常時における最大勤務者数」です。" });
+  if (res.verdict === "undetermined") checks.push({ status: "info", title: "建物全体の収容人員は、管理会社か消防署で分かります",
+    detail: "建物全体の収容人員は、ほかのテナントの用途・従業者・床面積を合算した数です（施行規則 第1条の3第2項）。ビルの管理会社か所轄の消防署に確かめてください。" });
+  if (res.verdict === "required" && res.divided) checks.push({ status: "info", title: "テナントごとに防火管理者を定め、届け出ます",
+    detail: "権原が分かれている建物では、それぞれの権原を有する者が自分の部分の防火管理者を定めて所轄の消防署に届け出ます（消防法 第8条第2項・第8条の2第2項）。高層建築物や政令で定める建物などは、統括防火管理者も協議して定めます（このツールでは判定しません）。" });
+  if (res.parts.length > 1) checks.push({ status: "info", title: "用途ごとの部分を合算しています",
+    detail: "別の用途の部分の従属的な部分（社員食堂など）は、主たる用途に含まれることがあります（施行令 第1条の2第2項）。どちらになるかは消防署が判断します。" });
+  checks.push({ status: "info", title: "従業者の数は、ふだんの最大勤務者数です",
+    detail: "正社員・臨時の別を問わず平常時の最大勤務者数で、短期間かつ臨時的に雇用される人は数えません。交代制なら通常の勤務時間帯の数です（横浜市の審査基準 1(1)ア・イ）。" });
+  checks.push({ status: "info", title: "床面積は、客が使う部分だけを入れます",
+    detail: "廊下・階段・便所は原則として含めず（横浜市の審査基準 1(2)イ）、物販店の事務室・ロッカー室・商品置場も含めません（同 2(3)イ）。厨房など客が使わない部分も入れません。広めに入れれば、多めに（要る側に）出ます。" });
+
+  $("checks").innerHTML = checks.map((x) =>
+    `<li><p class="hd"><span class="tag ${x.status}">${{ ok: "よい", ng: "要確認", info: "参考" }[x.status]}</span>${esc(x.title)}</p>` +
+    `<p class="dt">${esc(x.detail)}</p></li>`).join("");
+}
+
+function applyPreset(p) {
+  $("floorArea").value = p.floorArea;
+  $("scope").value = p.scope;
+  $("divided").value = p.divided;
+  $("has6ro").value = p.has6ro;
+  for (let i = 0; i < MAX_PARTS; i++) {
+    const x = p.parts[i] || {};
+    $(`use${i}`).value = x.use || "";
+    for (const f of FIELDS) $(`${f}${i}`).value = x[f] || "";
+  }
+  render();
+}
+
+for (const el of document.querySelectorAll(".card input, .card select")) {
+  el.addEventListener("input", render);
+  el.addEventListener("change", render);
+}
+for (const btn of document.querySelectorAll("[data-preset]")) {
+  btn.addEventListener("click", () => applyPreset(PRESETS[btn.dataset.preset]));
+}
+applyPreset(PRESETS.izakaya);
+</script>
+
+</body>
+</html>

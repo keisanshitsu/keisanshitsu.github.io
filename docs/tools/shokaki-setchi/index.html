@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>店舗の消火器が要るか・何本要るか — 飲食店・物販店・事務所の能力単位の計算</title>
+<meta name="description" content="飲食店・物品販売店舗・事務所に消火器が要るかを消防法施行令 第10条で判定し、施行規則 第6条の能力単位（床面積÷100㎡・事務所200㎡、厨房÷25㎡）から必要な本数を出します。2019年10月からの延べ150㎡未満の飲食店の扱いと、東京都の条例の上乗せも表示。">
+<link rel="canonical" href="https://keisanshitsu.github.io/tools/shokaki-setchi/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="くらしの計算室">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="店舗の消火器が要るか・何本要るか — 飲食店・物販店・事務所の能力単位の計算">
+<meta property="og:description" content="用途・階ごとの床面積・厨房の床面積・火を使う調理器具の安全装置から、消防法で消火器が要るかと、能力単位の合計・必要な本数を出します。小さな飲食店・雑居ビルのテナントにも対応。">
+<meta property="og:url" content="https://keisanshitsu.github.io/tools/shokaki-setchi/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "店舗の消火器が要るか・何本要るかの計算（能力単位）",
+  "description": "消防法施行令 第10条第1項で飲食店・物品販売店舗・事務所に消火器が要るかを判定し、消防法施行規則 第6条の能力単位から必要な本数を計算します。",
+  "url": "https://keisanshitsu.github.io/tools/shokaki-setchi/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "くらしの計算室",
+    "url": "https://keisanshitsu.github.io/"
+  }
+}
+</script>
+<style>
+  :root{
+    --bg:#fbfbfa; --fg:#1c1b19; --muted:#6b6862;
+    --line:#e5e2dc; --card:#fff; --accent:#0f6cbd; --accent-soft:#eef5fc;
+    --ok:#1f7a45; --ok-soft:#eaf6ef; --ng:#b3261e; --ng-soft:#fdeeed;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#17181a; --fg:#e9e8e5; --muted:#a3a09a;
+           --line:#2e3033; --card:#1f2123; --accent:#6cb6f5; --accent-soft:#1b2733;
+           --ok:#5fd08a; --ok-soft:#16261d; --ng:#ff8a80; --ng-soft:#2a1a19; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.75;-webkit-text-size-adjust:100%}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  header{border-bottom:1px solid var(--line);padding:16px 0}
+  .site{font-size:.85rem;color:var(--muted);text-decoration:none}
+  h1{font-size:1.35rem;margin:28px 0 6px;line-height:1.5}
+  .sub{color:var(--muted);font-size:.92rem;margin:0 0 28px}
+  h2{font-size:1.05rem;margin:36px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+  h3{font-size:.95rem;margin:22px 0 6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:3px}
+  input,select{width:100%;padding:9px 10px;font-size:1rem;color:var(--fg);
+    background:var(--bg);border:1px solid var(--line);border-radius:8px}
+  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+  button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);
+    background:var(--card);color:var(--fg);padding:9px 14px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media (max-width:420px){ .grid{grid-template-columns:minmax(0,1fr)} }
+  .full{grid-column:1/-1}
+  .job{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px}
+  .job .ttl{font-size:.85rem;font-weight:600;margin:0 0 8px}
+  .hint{font-size:.78rem;color:var(--muted);margin:8px 0 0}
+  .result{margin-top:20px;border:1px solid var(--accent);background:var(--accent-soft);
+    border-radius:12px;padding:18px}
+  .big{font-size:1.7rem;font-weight:700;color:var(--accent);line-height:1.3;margin:2px 0 0}
+  .sub2{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+  .checks{list-style:none;padding:0;margin:14px 0 0}
+  .checks li{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;margin-bottom:8px}
+  .checks .hd{font-size:.9rem;font-weight:600;margin:0}
+  .checks .dt{font-size:.82rem;color:var(--muted);margin:3px 0 0}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:5px;
+    padding:1px 7px;margin-right:7px;vertical-align:2px}
+  .tag.ok{background:var(--ok-soft);color:var(--ok)}
+  .tag.ng{background:var(--ng-soft);color:var(--ng)}
+  .tag.info{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+  .tablewrap{overflow-x:auto;margin-top:14px}
+  table{border-collapse:collapse;width:100%;font-size:.86rem;white-space:nowrap}
+  th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted);font-weight:600}
+  .cap{font-size:.85rem;font-weight:600;margin:18px 0 0}
+  .note{border-left:3px solid var(--accent);background:var(--accent-soft);
+    padding:14px 16px;border-radius:0 8px 8px 0;font-size:.88rem;margin:24px 0}
+  .law{background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:12px 14px;margin:14px 0;font-size:.86rem}
+  .law p{margin:0 0 6px;font-size:.86rem}
+  .law p:last-child{margin-bottom:0}
+  .formula{background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:10px 14px;margin:12px 0;font-size:.9rem;overflow-x:auto;white-space:nowrap}
+  p,li{font-size:.94rem}
+  ul{padding-left:1.2em}
+  .src{font-size:.85rem;color:var(--muted)}
+  .src li{font-size:.85rem;overflow-wrap:anywhere}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;
+    color:var(--muted);font-size:.85rem}
+  footer a{color:var(--muted);margin-right:14px}
+  a{color:var(--accent)}
+  @media (max-width:400px){
+    .big{font-size:1.45rem}
+  }
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><a class="site" href="../../">← くらしの計算室</a></div></header>
+
+<main class="wrap">
+
+<h1>店舗の消火器が要るか・何本要るかの計算（能力単位）</h1>
+<p class="sub">
+  2019年10月から、<strong>延べ面積150㎡未満の飲食店</strong>も、安全装置の無い火を使う調理器具があれば消火器が要ります（消防法施行令 第10条第1項第1号ロ）。
+  物品販売店舗は延べ150㎡以上、事務所は300㎡以上、地階・無窓階・3階以上の階は床面積50㎡以上で要ります。
+  何本要るかは、床面積を100㎡（事務所は200㎡）で割った<strong>能力単位</strong>と、消火器のラベルの能力単位で決まります。
+  用途と階ごとの床面積を入れると、<strong>要るか・能力単位の合計・何本要るか</strong>を出し、東京都の条例の上乗せも並べます。
+</p>
+
+<div class="card">
+  <div class="grid">
+    <div class="full">
+      <label for="use">用途</label>
+      <select id="use"></select>
+    </div>
+    <div class="full" id="fireWrap">
+      <label for="fire">火を使う調理器具（ガスこんろ・炭火・固形燃料・カセットこんろなど）</label>
+      <select id="fire"></select>
+    </div>
+    <div>
+      <label for="tenant">建物</label>
+      <select id="tenant">
+        <option value="no">店（事業所）だけの建物</option>
+        <option value="yes">雑居ビルのテナント</option>
+      </select>
+    </div>
+    <div id="buildingWrap">
+      <label for="buildingArea">ビル全体の延べ面積（㎡・分かれば）</label>
+      <input id="buildingArea" type="number" inputmode="decimal" min="0" step="0.01" placeholder="例: 400">
+    </div>
+    <div>
+      <label for="fireproof">建物の構造と内装</label>
+      <select id="fireproof">
+        <option value="no">分からない・いいえ</option>
+        <option value="yes">耐火構造で、壁・天井の仕上げが難燃材料</option>
+      </select>
+    </div>
+    <div>
+      <label for="hazmat">灯油・油などの少量危険物・指定可燃物</label>
+      <select id="hazmat">
+        <option value="no">置いていない</option>
+        <option value="yes">置いている（指定数量の5分の1以上など）</option>
+      </select>
+    </div>
+    <div class="full">
+      <label for="unit">消火器1本の能力単位（ラベルの「A-3」なら 3）</label>
+      <input id="unit" type="text" inputmode="decimal" placeholder="例: 3">
+    </div>
+  </div>
+  <p class="hint">雑居ビルのテナントは、<strong>自分の店の部分</strong>の床面積を入れます（消防法施行令 第9条で、用途ごとの部分を1つの建物とみなして判定します）。</p>
+
+  <div id="floors"></div>
+  <p class="hint">
+    店（事業所）が使っている階ごとに、その階の床面積を入れてください（3つまで）。「厨房など」は、業務用の調理場・ボイラー室など火を多く使う場所の床面積です。
+    無窓階は避難や消火に有効な窓などの開口部が足りない階で、消防署が判定します。分からなければ「地階・無窓階・3階以上」を選ぶと、要る側に出ます。
+  </p>
+
+  <div class="actions">
+    <button type="button" data-preset="izakaya">雑居ビル1階の小さな居酒屋</button>
+    <button type="button" data-preset="restaurant">飲食店160㎡・厨房30㎡</button>
+    <button type="button" data-preset="cafe">IHだけの小さなカフェ</button>
+    <button type="button" data-preset="shop">2フロアの物販店</button>
+    <button type="button" data-preset="office">3階の事務所280㎡</button>
+    <button type="button" data-preset="clear">すべて消す</button>
+  </div>
+</div>
+
+<div class="result" aria-live="polite">
+  <div id="kicker">消火器</div>
+  <p class="big" id="headline">—</p>
+  <p class="sub2" id="summary">用途と床面積を入れてください。</p>
+
+  <div id="tableArea">
+    <p class="cap">能力単位の内訳</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>階</th><th>床面積</th><th id="thDiv">床面積÷100㎡</th><th>厨房など÷25㎡</th><th>本数</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <ul class="checks" id="checks"></ul>
+</div>
+
+<div class="note">
+  <strong>この結果は概算です。</strong>
+  国の基準（消防法施行令 第10条・施行規則 第6条）と国の運用通知で判定し、国の文書に書いていない厨房の扱いは東京消防庁の基準に従っています。
+  市町村の火災予防条例には上乗せがあり（消防法 第17条第2項）、用途・無窓階・床面積の扱いは<strong>所轄の消防署（予防課）</strong>が判断します。
+  開店前の消防の検査や届出の前に、所轄の消防署に確かめてください。消火器の種類や置き場所は、消防設備士などの専門家にもご相談ください。
+  開業の準備には<a href="../bouka-kanrisha/">防火管理者が要るかの判定</a>・<a href="../kitchen-naisou-seigen/">火を使う部屋の内装制限の判定</a>もあります。
+</div>
+
+<h2>この計算の根拠</h2>
+
+<h3>消火器が要る店（施行令 第10条第1項）</h3>
+<div class="law">
+  <p>消火器又は簡易消火用具（以下「消火器具」という。）は、次に掲げる防火対象物又はその部分に設置するものとする。</p>
+  <p>一　次に掲げる防火対象物　…　ロ　別表第一（三）項に掲げる防火対象物で、火を使用する設備又は器具（防火上有効な措置として総務省令で定める措置が講じられたものを除く。）を設けたもの</p>
+  <p>二　次に掲げる防火対象物で、延べ面積が百五十平方メートル以上のもの　イ　別表第一（一）項ロ、（四）項、（五）項、（六）項イ（４）、ハ及びニ、（九）項並びに（十二）項から（十四）項までに掲げる防火対象物　ロ　別表第一（三）項に掲げる防火対象物（前号ロに掲げるものを除く。）</p>
+  <p>三　別表第一（七）項、（八）項、（十）項、（十一）項及び（十五）項に掲げる防火対象物で、延べ面積が三百平方メートル以上のもの</p>
+  <p>五　前各号に掲げる防火対象物以外の別表第一に掲げる建築物の地階（地下建築物にあつては、その各階をいう。以下同じ。）、無窓階（建築物の地上階のうち、総務省令で定める避難上又は消火活動上有効な開口部を有しない階をいう。以下同じ。）又は三階以上の階で、床面積が五十平方メートル以上のもの</p>
+  <p>（消防法施行令 第10条第1項。第4号は少量危険物・指定可燃物を貯蔵し又は取り扱うもの）</p>
+</div>
+<p>
+  別表第一の（三）項は「イ　待合、料理店その他これらに類するもの　ロ　飲食店」、（四）項は「百貨店、マーケツトその他の物品販売業を営む店舗又は展示場」、（十五）項は「前各項に該当しない事業場」（事務所など）です。
+  雑居ビルのテナントは、施行令 第9条で自分の用途の部分を1つの建物とみなして判定します。
+</p>
+<div class="law">
+  <p>別表第一（十六）項に掲げる防火対象物の部分で、同表各項（（十六）項から（二十）項までを除く。）の防火対象物の用途のいずれかに該当する用途に供されるものは、この節（…）の規定の適用については、当該用途に供される一の防火対象物とみなす。（消防法施行令 第9条。括弧内で除かれる条に第10条はありません）</p>
+</div>
+<div class="formula">飲食店 ＝ 火を使う調理器具（措置なし）があれば面積にかかわらず ／ 無ければ延べ150㎡以上</div>
+<div class="formula">物販店 ＝ 延べ150㎡以上　／　事務所 ＝ 延べ300㎡以上　／　どの用途も、地階・無窓階・3階以上の50㎡以上の階</div>
+
+<h3>「火を使用する設備又は器具」と安全装置（施行規則 第5条の4・運用通知）</h3>
+<div class="law">
+  <p>令第十条第一項第一号ロの防火上有効な措置として総務省令で定める措置は、調理油過熱防止装置、自動消火装置又はその他の危険な状態の発生を防止するとともに、発生時における被害を軽減する安全機能を有する装置を設けることをいうものとする。（消防法施行規則 第5条の4）</p>
+</div>
+<div class="law">
+  <p>(１) 令第10条第１項第１号ロに規定する「火を使用する設備又は器具（防火上有効な措置として総務省令で定める措置が講じられたものを除く。）を設けたもの」とは、業として飲食物を提供するため、当該飲食物の調理を目的として、消防法（昭和23年法律第186号）第９条に規定する「火を使用する設備」又は「火を使用する器具」（防火上有効な措置として総務省令で定める措置が講じられたものを除く。）を設けたものをいうものであること。</p>
+  <p>なお、火を使用する設備又は器具に、同条に規定する「その使用に際し、火災の発生のおそれのある設備」又は「その使用に際し、火災の発生のおそれのある器具」は含まれないものであること。</p>
+  <p>ウ 「その他の危険な状態の発生を防止するとともに、発生時における被害を軽減する安全機能を有する装置」には、過熱等によるカセットボンベ内の圧力の上昇を感知し、自動的にカセットボンベからカセットコンロ本体へのガスの供給を停止することにより、火を消す装置である圧力感知安全装置等をいうものであること。</p>
+  <p>なお、鍋等からの吹きこぼれにより火が消えた場合に、ガスの供給を停止してガス漏れを防止する立ち消え防止安全装置については、「その他の危険な状態の発生を防止するとともに、発生時における被害を軽減する安全機能を有する装置」に該当しないものであること。</p>
+  <p>（消防庁予防課長「消防法施行令の一部を改正する政令等の運用について（通知）」消防予第247号 平成30年3月28日 記1(1)・(2)ウ。通知は措置の条を「規則第５条の２」と書いていますが、いまの施行規則では第5条の4です）</p>
+</div>
+<p>
+  条文は「措置が講じられたものを除く」設備又は器具を「設けたもの」なので、<strong>措置の無い器具が1つでもあれば</strong>第1号ロに当たります。
+  通知は、調理油過熱防止装置を「鍋等の温度の過度な上昇を感知して自動的にガスの供給を停止し、火を消す装置」と説明しています（記1(2)ア）。
+</p>
+
+<h3>能力単位（施行規則 第6条）</h3>
+<div class="law">
+  <p>令第十条第一項各号に掲げる防火対象物…又はその部分には、令別表第二において建築物その他の工作物の消火に適応するものとされる消火器具（大型消火器及び住宅用消火器を除く。…）を、その能力単位の数値…の合計数が、当該防火対象物又はその部分の延べ面積又は床面積を次の表に定める面積で除して得た数…以上の数値となるように設けなければならない。</p>
+  <p>令別表第一（一）項ロ、（三）項から（六）項まで、（九）項及び（十二）項から（十四）項までに掲げる防火対象物　百平方メートル</p>
+  <p>令別表第一（七）項、（八）項、（十）項、（十一）項及び（十五）項に掲げる防火対象物　二百平方メートル</p>
+  <p>２　前項の規定の適用については、同項の表中の面積の数値は、特定主要構造部（…）を耐火構造とし、かつ、壁及び天井（天井のない場合にあっては、屋根）の室内に面する部分（回り縁、窓台その他これらに類する部分を除く。）の仕上げを難燃材料（…）でした防火対象物にあっては、当該数値の二倍の数値とする。</p>
+  <p>５　第一項の防火対象物又はその部分に鍛造場、ボイラー室、乾燥室その他多量の火気を使用する場所があるときは、前各項の規定によるほか、令別表第二において建築物その他の工作物の消火に適応するものとされる消火器具を、その能力単位の数値の合計数が、当該場所の床面積を二十五平方メートルで除して得た数以上の数値となるように設けなければならない。ただし、令第十条第一項第一号ロに掲げる防火対象物であつて、延べ面積が百五十平方メートル未満のもの（以下次項第二号において「小規模特定飲食店等」という。）にあつては、次の各号に掲げる防火対象物又はその部分を除き、この限りでない。　一　少量危険物又は指定可燃物を貯蔵し、又は取り扱う防火対象物　二　地階、無窓階又は三階以上の階であつて、床面積が五十平方メートル以上の階</p>
+  <p>６　前各項の規定により設ける消火器具は、次の各号に掲げる区分に応じ、当該各号に定める部分から、それぞれ一の消火器具に至る歩行距離が二十メートル以下となるように配置しなければならない。　一　第一項及び第五項に規定するもの（次号に掲げるものを除く。）　防火対象物の階ごとに、当該防火対象物の各部分　二　第一項に規定するもの（小規模特定飲食店等（前項第一号に掲げるものを除く。）に設置するものに限る。）　令第十条第一項第一号ロに掲げる火を使用する設備又は器具が設けられている階（小規模特定飲食店等に、前項第二号に掲げる階が存する場合は、当該階を含む。）ごとに、当該防火対象物の各部分</p>
+  <p>（消防法施行規則 第6条第1項・第2項・第5項・第6項。第3項は少量危険物・指定可燃物、第4項は変圧器・配電盤などの電気設備）</p>
+</div>
+<div class="formula">能力単位の合計 ≧ 床面積 ÷ 100㎡（事務所は200㎡。耐火構造＋難燃の内装は2倍）＋ 厨房など ÷ 25㎡</div>
+<div class="law">
+  <p>(２) 延べ面積150㎡未満の令別表第１(３)項に掲げる防火対象物のうち、今回の改正により新たに消火器具の設置義務が課せられる防火対象物に対しては、規則第６条第５項の規定により、能力単位の合計数の加算を行わないこととし、また、同条第６項第２号の規定により、火を使用する設備又は器具（防火上有効な措置として総務省令で定める措置が講じられたものを除く。）が設けられた階にのみ配置すれば足りることとしたこと。（運用通知 記2(2)）</p>
+</div>
+<p>
+  このツールは、どの階にも最低1本を置き、<strong>階ごとに</strong>床面積を割って本数を数えます（第6条第1項は「延べ面積又は床面積」、第6項は「階ごとに」）。建物全体の延べ面積で数える場合の本数が少なくなるときは、それも並べます。
+  消火器は<strong>歩行距離20m以内</strong>に置く必要があるので、広い階・細長い階ではこの本数より多く要ります。
+</p>
+
+<h3>厨房は「多量の火気を使用する場所」か（東京消防庁の基準）</h3>
+<p>
+  第6条第5項は「鍛造場、ボイラー室、乾燥室その他多量の火気を使用する場所」と書くだけで、国の文書は飲食店の厨房を名指ししていません。
+  運用通知が小さな飲食店について「加算を行わない」と書いているのは、厨房が加算の対象になりうることを前提にしていると読めます。
+  このツールは、厨房を含めている東京消防庁の基準に従い、<strong>厨房の床面積を入れたら加算します</strong>（加算しない場合の数も並べます）。
+</p>
+<div class="law">
+  <p>イ 「その他多量の火気を使用する場所」は、飲食店の小規模ガスこんろを設置した場所及び社員食堂の厨房、学校の家庭科実習室の厨房機器を設置した場所についても対象となるほか次の(ｱ)から(ｹ)に定める場所をいう。</p>
+  <p>(ｱ) 厨房（個人の厨房を除く。）　(ｲ) 営業用食品加工炉を設置する場所　(ｳ) 工業炉を設置する場所　(ｴ) かまどを設置する場所　(ｵ) 熱風炉を設置する場所　(ｶ) サウナ室　(ｷ) 公衆浴場の火焚場　(ｸ) 火葬場のかま場　(ｹ）焼却炉を設置する場所</p>
+  <p>（東京消防庁「予防事務審査・検査基準Ⅱ」第4章第2節 第1 消火器具 Ⅰ 2(7)イ）</p>
+</div>
+
+<h3>東京都の条例の上乗せ（火災予防条例 第36条）</h3>
+<p>
+  市町村は条例で国の基準と異なる規定を設けることができます（消防法 第17条第2項）。東京都の条例は、国の基準で要らない建物や場所にも消火器具を求めています。
+  ほかの市町村の条例にも上乗せがありうるので、所轄の消防署に確かめてください。
+</p>
+<div class="law">
+  <p>令別表第一(十六)項に掲げる防火対象物のうち、同表(三)項から(六)項まで、(九)項又は(十二)項から(十五)項までに掲げる防火対象物の用途に供する部分を有するもので、延べ面積が百五十平方メートル以上のものには、消火器具を設けなければならない。（第1項）</p>
+  <p>２　令別表第一に掲げる防火対象物に存する場所のうち、次に掲げる場所には、消火器具を設けなければならない。ただし、令第十条第一項各号(第一号ロに掲げるもので、延べ面積が百五十平方メートル未満のものを除く。)に掲げる防火対象物又はその部分に存する場所については、この限りでない。　…　三　鍛冶場、ボイラー室、乾燥室、サウナ室その他多量の火気を使用する場所</p>
+  <p>６　第三項の規定にかかわらず、第一項の規定により設ける消火器具の能力単位の数値は、当該防火対象物の床面積を百五十平方メートルで除して得た数又は紙類等の数量を…で除して得た数のいずれか大きい数値以上としなければならない。</p>
+  <p>７　第三項の規定にかかわらず、第二項の規定により同項第三号に規定する場所に設ける消火器具のうち、令別表第一(三)項に掲げる防火対象物で延べ面積が百五十平方メートル未満のものに設置するものは、省令第六条第一項から第三項まで及び同条第七項に規定する数値によるほか、令別表第二において建築物その他の工作物の消火に適応するものとされる消火器具を、その能力単位の数値の合計数が、当該場所の床面積を二十五平方メートルで除して得た数以上の数値となるように設けなければならない。（東京都火災予防条例 第36条第7項）</p>
+</div>
+<p>
+  東京都では、延べ150㎡未満の飲食店でも厨房の床面積÷25㎡を足し、国の基準で要らない店でも厨房など多量の火気を使う場所には消火器具が要り、延べ150㎡以上の雑居ビルは建物全体に要ります。
+</p>
+
+<h2>よくある質問</h2>
+
+<h3>カセットこんろや卓上のこんろだけでも要りますか</h3>
+<p>
+  業として調理に使う火を使う器具なら対象です。ただし、カセットこんろに<strong>圧力感知安全装置</strong>などが付いていれば「措置が講じられたもの」として扱われます（運用通知 記1(2)ウ）。
+  吹きこぼれで火が消えたときにガスを止める<strong>立ち消え防止安全装置だけでは当たりません</strong>。ほかに措置の無い器具が1つでもあれば要ります。
+  東京消防庁の基準は、家庭用ガスコンロに組み込まれたグリルにグリル過熱防止機能などがあるものも措置が講じられたものとして扱い、その有無は取扱説明書等で確かめるとしています。
+</p>
+
+<h3>IH（電気）の調理器だけなら要りませんか</h3>
+<p>
+  運用通知は、消防法 第9条の「その使用に際し、火災の発生のおそれのある設備・器具」を「火を使用する設備又は器具」に含めないとしています。
+  電気の調理器がどちらに当たるかは国の文書に書いていないので、所轄の消防署に確かめてください。
+  このツールは「電気の調理器だけ」を選ぶと第1号ロに当たらないものとして判定し、その旨を結果に出します。
+</p>
+
+<h3>家庭用の消火器を置けば足りますか</h3>
+<p>
+  第6条第1項は、能力単位を数える消火器具から<strong>住宅用消火器を除いています</strong>。業務用の消火器の能力単位で数えてください。
+  運用通知は、飲食店には調理油の過熱による火災にも有効な<strong>粉末消火器又は強化液消火器</strong>を設置するよう指導することとしています（記3(1)）。
+</p>
+
+<h3>テナントです。ビルに消火器があれば要りませんか</h3>
+<p>
+  国の基準では、雑居ビルのテナントは自分の部分を1つの建物とみなして判定します（施行令 第9条）。自分の部分で要るなら、その部分に置きます。
+  東京都などの条例では、ビル全体に要る場合もあります。だれがどこに置くかは、ビルの管理会社と所轄の消防署に確かめてください。
+</p>
+
+<h2>出典</h2>
+<ul class="src">
+  <li>消防法 第9条・第17条第2項（昭和23年法律第186号。2025年6月1日施行の版）
+    <a href="https://laws.e-gov.go.jp/law/323AC1000000186" rel="nofollow noopener" target="_blank">e-Gov 法令検索</a></li>
+  <li>消防法施行令 第9条・第10条・別表第一（昭和36年政令第37号。2025年10月1日施行の版）
+    <a href="https://laws.e-gov.go.jp/law/336CO0000000037" rel="nofollow noopener" target="_blank">e-Gov 法令検索</a></li>
+  <li>消防法施行規則 第5条の4・第6条（昭和36年自治省令第6号。2026年6月26日施行の版）
+    <a href="https://laws.e-gov.go.jp/law/336M50000008006" rel="nofollow noopener" target="_blank">e-Gov 法令検索</a></li>
+  <li>消防庁予防課長「消防法施行令の一部を改正する政令等の運用について（通知）」消防予第247号 平成30年3月28日（八千代市が掲載している写し）
+    <a href="https://www.city.yachiyo.lg.jp/uploaded/attachment/17914.pdf" rel="nofollow noopener" target="_blank">PDF</a></li>
+  <li>東京消防庁「予防事務審査・検査基準Ⅱ」第4章第2節 第1 消火器具（一覧の表示は 2026年3月16日現在）
+    <a href="https://www.tfd.metro.tokyo.lg.jp/content/000099573.pdf" rel="nofollow noopener" target="_blank">PDF</a></li>
+  <li>東京都火災予防条例 第36条（昭和37年東京都条例第65号。第36条の最終改正は平成30年条例第122号）
+    <a href="https://www.reiki.metro.tokyo.lg.jp/reiki/reiki_honbun/g101RG00002311.html" rel="nofollow noopener" target="_blank">東京都例規集</a></li>
+  <li>3法令は e-Gov 法令API で現行版を読み、未施行の改正が無いことを確かめました（2026年12月18日）。
+    導出は<a href="./calc.js">計算コード</a>のコメントに、境界値の検証は<a href="./calc.test.mjs">テスト</a>に残してあります</li>
+</ul>
+<p class="src">最終確認日: 2026年12月18日</p>
+
+</main>
+
+<footer class="wrap">
+  <a href="../../">トップ</a>
+  <a href="../../privacy.html">プライバシーポリシー</a>
+  <a href="../../contact.html">お問い合わせ</a>
+  <p>&copy; 2026 くらしの計算室</p>
+</footer>
+
+<script type="module">
+import { calculate, USES, FIRE, MAX_FLOORS, LIMITS, fmtCenti, fmtTenth, fmtUnits } from "./calc.js";
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const FIELDS = ["area", "kitchen"];
+
+$("use").innerHTML = `<option value="">（選んでください）</option>` +
+  Object.entries(USES).map(([k, u]) => `<option value="${k}">${u.label}（${u.kou}）</option>`).join("");
+$("fire").innerHTML = Object.entries(FIRE).map(([k, label]) => `<option value="${k}">${label}</option>`).join("");
+
+$("floors").innerHTML = Array.from({ length: MAX_FLOORS }, (_, i) => `
+  <div class="job" id="floor${i}">
+    <p class="ttl">${i + 1}つ目の階</p>
+    <div class="grid">
+      <div><label for="area${i}">床面積（㎡）</label><input id="area${i}" type="number" inputmode="decimal" min="0" step="0.01" placeholder="例: 60"></div>
+      <div><label for="upper${i}">階の種類</label>
+        <select id="upper${i}">
+          <option value="no">地上の1階・2階（窓あり）</option>
+          <option value="yes">地階・無窓階・3階以上</option>
+        </select></div>
+      <div><label for="kitchen${i}">厨房など火を多く使う場所の床面積（㎡）</label><input id="kitchen${i}" type="number" inputmode="decimal" min="0" step="0.01" placeholder="例: 12"></div>
+      <div data-f="fireHere"><label for="fireHere${i}">この階の火を使う調理器具</label>
+        <select id="fireHere${i}">
+          <option value="no">無い</option>
+          <option value="yes">ある</option>
+        </select></div>
+    </div>
+  </div>`).join("");
+
+const PRESETS = {
+  izakaya: { use: "3ro", fire: "unprotected", tenant: "yes", buildingArea: "400", fireproof: "no", hazmat: "no", unit: "3",
+    floors: [{ area: "60", upper: "no", kitchen: "12", fireHere: "yes" }] },
+  restaurant: { use: "3ro", fire: "unprotected", tenant: "no", buildingArea: "", fireproof: "no", hazmat: "no", unit: "3",
+    floors: [{ area: "160", upper: "no", kitchen: "30", fireHere: "yes" }] },
+  cafe: { use: "3ro", fire: "none", tenant: "yes", buildingArea: "600", fireproof: "no", hazmat: "no", unit: "3",
+    floors: [{ area: "45", upper: "no", kitchen: "8", fireHere: "no" }] },
+  shop: { use: "4", fire: "unprotected", tenant: "no", buildingArea: "", fireproof: "no", hazmat: "no", unit: "3",
+    floors: [{ area: "90", upper: "no", kitchen: "", fireHere: "no" }, { area: "70", upper: "no", kitchen: "", fireHere: "no" }] },
+  office: { use: "15", fire: "unprotected", tenant: "yes", buildingArea: "1200", fireproof: "no", hazmat: "no", unit: "3",
+    floors: [{ area: "280", upper: "yes", kitchen: "", fireHere: "no" }] },
+  clear: { use: "", fire: "unprotected", tenant: "no", buildingArea: "", fireproof: "no", hazmat: "no", unit: "", floors: [] },
+};
+
+function read() {
+  return {
+    use: $("use").value,
+    fire: $("fire").value,
+    tenant: $("tenant").value === "yes",
+    buildingArea: $("buildingArea").value,
+    fireproof: $("fireproof").value === "yes",
+    hazmat: $("hazmat").value === "yes",
+    unit: $("unit").value,
+    floors: Array.from({ length: MAX_FLOORS }, (_, i) => ({
+      area: $(`area${i}`).value, kitchen: $(`kitchen${i}`).value,
+      upper: $(`upper${i}`).value === "yes", fireHere: $(`fireHere${i}`).value === "yes",
+    })),
+  };
+}
+
+function showFields() {
+  const u = USES[$("use").value];
+  const food = u && u.kind === "food";
+  $("fireWrap").style.display = food ? "" : "none";
+  $("buildingWrap").style.display = $("tenant").value === "yes" ? "" : "none";
+  const used = Array.from({ length: MAX_FLOORS }, (_, i) => $(`area${i}`).value.trim() !== "").filter(Boolean).length;
+  const askFire = food && $("fire").value !== "none" && used > 1;
+  for (let i = 0; i < MAX_FLOORS; i++) {
+    $(`floor${i}`).querySelector("[data-f=fireHere]").style.display = askFire ? "" : "none";
+    // 入れた階の次の1つまでを見せる
+    const prev = i === 0 || $(`area${i - 1}`).value.trim() !== "";
+    $(`floor${i}`).style.display = prev || $(`area${i}`).value.trim() !== "" ? "" : "none";
+  }
+}
+
+const BASIS = {
+  "1ro": "火を使う調理器具（措置の無いもの）があるので、延べ面積にかかわらず要る（第1号ロ）",
+  "2ro": "延べ面積150㎡以上の飲食店（第2号ロ）",
+  "2i": "延べ面積150㎡以上の物品販売店舗（第2号イ）",
+  "3": "延べ面積300㎡以上の事業場（第3号）",
+  "5": "地階・無窓階・3階以上の床面積50㎡以上の階（第5号）",
+};
+
+function render() {
+  showFields();
+  const res = calculate(read());
+  const setHead = (k, h, s) => { $("kicker").textContent = k; $("headline").textContent = h; $("summary").textContent = s; };
+  if (!res.ok) {
+    setHead("消火器", "—", res.errors[0]);
+    $("tableArea").style.display = "none";
+    $("checks").innerHTML = "";
+    return;
+  }
+  const checks = [];
+  const A = res.unit10 ? fmtTenth(res.unit10) : null;
+  if (res.outOfScope) {
+    setHead("判定の範囲外", "このツールでは判定しません",
+      "少量危険物・指定可燃物を貯蔵し又は取り扱う建物は、面積にかかわらず消火器具が要り（施行令 第10条第1項第4号）、その数量に応じた能力単位の加算があります（施行規則 第6条第3項）。所轄の消防署に確かめてください。");
+    $("tableArea").style.display = "none";
+    $("checks").innerHTML = "";
+    return;
+  }
+
+  const units = fmtUnits(res.scaled, res.den);
+  const req = res.verdict === "required" || res.verdict === "required_floors";
+  if (req) {
+    const where = res.verdict === "required_floors" ? `（${res.rows.map((r) => `${r.n}つ目の階`).join("・")}に要る）` : "";
+    setHead(`消火器（消防法施行令 第10条第1項）`,
+      res.count ? `要る（${res.count}本）` : "要る",
+      `${BASIS[res.basis]}${where}。能力単位の合計 ${units} 以上。` +
+      (res.count ? `能力単位${A}の消火器なら${res.count}本（階ごとに数え、どの階も最低1本）。` : "消火器1本の能力単位を入れると本数を出します。"));
+  } else if (res.verdict === "undetermined") {
+    setHead("自分の部分だけでは決まらない", "その階全体の床面積で決まる",
+      "地階・無窓階・3階以上の自分の部分は50㎡未満ですが、雑居ビルではその階全体（ほかのテナントを含む）で50㎡以上かを見る場合があります。ビルの管理会社か所轄の消防署に確かめてください。");
+  } else {
+    setHead("消火器（消防法施行令 第10条第1項）", "国の基準では要らない",
+      "国の基準（政令）では要りません。ただし市町村の火災予防条例で要る場合があります（下の東京都の例）。");
+  }
+
+  // 内訳の表
+  if (req) {
+    $("tableArea").style.display = "";
+    $("thDiv").textContent = `床面積÷${res.D}㎡`;
+    const body = res.floors.map((f) => {
+      const r = res.rows.find((x) => x.n === f.n);
+      const counted = res.small || r; // 小規模特定飲食店等は全部の階の面積を数える
+      const areaCell = counted ? fmtUnits(f.area, res.den) : "—";
+      const kCell = f.kitchen === 0 ? "0" : r && r.add ? fmtUnits(f.kitchen, 2500) : counted ? "加算しない" : "—";
+      const nCell = res.small ? (r ? "置く" : "置かない") : r ? (r.count ?? "—") : "対象外";
+      return `<tr><td>${f.n}つ目の階${f.upper ? "（地階等）" : ""}</td><td>${fmtCenti(f.area)}㎡</td><td>${areaCell}</td><td>${kCell}</td><td>${nCell}</td></tr>`;
+    }).join("") + `<tr><td><strong>合計</strong></td><td></td><td colspan="2"><strong>能力単位 ${units}</strong></td><td><strong>${res.count ?? "—"}</strong></td></tr>`;
+    $("rows").innerHTML = body;
+  } else {
+    $("tableArea").style.display = "none";
+    $("rows").innerHTML = "";
+  }
+
+  // 確かめること
+  if (res.small) checks.push({ status: "info", title: "延べ150㎡未満の飲食店なので、厨房の加算はせず、火を使う階に置けば足ります",
+    detail: "施行規則 第6条第5項ただし書・第6項第2号と運用通知 記2(2)。ただし地階・無窓階・3階以上の床面積50㎡以上の階は、厨房の加算をし、その階にも置きます。能力単位は店全体の延べ面積で数えます。" });
+  if (res.kitchenAdded) checks.push({ status: "ng", title: `厨房などの床面積÷${LIMITS.fireArea}㎡を足しています`,
+    detail: `施行規則 第6条第5項の「多量の火気を使用する場所」に厨房を含めるのは東京消防庁の基準です。加算しない消防本部なら能力単位は ${fmtUnits(res.scaledNoKitchen, res.den)}` + (res.countNoKitchen ? `（${res.countNoKitchen}本）` : "") + "です。所轄の消防署に確かめてください。" });
+  if (req && res.countWhole !== null && res.countWhole < res.count) checks.push({ status: "info", title: `建物全体の延べ面積で数えると${res.countWhole}本です`,
+    detail: "このツールは階ごとに床面積を割って数えています（多い側）。建物全体で数える消防本部でも、歩行距離20mの配置のため各階に置く必要があります。" });
+  if (req) checks.push({ status: "info", title: `各部分から歩行距離${LIMITS.walk}m以内に置きます`,
+    detail: "施行規則 第6条第6項。広い階・細長い階・区切られた部屋が多い階は、この本数より多く要ります。通行や避難に支障がなく、使うときにすぐ持ち出せる場所に置きます（施行令 第10条第2項第2号）。" });
+  if (res.tokyo.smallKitchen) checks.push({ status: "ng", title: `東京都では厨房の分も足します: 能力単位 ${fmtUnits(res.tokyo.smallKitchen.scaled, res.den)} 以上` + (res.tokyo.smallKitchen.count ? `（${res.tokyo.smallKitchen.count}本）` : ""),
+    detail: "東京都火災予防条例 第36条第7項は、延べ150㎡未満の飲食店の多量の火気を使用する場所に、国の基準の数値のほか、その床面積÷25㎡以上の消火器具を求めています。ほかの市町村にも上乗せがありえます。" });
+  if (res.tokyo.firePlace) checks.push({ status: "ng", title: "東京都では、厨房など多量の火気を使う場所に消火器具が要ります",
+    detail: "東京都火災予防条例 第36条第2項第3号。国の基準で要らない建物でも、ボイラー室・乾燥室・サウナ室その他多量の火気を使用する場所には要ります。東京消防庁の基準は、飲食店の小規模ガスこんろを設置した場所・社員食堂の厨房・厨房（個人の厨房を除く）を含めます。" +
+      (res.kind === "food" ? ` 延べ150㎡未満の飲食店は、厨房の床面積÷25㎡（${fmtUnits(res.kitchenTotal, 2500)}）以上を含みます（第7項）。` : "") });
+  if (res.tokyo.firePlaceElectric) checks.push({ status: "ng", title: "電気の調理器だけの厨房も、東京都では対象になる場合があります",
+    detail: "東京消防庁の基準の「厨房（個人の厨房を除く。）」は熱源を限っていません。東京都火災予防条例 第36条第2項第3号の対象になるかは、所轄の消防署に確かめてください。" });
+  if (res.tokyo.mixed) checks.push({ status: "ng", title: "東京都では、延べ150㎡以上の雑居ビルは建物全体に消火器具が要ります",
+    detail: `東京都火災予防条例 第36条第1項。ビル全体の延べ面積 ${fmtCenti(res.buildingArea)}㎡。能力単位は建物の床面積÷150㎡以上です（第6項）。だれがどこに置くかは、ビルの管理会社に確かめてください。` });
+  for (const f of res.openFloors) checks.push({ status: "ng", title: `${f.n}つ目の階（${fmtCenti(f.area)}㎡）は、その階全体の床面積で決まる場合があります`,
+    detail: "地階・無窓階・3階以上の階は床面積50㎡以上で要ります（施行令 第10条第1項第5号「建築物の…階で、床面積が五十平方メートル以上のもの」）。雑居ビルでは、ほかのテナントを含むその階全体で見る場合があります。" });
+  if (res.fire === "unprotected") checks.push({ status: "info", title: "措置の無い器具が1つでもあれば、面積にかかわらず要ります",
+    detail: "すべての火を使う調理器具に調理油過熱防止装置・自動消火装置・圧力感知安全装置などがあれば第1号ロに当たりません（施行規則 第5条の4）。立ち消え防止安全装置だけでは当たりません（運用通知 記1(2)）。" });
+  if (res.fire === "none") checks.push({ status: "ng", title: "電気の調理器が「火を使用する設備又は器具」に当たるかは消防署に確かめてください",
+    detail: "運用通知は、消防法 第9条の「その使用に際し、火災の発生のおそれのある設備・器具」を含めないとしています。電気の調理器がどちらに当たるかは国の文書に書いていません。当たる場合は、延べ面積にかかわらず要ります。" });
+  if (res.kind === "food" && (req || res.tokyo.smallKitchen || res.tokyo.firePlace)) checks.push({ status: "info", title: "飲食店は粉末消火器か強化液消火器を",
+    detail: "運用通知 記3(1)は、調理油の過熱による火災にも有効に消火可能な粉末消火器又は強化液消火器を設置するよう指導することとしています。" });
+  if (res.fireproof) checks.push({ status: "info", title: "耐火構造＋難燃の内装として、面積の数値を2倍にしています",
+    detail: "施行規則 第6条第2項。特定主要構造部が耐火構造で、壁・天井の室内に面する部分の仕上げが難燃材料のときだけです。分からなければ「分からない・いいえ」を選ぶと、多めに出ます。" });
+  if (req) checks.push({ status: "info", title: "住宅用消火器は数えません",
+    detail: "施行規則 第6条第1項は、能力単位を数える消火器具から大型消火器と住宅用消火器を除いています。業務用の消火器のラベルの能力単位（A火災）で数えてください。" });
+  checks.push({ status: "info", title: "変圧器・配電盤など、ほかの加算は数えていません",
+    detail: "変圧器・配電盤その他これらに類する電気設備があるときは、その場所の床面積100㎡以下ごとに電気設備の消火に適応する消火器を1個（施行規則 第6条第4項）。屋内消火栓設備・スプリンクラー設備などがあれば減らせる場合があります（施行令 第10条第3項）。" });
+
+  $("checks").innerHTML = checks.map((x) =>
+    `<li><p class="hd"><span class="tag ${x.status}">${{ ok: "よい", ng: "要確認", info: "参考" }[x.status]}</span>${esc(x.title)}</p>` +
+    `<p class="dt">${esc(x.detail)}</p></li>`).join("");
+}
+
+function applyPreset(p) {
+  for (const k of ["use", "fire", "tenant", "buildingArea", "fireproof", "hazmat", "unit"]) $(k).value = p[k];
+  for (let i = 0; i < MAX_FLOORS; i++) {
+    const x = p.floors[i] || {};
+    for (const f of FIELDS) $(`${f}${i}`).value = x[f] || "";
+    $(`upper${i}`).value = x.upper || "no";
+    $(`fireHere${i}`).value = x.fireHere || "no";
+  }
+  render();
+}
+
+for (const el of document.querySelectorAll(".card input, .card select")) {
+  el.addEventListener("input", render);
+  el.addEventListener("change", render);
+}
+for (const btn of document.querySelectorAll("[data-preset]")) {
+  btn.addEventListener("click", () => applyPreset(PRESETS[btn.dataset.preset]));
+}
+applyPreset(PRESETS.izakaya);
+</script>
+
+</body>
+</html>

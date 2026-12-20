@@ -29,11 +29,15 @@ if (!mode || !base) {
   process.exit(mode ? 1 : 0);
 }
 
+// fetch の後に process.exit を呼ぶと、Windows の Node が UV_HANDLE_CLOSING のアサーションで落ちる（12/20 実測）。
+// fetch の後は exitCode を立てて関数から抜ける。
+async function main() {
 const live = await fetch(`${feed}?nc=${Date.now()}`);
 const body = await live.text();
 if (live.status !== 200 || !body.includes('rel="hub"')) {
   console.log(`feed が配信されていない（HTTP ${live.status}）。push と配信を先に確かめる。送っていない`);
-  process.exit(1);
+  process.exitCode = 1;
+  return;
 }
 
 const out = { feed, feed_http: live.status, hub: HUB };
@@ -53,3 +57,5 @@ out.topic_details_http = d.status;
 out.topic_details = text.slice(text.search(/Topic|Last/i), text.search(/Topic|Last/i) + 600);
 out.proves_google_indexed = false;
 console.log(JSON.stringify(out, null, 2));
+}
+await main();

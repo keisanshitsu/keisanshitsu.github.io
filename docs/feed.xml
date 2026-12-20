@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
+  <title>くらしの計算室</title>
+  <id>https://keisanshitsu.github.io/feed.xml</id>
+  <updated>2026-12-18T00:00:00Z</updated>
+  <author><name>くらしの計算室</name></author>
+  <link rel="self" href="https://keisanshitsu.github.io/feed.xml"/>
+  <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+  <link rel="alternate" type="text/html" href="https://keisanshitsu.github.io/"/>
+  <entry>
+    <title>くらしの計算室 — 間違えたくない計算を、根拠つきで</title>
+    <link href="https://keisanshitsu.github.io/"/>
+    <id>https://keisanshitsu.github.io/</id>
+    <updated>2026-12-18T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>防火管理者が要るか・甲種か乙種か — 飲食店・物販店・事務所の収容人員の計算</title>
+    <link href="https://keisanshitsu.github.io/tools/bouka-kanrisha/"/>
+    <id>https://keisanshitsu.github.io/tools/bouka-kanrisha/</id>
+    <updated>2026-12-18T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>店舗の消火器が要るか・何本要るか — 飲食店・物販店・事務所の能力単位の計算</title>
+    <link href="https://keisanshitsu.github.io/tools/shokaki-setchi/"/>
+    <id>https://keisanshitsu.github.io/tools/shokaki-setchi/</id>
+    <updated>2026-12-18T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>介護福祉士修学資金の返還免除まで何日 — 在職1,825日・従事900日の計算</title>
+    <link href="https://keisanshitsu.github.io/tools/kaigo-shugaku-menjo/"/>
+    <id>https://keisanshitsu.github.io/tools/kaigo-shugaku-menjo/</id>
+    <updated>2026-12-12T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>キッチンの内装制限の判定 — こんろの周りをどこまで不燃にするか（告示第225号の範囲を計算）</title>
+    <link href="https://keisanshitsu.github.io/tools/kitchen-naisou-seigen/"/>
+    <id>https://keisanshitsu.github.io/tools/kitchen-naisou-seigen/</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>リフォームで建築確認が要るかの判定 — 2025年4月以降の大規模の修繕・模様替（主要構造部の過半）</title>
+    <link href="https://keisanshitsu.github.io/tools/reform-kakunin-yohi/"/>
+    <id>https://keisanshitsu.github.io/tools/reform-kakunin-yohi/</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>24時間換気の必要換気量計算 — 部屋の床面積と天井高から建築基準法の0.5回/hを判定</title>
+    <link href="https://keisanshitsu.github.io/tools/ventilation-volume/"/>
+    <id>https://keisanshitsu.github.io/tools/ventilation-volume/</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>トラック・タクシー運転者の拘束時間と休息期間のチェック — 改善基準告示（2024年4月〜）</title>
+    <link href="https://keisanshitsu.github.io/tools/driver-kousoku-jikan/"/>
+    <id>https://keisanshitsu.github.io/tools/driver-kousoku-jikan/</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>個人タクシーの申請資格の判定 — 年齢と運転経歴で、いつ申請できるか（関東・近畿）</title>
+    <link href="https://keisanshitsu.github.io/tools/kojin-taxi-shikaku/"/>
+    <id>https://keisanshitsu.github.io/tools/kojin-taxi-shikaku/</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>タクシー隔日勤務の拘束時間と休息期間のチェック — 改善基準告示（2024年4月〜）22時間・平均21時間・休息22時間</title>
+    <link href="https://keisanshitsu.github.io/tools/taxi-kakujitsu-kousoku/"/>
+    <id>https://keisanshitsu.github.io/tools/taxi-kakujitsu-kousoku/</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>アスベストの事前調査と報告が要るかの判定 — 外壁塗装・リフォーム・解体</title>
+    <link href="https://keisanshitsu.github.io/tools/asbestos-chosa/"/>
+    <id>https://keisanshitsu.github.io/tools/asbestos-chosa/</id>
+    <updated>2026-12-05T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>デイサービスの人員配置基準 計算 — 通所介護の介護職員・生活相談員の勤務延時間数</title>
+    <link href="https://keisanshitsu.github.io/tools/day-service-staff-ratio/"/>
+    <id>https://keisanshitsu.github.io/tools/day-service-staff-ratio/</id>
+    <updated>2026-12-02T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>サービス提供責任者の必要数 計算 — 訪問介護の前3月の平均・常勤換算・50人の特例</title>
+    <link href="https://keisanshitsu.github.io/tools/houmon-kaigo-saseki/"/>
+    <id>https://keisanshitsu.github.io/tools/houmon-kaigo-saseki/</id>
+    <updated>2026-12-02T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>認定こども園の職員配置基準 計算 — 幼保連携型の必要な保育教諭等の数</title>
+    <link href="https://keisanshitsu.github.io/tools/nintei-kodomoen-staff-ratio/"/>
+    <id>https://keisanshitsu.github.io/tools/nintei-kodomoen-staff-ratio/</id>
+    <updated>2026-11-30T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>保育士の幼稚園教諭免許の特例 計算 — 3年かつ4,320時間に届くか・いつ届くか</title>
+    <link href="https://keisanshitsu.github.io/tools/yochien-menkyo-tokurei/"/>
+    <id>https://keisanshitsu.github.io/tools/yochien-menkyo-tokurei/</id>
+    <updated>2026-11-30T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>屋根面積の計算 — 勾配から実面積・棟や隅棟の長さまで算出</title>
+    <link href="https://keisanshitsu.github.io/tools/roof-area/"/>
+    <id>https://keisanshitsu.github.io/tools/roof-area/</id>
+    <updated>2026-11-29T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>物置の建築確認の要否と建ぺい率 — 10㎡・防火地域・増築か新築かで判定</title>
+    <link href="https://keisanshitsu.github.io/tools/shed-permit/"/>
+    <id>https://keisanshitsu.github.io/tools/shed-permit/</id>
+    <updated>2026-11-29T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>階段の寸法計算 — 階高から段数・蹴上げ・踏面・水平長さを建築基準法で判定</title>
+    <link href="https://keisanshitsu.github.io/tools/stair-dimensions/"/>
+    <id>https://keisanshitsu.github.io/tools/stair-dimensions/</id>
+    <updated>2026-11-29T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>歩合給の最低賃金チェック — 固定給＋歩合給を時間額に換算（令和8年度・47都道府県）</title>
+    <link href="https://keisanshitsu.github.io/tools/buaikyu-saitei-chingin/"/>
+    <id>https://keisanshitsu.github.io/tools/buaikyu-saitei-chingin/</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>歩合給の残業代 計算 — 固定給＋歩合給の割増賃金（時間外・月60時間超・休日・深夜）</title>
+    <link href="https://keisanshitsu.github.io/tools/buaikyu-zangyodai/"/>
+    <id>https://keisanshitsu.github.io/tools/buaikyu-zangyodai/</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>介護の人員配置基準 計算 — 特養・老健・介護付き有料の看護・介護職員の必要数（3対1）</title>
+    <link href="https://keisanshitsu.github.io/tools/care-staff-ratio/"/>
+    <id>https://keisanshitsu.github.io/tools/care-staff-ratio/</id>
+    <updated>2026-11-26T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>保育士の配置基準 計算 — 年齢別の子どもの数から必要な保育士数を国の算式で</title>
+    <link href="https://keisanshitsu.github.io/tools/childcare-staff-ratio/"/>
+    <id>https://keisanshitsu.github.io/tools/childcare-staff-ratio/</id>
+    <updated>2026-11-25T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>小規模保育の配置基準 計算 — A型・B型・C型・家庭的保育の必要な保育士数</title>
+    <link href="https://keisanshitsu.github.io/tools/small-childcare-staff-ratio/"/>
+    <id>https://keisanshitsu.github.io/tools/small-childcare-staff-ratio/</id>
+    <updated>2026-11-25T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>夜勤職員配置基準 計算 — 特養・老健の夜勤は何人必要か（1日平均夜勤職員数・減算の判定）</title>
+    <link href="https://keisanshitsu.github.io/tools/night-shift-staff-ratio/"/>
+    <id>https://keisanshitsu.github.io/tools/night-shift-staff-ratio/</id>
+    <updated>2026-11-21T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>障害者グループホームの人員配置基準 計算 — 世話人・生活支援員・サビ管の必要数（区分別）</title>
+    <link href="https://keisanshitsu.github.io/tools/group-home-staff-ratio/"/>
+    <id>https://keisanshitsu.github.io/tools/group-home-staff-ratio/</id>
+    <updated>2026-11-18T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>派遣の3年ルール 抵触日の計算 — いつまで同じ職場で働けるかを条文どおりに</title>
+    <link href="https://keisanshitsu.github.io/tools/haken-teishokubi/"/>
+    <id>https://keisanshitsu.github.io/tools/haken-teishokubi/</id>
+    <updated>2026-11-08T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>カーポートの積雪荷重計算 — 地域の垂直積雪量と製品の耐積雪を同じ単位で比べる</title>
+    <link href="https://keisanshitsu.github.io/tools/carport-snow-load/"/>
+    <id>https://keisanshitsu.github.io/tools/carport-snow-load/</id>
+    <updated>2026-11-05T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>カーポートの建ぺい率計算 — 1m緩和の判定・算入面積・あと何㎡置けるか</title>
+    <link href="https://keisanshitsu.github.io/tools/carport-coverage/"/>
+    <id>https://keisanshitsu.github.io/tools/carport-coverage/</id>
+    <updated>2026-11-01T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>人工芝の必要量の計算 — 何ロール要るか・継ぎ目の長さ・固定ピンの本数</title>
+    <link href="https://keisanshitsu.github.io/tools/artificial-turf-quantity/"/>
+    <id>https://keisanshitsu.github.io/tools/artificial-turf-quantity/</id>
+    <updated>2026-10-22T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>防草シートの必要量と固定ピンの本数の計算 — メーカー施工基準どおりに数える</title>
+    <link href="https://keisanshitsu.github.io/tools/weed-sheet-quantity/"/>
+    <id>https://keisanshitsu.github.io/tools/weed-sheet-quantity/</id>
+    <updated>2026-10-22T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>目隠しフェンスの高さ計算 — 道路・隣家の視線を隠すには何cm要るか</title>
+    <link href="https://keisanshitsu.github.io/tools/fence-height/"/>
+    <id>https://keisanshitsu.github.io/tools/fence-height/</id>
+    <updated>2026-10-21T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>駐車スペースの寸法計算 — 何台入るか・車庫証明の目安と国交省の駐車ます</title>
+    <link href="https://keisanshitsu.github.io/tools/parking-space/"/>
+    <id>https://keisanshitsu.github.io/tools/parking-space/</id>
+    <updated>2026-10-20T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>セットバックの計算 — 2項道路の後退距離・後退面積と建てられる床面積</title>
+    <link href="https://keisanshitsu.github.io/tools/setback/"/>
+    <id>https://keisanshitsu.github.io/tools/setback/</id>
+    <updated>2026-10-14T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>スロープの長さ計算 — 段差から必要な長さ・踊場・幅を3つの基準で比較</title>
+    <link href="https://keisanshitsu.github.io/tools/slope-length/"/>
+    <id>https://keisanshitsu.github.io/tools/slope-length/</id>
+    <updated>2026-10-13T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>土間コンクリートの材料計算 — 生コン・砕石・ワイヤーメッシュ・残土を一度に</title>
+    <link href="https://keisanshitsu.github.io/tools/doma-concrete/"/>
+    <id>https://keisanshitsu.github.io/tools/doma-concrete/</id>
+    <updated>2026-10-12T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>フェンスの枚数・柱の本数の計算 — コーナー・強風・ブロック上の高さに対応</title>
+    <link href="https://keisanshitsu.github.io/tools/fence-quantity/"/>
+    <id>https://keisanshitsu.github.io/tools/fence-quantity/</id>
+    <updated>2026-10-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>ブロック塀の計算 — ブロック数・鉄筋・控え壁と基準の確認</title>
+    <link href="https://keisanshitsu.github.io/tools/block-wall/"/>
+    <id>https://keisanshitsu.github.io/tools/block-wall/</id>
+    <updated>2026-09-28T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>石膏ボードの必要枚数計算 — 割付とビス本数を自動で算出</title>
+    <link href="https://keisanshitsu.github.io/tools/gypsum-board-quantity/"/>
+    <id>https://keisanshitsu.github.io/tools/gypsum-board-quantity/</id>
+    <updated>2026-09-21T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>ペンキ・塗料の必要量計算 — 必要リットルと缶の組み合わせを算出</title>
+    <link href="https://keisanshitsu.github.io/tools/paint-quantity/"/>
+    <id>https://keisanshitsu.github.io/tools/paint-quantity/</id>
+    <updated>2026-09-21T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>壁紙・クロスの必要量計算 — 巾数とメーター数を自動で算出</title>
+    <link href="https://keisanshitsu.github.io/tools/wallpaper-quantity/"/>
+    <id>https://keisanshitsu.github.io/tools/wallpaper-quantity/</id>
+    <updated>2026-09-15T00:00:00Z</updated>
+  </entry>
+</feed>

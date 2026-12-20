@@ -54,14 +54,16 @@ const walk = (dir, acc = []) => {
   return acc;
 };
 
-const urls = walk(SITE)
+const pages = walk(SITE)
   .filter((p) => !/name=["']robots["'][^>]*noindex/i.test(readFileSync(p, "utf8")))
   .map((p) => {
     const rel = relative(SITE, p).replaceAll("\\", "/");
     const loc = rel === "index.html" ? "/" : "/" + rel.replace(/\/index\.html$/, "/");
     const lastmod = statSync(p).mtime.toISOString().slice(0, 10);
-    return `  <url><loc>${base}${loc}</loc><lastmod>${lastmod}</lastmod></url>`;
+    const title = (readFileSync(p, "utf8").match(/<title>([^<]*)<\/title>/) || [])[1] ?? loc;
+    return { loc: `${base}${loc}`, lastmod, title };
   });
+const urls = pages.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`);
 
 writeFileSync(join(SITE, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n` +
@@ -72,6 +74,31 @@ writeFileSync(join(SITE, "robots.txt"),
   `User-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`, "utf8");
 
 console.log(`sitemap.xml を生成: ${urls.length} URL (${base}/)`);
+
+// feed.xml（Atom 1.0）。sitemap と同じ一覧から作り、出典を1つに保つ。
+// なぜ（2026-12-20 週次）: Google の sitemap の文書は「Atom や RSS を使うなら、WebSub で
+// Google を含む検索エンジンに変更を通知できる」と書く。sitemap 送信（人間の作業）を待たずに
+// Google の側へ通知できる、人間の作業ゼロの経路はこれしか見つかっていない。
+//   一次情報: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+// rel="hub" は Google の運営するハブ。通知は scripts/ping_websub.mjs --publish で送る。
+// ⚠ ハブが受け取ることは、Google 検索が購読・索引することの証明ではない。
+const esc = (s) => s.replace(/&(?!(?:amp|lt|gt|quot|#\d+);)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const newest = pages.map((u) => u.lastmod).sort().at(-1);
+const entries = [...pages]
+  .sort((a, b) => b.lastmod.localeCompare(a.lastmod) || a.loc.localeCompare(b.loc))
+  .map((u) =>
+    `  <entry>\n    <title>${esc(u.title)}</title>\n    <link href="${u.loc}"/>\n` +
+    `    <id>${u.loc}</id>\n    <updated>${u.lastmod}T00:00:00Z</updated>\n  </entry>`);
+writeFileSync(join(SITE, "feed.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n` +
+  `<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">\n` +
+  `  <title>くらしの計算室</title>\n  <id>${base}/feed.xml</id>\n  <updated>${newest}T00:00:00Z</updated>\n` +
+  `  <author><name>くらしの計算室</name></author>\n` +
+  `  <link rel="self" href="${base}/feed.xml"/>\n` +
+  `  <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>\n` +
+  `  <link rel="alternate" type="text/html" href="${base}/"/>\n` +
+  `${entries.join("\n")}\n</feed>\n`, "utf8");
+console.log(`feed.xml を生成: ${entries.length} 件`);
 
 // サイトのルートがドメインのルートと一致しない配信（プロジェクトサイト等）では
 // docs/robots.txt はクローラに読まれない。その場合だけ手動送信を促す。

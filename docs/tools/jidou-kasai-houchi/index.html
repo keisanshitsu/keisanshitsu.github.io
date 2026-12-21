@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>店舗の自動火災報知設備が要るか — 飲食店・物販店・雑居ビルのテナントの判定</title>
+<meta name="description" content="飲食店・物品販売店舗に自動火災報知設備が要るかを消防法施行令 第21条で判定します。延べ300㎡、3階以上・地階の店と階段1つのビル（特定一階段等防火対象物）、地階・無窓階の飲食店100㎡、雑居ビルの小規模特定用途複合防火対象物にも対応。">
+<link rel="canonical" href="https://keisanshitsu.github.io/tools/jidou-kasai-houchi/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="くらしの計算室">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="店舗の自動火災報知設備が要るか — 飲食店・物販店・雑居ビルのテナントの判定">
+<meta property="og:description" content="用途・店の階と床面積・ビルの延べ面積・階段の数から、消防法で自動火災報知設備が要るか、どの号に当たるかを出します。階段1つのビルの3階の飲食店、地下の居酒屋、雑居ビルのテナントにも対応。">
+<meta property="og:url" content="https://keisanshitsu.github.io/tools/jidou-kasai-houchi/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "店舗の自動火災報知設備が要るかの判定",
+  "description": "消防法施行令 第21条第1項で、飲食店・物品販売店舗とその雑居ビルに自動火災報知設備が要るかを判定します。",
+  "url": "https://keisanshitsu.github.io/tools/jidou-kasai-houchi/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "くらしの計算室",
+    "url": "https://keisanshitsu.github.io/"
+  }
+}
+</script>
+<style>
+  :root{
+    --bg:#fbfbfa; --fg:#1c1b19; --muted:#6b6862;
+    --line:#e5e2dc; --card:#fff; --accent:#0f6cbd; --accent-soft:#eef5fc;
+    --ok:#1f7a45; --ok-soft:#eaf6ef; --ng:#b3261e; --ng-soft:#fdeeed;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#17181a; --fg:#e9e8e5; --muted:#a3a09a;
+           --line:#2e3033; --card:#1f2123; --accent:#6cb6f5; --accent-soft:#1b2733;
+           --ok:#5fd08a; --ok-soft:#16261d; --ng:#ff8a80; --ng-soft:#2a1a19; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.75;-webkit-text-size-adjust:100%}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  header{border-bottom:1px solid var(--line);padding:16px 0}
+  .site{font-size:.85rem;color:var(--muted);text-decoration:none}
+  h1{font-size:1.35rem;margin:28px 0 6px;line-height:1.5}
+  .sub{color:var(--muted);font-size:.92rem;margin:0 0 28px}
+  h2{font-size:1.05rem;margin:36px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+  h3{font-size:.95rem;margin:22px 0 6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:3px}
+  input,select{width:100%;padding:9px 10px;font-size:1rem;color:var(--fg);
+    background:var(--bg);border:1px solid var(--line);border-radius:8px}
+  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+  button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);
+    background:var(--card);color:var(--fg);padding:9px 14px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media (max-width:420px){ .grid{grid-template-columns:minmax(0,1fr)} }
+  .full{grid-column:1/-1}
+  .job{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px}
+  .job .ttl{font-size:.85rem;font-weight:600;margin:0 0 8px}
+  .hint{font-size:.78rem;color:var(--muted);margin:8px 0 0}
+  .result{margin-top:20px;border:1px solid var(--accent);background:var(--accent-soft);
+    border-radius:12px;padding:18px}
+  .big{font-size:1.7rem;font-weight:700;color:var(--accent);line-height:1.3;margin:2px 0 0}
+  .sub2{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+  .checks{list-style:none;padding:0;margin:14px 0 0}
+  .checks li{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;margin-bottom:8px}
+  .checks .hd{font-size:.9rem;font-weight:600;margin:0}
+  .checks .dt{font-size:.82rem;color:var(--muted);margin:3px 0 0}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:5px;
+    padding:1px 7px;margin-right:7px;vertical-align:2px}
+  .tag.ok{background:var(--ok-soft);color:var(--ok)}
+  .tag.ng{background:var(--ng-soft);color:var(--ng)}
+  .tag.info{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+  .note{border-left:3px solid var(--accent);background:var(--accent-soft);
+    padding:14px 16px;border-radius:0 8px 8px 0;font-size:.88rem;margin:24px 0}
+  .law{background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:12px 14px;margin:14px 0;font-size:.86rem}
+  .law p{margin:0 0 6px;font-size:.86rem}
+  .law p:last-child{margin-bottom:0}
+  .formula{background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:10px 14px;margin:12px 0;font-size:.9rem;overflow-wrap:anywhere}
+  p,li{font-size:.94rem}
+  ul{padding-left:1.2em}
+  .src{font-size:.85rem;color:var(--muted)}
+  .src li{font-size:.85rem;overflow-wrap:anywhere}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;
+    color:var(--muted);font-size:.85rem}
+  footer a{color:var(--muted);margin-right:14px}
+  a{color:var(--accent)}
+  @media (max-width:400px){
+    .big{font-size:1.45rem}
+  }
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><a class="site" href="../../">← くらしの計算室</a></div></header>
+
+<main class="wrap">
+
+<h1>店舗の自動火災報知設備が要るかの判定（飲食店・物販店）</h1>
+<p class="sub">
+  飲食店・物品販売店舗の自動火災報知設備（自火報）は、<strong>延べ面積300㎡以上</strong>なら建物全体に要ります（消防法施行令 第21条第1項第3号）。
+  300㎡未満でも、<strong>3階以上か地階に店があり、地上へ直通する階段が1つだけの建物</strong>は面積にかかわらず要り（第7号）、
+  地階・無窓階の飲食店は100㎡以上で要ります（第10号）。雑居ビルでは、どの号を建物全体で見るかが条文で分かれています（第9条）。
+  店の階と床面積、ビルの延べ面積、階段の数を入れると、<strong>要るか・どの号に当たるか</strong>を出します。
+</p>
+
+<div class="card">
+  <div class="grid">
+    <div class="full">
+      <label for="use">店の用途</label>
+      <select id="use"></select>
+    </div>
+    <div>
+      <label for="tenant">建物</label>
+      <select id="tenant">
+        <option value="no">店だけの建物</option>
+        <option value="yes">雑居ビルのテナント</option>
+      </select>
+    </div>
+    <div>
+      <label for="buildingArea" id="buildingLabel">建物の延べ面積（㎡・空欄なら店の合計）</label>
+      <input id="buildingArea" type="number" inputmode="decimal" min="0" step="0.01" placeholder="例: 400">
+    </div>
+    <div class="full" id="specWrap">
+      <label for="specificTotal">ビルの中の店・飲食店などの床面積の合計（自分の店を含む・分かれば）</label>
+      <input id="specificTotal" type="number" inputmode="decimal" min="0" step="0.01" placeholder="例: 60">
+      <p class="hint">物販店・飲食店・カラオケ・遊技場・ホテル・病院・診療所・福祉施設・映画館・サウナなどの合計です。事務所・住宅・倉庫などは含めません。</p>
+    </div>
+    <div class="full">
+      <label for="stairs">地階・3階以上の階から地上（1階）へ直通する階段</label>
+      <select id="stairs"></select>
+    </div>
+    <div class="full" id="othersWrap">
+      <label for="othersUpper">ビルの地階・3階以上に、ほかの店・飲食店など（事務所・住宅以外）が入っている</label>
+      <select id="othersUpper">
+        <option value="unknown">分からない</option>
+        <option value="no">入っていない</option>
+        <option value="yes">入っている</option>
+      </select>
+    </div>
+  </div>
+  <p class="hint">
+    屋外階段・特別避難階段・消防庁長官が定める部分のある屋内の避難階段なら「1つだけ（屋外階段・特別避難階段など）」です（施行規則 第4条の2の3）。
+    分からなければ「分からない」を選ぶと、1つだけ（屋内）として要る側に出ます。
+  </p>
+
+  <div id="floors"></div>
+  <p class="hint">
+    店が使っている階ごとに、その階の<strong>店の部分の床面積</strong>を入れてください（3つまで）。
+    無窓階は避難や消火に有効な窓などの開口部が足りない地上の階で、消防署が判定します（施行規則 第5条の5）。分からなければ「分からない」を選ぶと、要る側に出ます。
+  </p>
+
+  <div class="actions">
+    <button type="button" data-preset="bar3f">階段1つのビルの3階のバー</button>
+    <button type="button" data-preset="cafe1f">事務所ビル1階の飲食店</button>
+    <button type="button" data-preset="basement">地下の居酒屋（店だけの建物）</button>
+    <button type="button" data-preset="shop">2フロアの物販店280㎡</button>
+    <button type="button" data-preset="clear">すべて消す</button>
+  </div>
+</div>
+
+<div class="result" aria-live="polite">
+  <div id="kicker">自動火災報知設備</div>
+  <p class="big" id="headline">—</p>
+  <p class="sub2" id="summary">用途と床面積を入れてください。</p>
+  <ul class="checks" id="checks"></ul>
+</div>
+
+<div class="note">
+  <strong>この結果は概算です。</strong>
+  国の基準（消防法施行令 第21条・施行規則・特定小規模施設の省令）の条文で判定しています。
+  市町村の火災予防条例には上乗せがあり（消防法 第17条第2項）、用途・無窓階・階段の構造・建物の区分は<strong>所轄の消防署（予防課）</strong>が判断します。
+  開店前の消防の検査や届出の前に、所轄の消防署に確かめてください。機器の種類や工事は、消防設備士などの専門家にもご相談ください。
+  開業の準備には<a href="../shokaki-setchi/">店舗の消火器が要るか・何本要るか</a>・<a href="../bouka-kanrisha/">防火管理者が要るかの判定</a>もあります。
+</div>
+
+<h2>この判定の根拠</h2>
+
+<h3>自動火災報知設備が要る建物（施行令 第21条第1項）</h3>
+<div class="law">
+  <p>自動火災報知設備は、次に掲げる防火対象物又はその部分に設置するものとする。</p>
+  <p>三　次に掲げる防火対象物で、延べ面積が三百平方メートル以上のもの　イ　別表第一（一）項、（二）項イからハまで、（三）項、（四）項、（六）項イ（４）及びニ、（十六）項イ並びに（十六の二）項に掲げる防火対象物</p>
+  <p>七　前各号に掲げる防火対象物以外の別表第一に掲げる防火対象物のうち、同表（一）項から（四）項まで、（五）項イ、（六）項又は（九）項イに掲げる防火対象物の用途に供される部分が避難階以外の階に存する防火対象物で、当該避難階以外の階から避難階又は地上に直通する階段が二（当該階段が屋外に設けられ、又は総務省令で定める避難上有効な構造を有する場合にあつては、一）以上設けられていないもの</p>
+  <p>十　別表第一（二）項イからハまで、（三）項及び（十六）項イに掲げる防火対象物（第三号、第七号及び第八号に掲げるものを除く。）の地階又は無窓階（同表（十六）項イに掲げる防火対象物の地階又は無窓階にあつては、同表（二）項又は（三）項に掲げる防火対象物の用途に供される部分が存するものに限る。）で、床面積が百平方メートル（同表（十六）項イに掲げる防火対象物の地階又は無窓階にあつては、当該用途に供される部分の床面積の合計が百平方メートル）以上のもの</p>
+  <p>十一　前各号に掲げるもののほか、別表第一に掲げる建築物の地階、無窓階又は三階以上の階で、床面積が三百平方メートル以上のもの</p>
+  <p>十四　前各号に掲げるもののほか、別表第一に掲げる防火対象物の十一階以上の階</p>
+  <p>（消防法施行令 第21条第1項。店舗に関わる号を抜粋）</p>
+</div>
+<p>
+  別表第一の（三）項は「イ　待合、料理店その他これらに類するもの　ロ　飲食店」、（四）項は「百貨店、マーケツトその他の物品販売業を営む店舗又は展示場」、
+  （十六）項イは、店などの用途を含む複合用途の建物（雑居ビル）です。
+</p>
+<div class="formula">延べ300㎡以上 → 建物全体（第3号）／ 3階以上・地階に店があり階段1つ → 建物全体（第7号）／ 地階・無窓階の飲食店100㎡以上 → その階（第10号）／ 11階以上 → その階（第14号）</div>
+
+<h3>「避難階以外の階」と階段1つの建物（第4条の2の2・施行規則 第4条の2の3）</h3>
+<div class="law">
+  <p>…避難階（建築基準法施行令（昭和二十五年政令第三百三十八号）第十三条第一号に規定する避難階をいう。以下同じ。）以外の階（一階及び二階を除くものとし、総務省令で定める避難上有効な開口部を有しない壁で区画されている部分が存する場合にあつては、その区画された部分とする。以下この号、第二十一条第一項第七号、第三十五条第一項第四号及び第三十六条第二項第三号において「避難階以外の階」という。）（消防法施行令 第4条の2の2第2号）</p>
+  <p>令第四条の二の二第二号、令第二十一条第一項第七号、令第三十五条第一項第四号及び令第三十六条第二項第三号の総務省令で定める避難上有効な構造を有する場合は、建築基準法施行令（昭和二十五年政令第三百三十八号）第百二十三条及び第百二十四条に規定する避難階段（屋内に設けるもので消防庁長官が定める部分を有するものに限る。）又は特別避難階段である場合とする。（消防法施行規則 第4条の2の3）</p>
+</div>
+<p>
+  1階と2階は「避難階以外の階」から除かれるので、第7号で見るのは<strong>3階以上の階と地階</strong>です（このツールは避難階を1階とみなしています）。
+  そこに店があり、地上へ直通する階段が1つしかない建物は、面積にかかわらず建物全体に要ります。避難上有効な開口部の無い壁で区切られた部分があるときは、その部分ごとに階段を数えます。
+</p>
+
+<h3>雑居ビルのテナント（施行令 第9条）</h3>
+<div class="law">
+  <p>別表第一（十六）項に掲げる防火対象物の部分で、同表各項（（十六）項から（二十）項までを除く。）の防火対象物の用途のいずれかに該当する用途に供されるものは、この節（第十二条第一項第三号及び第十号から第十二号まで、第二十一条第一項第三号、第七号、第十号及び第十四号、…並びに第二十六条を除く。）の規定の適用については、当該用途に供される一の防火対象物とみなす。（消防法施行令 第9条）</p>
+</div>
+<p>
+  第21条第1項の<strong>第3号・第7号・第10号・第14号は、テナントの部分ではなく建物全体で</strong>見ます。
+  延べ300㎡以上の雑居ビルは、店が小さくても建物全体が第3号に当たります。300㎡未満でも、<strong>ほかのテナント</strong>が3階以上・地階の店で階段が1つなら、建物全体に要ります。
+</p>
+
+<h3>小規模特定用途複合防火対象物（施行規則 第13条第1項第2号・第23条第4項第1号ヘ）</h3>
+<div class="law">
+  <p>小規模特定用途複合防火対象物（令別表第一（十六）項イに掲げる防火対象物のうち、同表（一）項から（四）項まで、（五）項イ、（六）項又は（九）項イに掲げる防火対象物の用途に供される部分の床面積の合計が当該部分が存する防火対象物の延べ面積の十分の一以下であり、かつ、三百平方メートル未満であるものをいう。以下同じ。）（消防法施行規則 第13条第1項第2号）</p>
+  <p>感知器は、次に掲げる部分以外の部分で、点検その他の維持管理ができる場所に設けること。…ヘ　小規模特定用途複合防火対象物（令第二十一条第一項第八号に掲げる防火対象物を除く。）の部分（同項第五号及び第十一号から第十五号までに掲げる防火対象物の部分を除く。）のうち、次に掲げる防火対象物の用途に供される部分以外の部分で、令別表第一各項の防火対象物の用途以外の用途に供される部分及び同表各項（（十三）項ロ及び（十六）項から（二十）項までを除く。）の防火対象物の用途のいずれかに該当する用途に供される部分であつて当該用途に供される部分の床面積（…）が五百平方メートル未満（同表（十一）項及び（十五）項に掲げる防火対象物の用途に供される部分にあつては、千平方メートル未満）であるもの　（イ）令別表第一（二）項ニ、（五）項イ並びに（六）項イ（１）から（３）まで及びロに掲げる防火対象物　（ロ）令別表第一（六）項ハに掲げる防火対象物（利用者を入居させ、又は宿泊させるものに限る。）（消防法施行規則 第23条第4項第1号）</p>
+</div>
+<p>
+  事務所ビルなどに小さな店が入っているだけの雑居ビル（店などの合計が延べ面積の1/10以下で、300㎡未満）は、第3号に当たっても、<strong>店の部分には感知器を設けない</strong>ことになります。
+  ただし、第11号（地階・無窓階・3階以上の300㎡以上の階）と第14号（11階以上の階）の部分は除かれます。雑居ビルで第11号の床面積を階全体で見るかテナントの部分で見るかは条文から決めきれないので、
+  店が地階・無窓階・3階以上にあるときは「その階全体の床面積で決まる」と出します。
+</p>
+
+<h3>特定小規模施設用自動火災報知設備（平成20年総務省令第156号）</h3>
+<div class="law">
+  <p>特定小規模施設　次に掲げる防火対象物又はその部分をいう。　イ　令第二十一条第一項（第三号から第六号まで、第八号、第十一号、第十二号、第十四号及び第十五号を除く。）に掲げる防火対象物又はその部分のうち、延べ面積又は床面積が三百平方メートル未満のもの（第2条第1号イ）</p>
+  <p>特定小規模施設において、令第二十一条第一項及び第二項の規定により設置し、及び維持しなければならない自動火災報知設備に代えて用いることができる必要とされる防火安全性能を有する消防の用に供する設備等は、特定小規模施設用自動火災報知設備とする。（第3条第1項）</p>
+</div>
+<p>
+  第7号・第10号で要る延べ300㎡未満の建物は、特定小規模施設用自動火災報知設備で代えることができます。
+  すべての感知器を連動型警報機能付感知器とする形も定められています（同省令 第3条第2項第2号）。使えるかと機器の選び方は、消防署と消防設備士に確かめてください。
+</p>
+
+<h3>東京都の条例（火災予防条例 第41条）</h3>
+<p>
+  市町村は条例で国の基準と異なる規定を設けることができます（消防法 第17条第2項）。東京都の第41条第1項は、共同住宅・寄宿舎（（五）項ロ）、店などを含まない複合用途の建物（（十六）項ロ）、紙類等の指定可燃物の貯蔵取扱所が対象で、店舗の建物は広げていません。
+  一方、第4項で、延べ1,000㎡以上の小規模特定用途複合防火対象物などは、国の規則で省ける部分にも感知器を求めています。
+</p>
+<div class="law">
+  <p>４　次に掲げる防火対象物又はその部分に設置する自動火災報知設備については、省令第二十三条第四項第一号ヘに掲げる部分に感知器を設けなければならない。　…　三　小規模特定用途複合防火対象物で、延べ面積が千平方メートル以上のもの（東京都火災予防条例 第41条第4項）</p>
+</div>
+
+<h2>よくある質問</h2>
+
+<h3>2階の小さな飲食店でも要りますか</h3>
+<p>
+  店が1階・2階だけの、店だけの建物で延べ300㎡未満なら、2階は「避難階以外の階」から除かれるので第7号に当たらず、無窓階でなければ国の基準では要りません。
+  雑居ビルなら、延べ300㎡以上で建物全体が第3号に当たり（小規模特定用途複合防火対象物なら店の部分の感知器は省けます）、300㎡未満でもほかのテナントが3階以上・地階にあって階段が1つなら第7号に当たります。
+</p>
+
+<h3>テナントです。だれが付けるのですか</h3>
+<p>
+  消防法 第17条第1項は、防火対象物の<strong>関係者</strong>に設置と維持を義務づけ、関係者は「防火対象物又は消防対象物の所有者、管理者又は占有者」です（第2条第4項）。
+  雑居ビルでは第3号・第7号などが建物全体に掛かるので、入居前に管理会社と所轄の消防署に、だれがどこまで付けるかを確かめてください。
+</p>
+
+<h3>スプリンクラーがあれば要りませんか</h3>
+<p>
+  閉鎖型スプリンクラーヘッドのスプリンクラー設備などを基準どおりに設けた部分は、その有効範囲内に自動火災報知設備を設置しないことができます（施行令 第21条第3項。総務省令で定める部分を除く）。
+  このツールはスプリンクラーの有無を見ていません。
+</p>
+
+<h3>このツールで判定しないもの</h3>
+<p>
+  カラオケ・遊技場（（二）項）、ホテル（（五）項イ）、病院・福祉施設（（六）項）などの用途、指定可燃物を大量に扱う建物（第8号）、駐車場（第13号）、地下街は判定しません。
+  事務所（（十五）項）だけの建物も対象外です（延べ1,000㎡以上で要ります。第6号）。避難階が1階でない建物（傾斜地など）は、所轄の消防署に確かめてください。
+</p>
+
+<h2>出典</h2>
+<ul class="src">
+  <li>消防法 第2条第4項・第17条第1項・第2項（昭和23年法律第186号。2026年12月18日施行の版）
+    <a href="https://laws.e-gov.go.jp/law/323AC1000000186" rel="nofollow noopener" target="_blank">e-Gov 法令検索</a></li>
+  <li>消防法施行令 第4条の2の2・第9条・第21条・別表第一（昭和36年政令第37号。2025年10月1日施行の版）
+    <a href="https://laws.e-gov.go.jp/law/336CO0000000037" rel="nofollow noopener" target="_blank">e-Gov 法令検索</a></li>
+  <li>消防法施行規則 第4条の2の3・第5条の5・第13条第1項第2号・第23条第4項第1号（昭和36年自治省令第6号。2026年6月26日施行の版）
+    <a href="https://laws.e-gov.go.jp/law/336M50000008006" rel="nofollow noopener" target="_blank">e-Gov 法令検索</a></li>
+  <li>特定小規模施設における必要とされる防火安全性能を有する消防の用に供する設備等に関する省令 第2条・第3条（平成20年総務省令第156号。2024年7月23日施行の版）
+    <a href="https://laws.e-gov.go.jp/law/420M60000008156" rel="nofollow noopener" target="_blank">e-Gov 法令検索</a></li>
+  <li>東京都火災予防条例 第41条（昭和37年東京都条例第65号。第41条の最終改正は令和6年条例第90号）
+    <a href="https://www.reiki.metro.tokyo.lg.jp/reiki/reiki_honbun/g101RG00002311.html" rel="nofollow noopener" target="_blank">東京都例規集</a></li>
+  <li>4法令は e-Gov 法令API で現行版を読み、未施行の改正が判定に関わらないことを確かめました（2026年12月21日）。
+    導出は<a href="./calc.js">計算コード</a>のコメントに、境界値の検証は<a href="./calc.test.mjs">テスト</a>に残してあります</li>
+</ul>
+<p class="src">最終確認日: 2026年12月21日</p>
+
+</main>
+
+<footer class="wrap">
+  <a href="../../">トップ</a>
+  <a href="../../privacy.html">プライバシーポリシー</a>
+  <a href="../../contact.html">お問い合わせ</a>
+  <p>&copy; 2026 くらしの計算室</p>
+</footer>
+
+<script type="module">
+import { calculate, USES, LEVELS, STAIRS, WINDOW, MAX_FLOORS, LIMITS, fmtCenti } from "./calc.js";
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+$("use").innerHTML = `<option value="">（選んでください）</option>` +
+  Object.entries(USES).map(([k, u]) => `<option value="${k}">${u.label}（${u.kou}）</option>`).join("");
+$("stairs").innerHTML = Object.entries(STAIRS).map(([k, label]) => `<option value="${k}">${label}</option>`).join("");
+
+$("floors").innerHTML = Array.from({ length: MAX_FLOORS }, (_, i) => `
+  <div class="job" id="floor${i}">
+    <p class="ttl">${i + 1}つ目の階</p>
+    <div class="grid">
+      <div><label for="level${i}">階</label>
+        <select id="level${i}">${Object.entries(LEVELS).map(([k, l]) => `<option value="${k}">${l.label}</option>`).join("")}</select></div>
+      <div><label for="area${i}">店の部分の床面積（㎡）</label><input id="area${i}" type="number" inputmode="decimal" min="0" step="0.01" placeholder="例: 60"></div>
+      <div class="full" data-f="windowless"><label for="windowless${i}">無窓階か</label>
+        <select id="windowless${i}">${Object.entries(WINDOW).map(([k, l]) => `<option value="${k}">${l}</option>`).join("")}</select></div>
+    </div>
+  </div>`).join("");
+
+const PRESETS = {
+  bar3f: { use: "3ro", tenant: "yes", buildingArea: "240", specificTotal: "", stairs: "one", othersUpper: "unknown",
+    floors: [{ level: "f3", area: "40", windowless: "no" }] },
+  cafe1f: { use: "3ro", tenant: "yes", buildingArea: "1200", specificTotal: "60", stairs: "two", othersUpper: "unknown",
+    floors: [{ level: "f1", area: "60", windowless: "no" }] },
+  basement: { use: "3ro", tenant: "no", buildingArea: "", specificTotal: "", stairs: "two", othersUpper: "unknown",
+    floors: [{ level: "b", area: "120", windowless: "no" }, { level: "f1", area: "90", windowless: "no" }] },
+  shop: { use: "shop", tenant: "no", buildingArea: "", specificTotal: "", stairs: "none", othersUpper: "unknown",
+    floors: [{ level: "f1", area: "150", windowless: "no" }, { level: "f2", area: "130", windowless: "no" }] },
+  clear: { use: "", tenant: "no", buildingArea: "", specificTotal: "", stairs: "unknown", othersUpper: "unknown", floors: [] },
+};
+
+function read() {
+  return {
+    use: $("use").value,
+    tenant: $("tenant").value === "yes",
+    buildingArea: $("buildingArea").value,
+    specificTotal: $("specificTotal").value,
+    stairs: $("stairs").value,
+    othersUpper: $("othersUpper").value,
+    floors: Array.from({ length: MAX_FLOORS }, (_, i) => ({
+      level: $(`level${i}`).value, area: $(`area${i}`).value, windowless: $(`windowless${i}`).value,
+    })),
+  };
+}
+
+function showFields() {
+  const tenant = $("tenant").value === "yes";
+  $("specWrap").style.display = tenant ? "" : "none";
+  $("buildingLabel").textContent = tenant ? "ビル全体の延べ面積（㎡）" : "建物の延べ面積（㎡・空欄なら店の合計）";
+  let upperMine = false;
+  for (let i = 0; i < MAX_FLOORS; i++) {
+    const lv = $(`level${i}`).value;
+    const used = $(`area${i}`).value.trim() !== "";
+    if (used && LEVELS[lv] && LEVELS[lv].upper) upperMine = true;
+    $(`floor${i}`).querySelector("[data-f=windowless]").style.display = lv === "b" ? "none" : "";
+    // 入れた階の次の1つまでを見せる
+    const prev = i === 0 || $(`area${i - 1}`).value.trim() !== "";
+    $(`floor${i}`).style.display = prev || used ? "" : "none";
+  }
+  const st = $("stairs").value;
+  $("othersWrap").style.display = tenant && !upperMine && (st === "one" || st === "unknown") ? "" : "none";
+}
+
+const BASIS = {
+  "3": "延べ面積300㎡以上なので、建物全体に要る（第3号）",
+  "7": "3階以上・地階に店があり、地上へ直通する階段が1つなので、面積にかかわらず建物全体に要る（第7号・特定一階段等防火対象物）",
+  "7others": "ほかのテナントが3階以上・地階にあり、地上へ直通する階段が1つなので、面積にかかわらず建物全体に要る（第7号）",
+  "10": "地階・無窓階の飲食店で床面積100㎡以上（第10号）",
+  "14": "11階以上の階（第14号）",
+};
+
+function render() {
+  showFields();
+  const res = calculate(read());
+  const setHead = (k, h, s) => { $("kicker").textContent = k; $("headline").textContent = h; $("summary").textContent = s; };
+  if (!res.ok) {
+    setHead("自動火災報知設備", "—", res.errors[0]);
+    $("checks").innerHTML = "";
+    return;
+  }
+  const K = "自動火災報知設備（消防法施行令 第21条第1項）";
+  const floorName = (n) => {
+    const f = res.floors.find((x) => x.n === n);
+    return `${n}つ目の階（${LEVELS[f.level].label}・${fmtCenti(f.area)}㎡）`;
+  };
+  const checks = [];
+
+  if (res.verdict === "required") {
+    setHead(K, "要る（建物全体）", BASIS[res.byOthers ? "7others" : res.basis] + "。");
+  } else if (res.verdict === "required_floors") {
+    const where = res.reqFloors.map((r) => `${floorName(r.n)}: ${BASIS[r.basis]}`).join("／");
+    setHead(K, res.reqFloors.length === res.floors.length ? "要る" : "要る（一部の階）", where + "。");
+  } else if (res.verdict === "part_exempt") {
+    setHead(K, "店の部分は感知器が要らない",
+      "ビルは延べ300㎡以上で第3号に当たりますが、店などの合計が延べ面積の1/10以下で300㎡未満の小規模特定用途複合防火対象物なので、店の部分には感知器を設けません（施行規則 第23条第4項第1号ヘ）。");
+  } else if (res.verdict === "undetermined") {
+    setHead("店の部分だけでは決まらない", "ビルのほかの部分しだい", "下の「要確認」の条件で決まります。ビルの管理会社か所轄の消防署に確かめてください。");
+  } else {
+    setHead(K, "国の基準では要らない", "国の基準（政令）では要りません。ただし市町村の火災予防条例で要る場合があります。");
+  }
+
+  // 確かめること
+  for (const o of res.open) {
+    if (o.kind === "7others") checks.push({ status: "ng", title: "ほかのテナントが3階以上・地階に入っていれば、建物全体に要ります",
+      detail: "第7号は雑居ビルでも建物全体で見ます（施行令 第9条）。店・飲食店・カラオケ・ホテル・診療所・福祉施設などが3階以上か地階にあり、そこから地上へ直通する階段が1つ（屋内）なら、延べ面積にかかわらず要ります。" });
+    if (o.kind === "10others") checks.push({ status: "ng", title: `${floorName(o.n)}: その階の飲食店などの合計が100㎡以上なら、その階に要ります`,
+      detail: "雑居ビルの地階・無窓階は、飲食店・カラオケ・遊技場など（（二）項・（三）項）の部分の床面積の合計が100㎡以上なら、その階に要ります（第10号）。ほかのテナントの分も合わせて数えます。" });
+    if (o.kind === "11floor") checks.push({ status: "ng", title: `${floorName(o.n)}: その階全体の床面積が300㎡以上なら、店の部分にも感知器が要る場合があります`,
+      detail: "小規模特定用途複合防火対象物の感知器を省ける部分から、第11号（地階・無窓階・3階以上の床面積300㎡以上の階）の部分は除かれています。雑居ビルで、その階全体で見るかテナントの部分で見るかは、所轄の消防署に確かめてください。" });
+  }
+  if (res.basis === "3" && res.tenant && res.smallMixed === null) {
+    const lim = Math.min(Math.floor(res.bld / LIMITS.smallMixedRatio), LIMITS.smallMixedArea * 100 - 1);
+    checks.push({ status: "ng", title: "小規模特定用途複合防火対象物なら、店の部分に感知器を設けなくてよい場合があります",
+      detail: `ビルの店・飲食店などの床面積の合計（自分の店を含む）が延べ面積の1/10以下（${fmtCenti(lim)}㎡以下）で、かつ300㎡未満なら、店の部分は感知器を設けない部分になります（施行規則 第13条第1項第2号・第23条第4項第1号ヘ）。合計を入れると判定します。` });
+  }
+  if (res.basis === "3" && res.tenant && res.smallMixed === false) checks.push({ status: "info", title: "小規模特定用途複合防火対象物には当たりません",
+    detail: `ビルの店・飲食店などの合計が延べ面積の1/10を超えるか300㎡以上なので、店の部分も感知器を設ける部分です（施行規則 第13条第1項第2号）。` });
+  if (res.tokyoSmallMixed) checks.push({ status: "ng", title: "東京都では、延べ1,000㎡以上の小規模特定用途複合防火対象物は店の部分にも感知器が要ります",
+    detail: `東京都火災予防条例 第41条第4項第3号。ビル全体の延べ面積 ${fmtCenti(res.bld)}㎡。ほかの市町村にも上乗せがありえます。` });
+  if (res.assumedStairs) checks.push({ status: "ng", title: "階段が分からないので、1つ（屋内）として判定しています",
+    detail: "地上へ直通する階段が2つ以上あるか、1つでも屋外階段・特別避難階段・消防庁長官が定める部分のある屋内の避難階段なら、第7号には当たりません（施行規則 第4条の2の3）。" });
+  for (const f of res.assumedWindow) checks.push({ status: "ng", title: `${floorName(f.n)}は無窓階として判定しています`,
+    detail: "無窓階でなければ、地上の1階・2階は第10号・第11号の対象になりません。無窓階かは、開口部の大きさ・高さ・面している空地などで決まり（施行規則 第5条の5）、消防署が判定します。" });
+  if (res.basis === "7") checks.push({ status: "info", title: "特定一階段等防火対象物は、階段の煙感知器を密に置きます",
+    detail: "階段の煙感知器は通常は垂直距離15m（三種は10m）につき1個以上ですが、特定一階段等防火対象物は一種又は二種を垂直距離7.5mにつき1個以上です（施行規則 第23条第4項第7号ヘ）。" });
+  if (res.tokusho) checks.push({ status: "info", title: "特定小規模施設用自動火災報知設備で代えられます",
+    detail: "延べ300㎡未満で第7号・第10号に当たる建物は、特定小規模施設用自動火災報知設備で代えることができます（平成20年総務省令第156号 第2条第1号イ・第3条第1項）。" +
+      (res.reqFloors.some((r) => r.basis === "14") ? "11階以上の階（第14号）は除かれます。" : "") });
+  if (res.verdict === "part_exempt") checks.push({ status: "info", title: "ビルのほかの部分には感知器が要る場合があります",
+    detail: "感知器を設けない部分は、用途ごとの床面積が500㎡未満（事務所などは1,000㎡未満）の部分です。カラオケボックス（（二）項ニ）・ホテル（（五）項イ）・（六）項イ（１）〜（３）及びロ・入居や宿泊の（六）項ハの部分は除かれます（施行規則 第23条第4項第1号ヘ）。ビルの設備はビルの管理会社に確かめてください。" });
+  if (res.upperMine || res.basis === "7" || res.open.some((o) => o.kind === "7others")) checks.push({ status: "info", title: "避難階を1階とみなしています",
+    detail: "避難階は直接地上へ通ずる出入口のある階です（建築基準法施行令 第13条第1号）。傾斜地などで避難階が1階でない建物は、第7号の「避難階以外の階」の数え方が変わるので、所轄の消防署に確かめてください。" });
+  if (res.tenant) checks.push({ status: "info", title: "設置の義務は建物の関係者にあります",
+    detail: "消防法 第17条第1項・第2条第4項（所有者・管理者・占有者）。だれがどこまで付けるかを管理会社に確かめてください。" });
+  checks.push({ status: "info", title: "スプリンクラー設備がある部分は省ける場合があります",
+    detail: "閉鎖型スプリンクラーヘッドのスプリンクラー設備などを基準どおりに設けた部分は、その有効範囲内に自動火災報知設備を設置しないことができます（施行令 第21条第3項）。" });
+
+  $("checks").innerHTML = checks.map((x) =>
+    `<li><p class="hd"><span class="tag ${x.status}">${{ ok: "よい", ng: "要確認", info: "参考" }[x.status]}</span>${esc(x.title)}</p>` +
+    `<p class="dt">${esc(x.detail)}</p></li>`).join("");
+}
+
+function applyPreset(p) {
+  for (const k of ["use", "tenant", "buildingArea", "specificTotal", "stairs", "othersUpper"]) $(k).value = p[k];
+  for (let i = 0; i < MAX_FLOORS; i++) {
+    const x = p.floors[i] || {};
+    $(`level${i}`).value = x.level || "f1";
+    $(`area${i}`).value = x.area || "";
+    $(`windowless${i}`).value = x.windowless || "no";
+  }
+  render();
+}
+
+for (const el of document.querySelectorAll(".card input, .card select")) {
+  el.addEventListener("input", render);
+  el.addEventListener("change", render);
+}
+for (const btn of document.querySelectorAll("[data-preset]")) {
+  btn.addEventListener("click", () => applyPreset(PRESETS[btn.dataset.preset]));
+}
+applyPreset(PRESETS.bar3f);
+</script>
+
+</body>
+</html>

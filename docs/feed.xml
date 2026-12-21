@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
   <title>くらしの計算室</title>
   <id>https://keisanshitsu.github.io/feed.xml</id>
-  <updated>2026-12-18T00:00:00Z</updated>
+  <updated>2026-12-21T00:00:00Z</updated>
   <author><name>くらしの計算室</name></author>
   <link rel="self" href="https://keisanshitsu.github.io/feed.xml"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
@@ -11,7 +11,13 @@
     <title>くらしの計算室 — 間違えたくない計算を、根拠つきで</title>
     <link href="https://keisanshitsu.github.io/"/>
     <id>https://keisanshitsu.github.io/</id>
-    <updated>2026-12-18T00:00:00Z</updated>
+    <updated>2026-12-21T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>店舗の自動火災報知設備が要るか — 飲食店・物販店・雑居ビルのテナントの判定</title>
+    <link href="https://keisanshitsu.github.io/tools/jidou-kasai-houchi/"/>
+    <id>https://keisanshitsu.github.io/tools/jidou-kasai-houchi/</id>
+    <updated>2026-12-21T00:00:00Z</updated>
   </entry>
   <entry>
     <title>防火管理者が要るか・甲種か乙種か — 飲食店・物販店・事務所の収容人員の計算</title>

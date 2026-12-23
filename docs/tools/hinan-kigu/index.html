@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>店舗の避難器具が要るか・何個要るか — 飲食店・物販店・雑居ビルのテナントの判定</title>
+<meta name="description" content="飲食店・物品販売店舗の階に避難器具（避難はしご・救助袋・緩降機など）が要るか、何個要るかを消防法施行令 第25条で判定します。収容人員の計算、2階以上で階段が1つの階（10人以上）、耐火構造と避難階段による減免（施行規則 第26条）、東京都の条例にも対応。">
+<link rel="canonical" href="https://keisanshitsu.github.io/tools/hinan-kigu/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="くらしの計算室">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="店舗の避難器具が要るか・何個要るか — 飲食店・物販店・雑居ビルのテナントの判定">
+<meta property="og:description" content="店のある階・席の数と床面積・直通階段の数・耐火構造かから、消防法で避難器具が要るか、何個要るか、その階に使える器具の種類を出します。雑居ビルの2階の居酒屋や地下の店にも対応。">
+<meta property="og:url" content="https://keisanshitsu.github.io/tools/hinan-kigu/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "店舗の避難器具が要るか・何個要るかの判定",
+  "description": "消防法施行令 第25条と施行規則 第26条で、飲食店・物品販売店舗とその雑居ビルの階に避難器具が要るか、何個要るかを判定します。",
+  "url": "https://keisanshitsu.github.io/tools/hinan-kigu/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "くらしの計算室",
+    "url": "https://keisanshitsu.github.io/"
+  }
+}
+</script>
+<style>
+  :root{
+    --bg:#fbfbfa; --fg:#1c1b19; --muted:#6b6862;
+    --line:#e5e2dc; --card:#fff; --accent:#0f6cbd; --accent-soft:#eef5fc;
+    --ok:#1f7a45; --ok-soft:#eaf6ef; --ng:#b3261e; --ng-soft:#fdeeed;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#17181a; --fg:#e9e8e5; --muted:#a3a09a;
+           --line:#2e3033; --card:#1f2123; --accent:#6cb6f5; --accent-soft:#1b2733;
+           --ok:#5fd08a; --ok-soft:#16261d; --ng:#ff8a80; --ng-soft:#2a1a19; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.75;-webkit-text-size-adjust:100%}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  header{border-bottom:1px solid var(--line);padding:16px 0}
+  .site{font-size:.85rem;color:var(--muted);text-decoration:none}
+  h1{font-size:1.35rem;margin:28px 0 6px;line-height:1.5}
+  .sub{color:var(--muted);font-size:.92rem;margin:0 0 28px}
+  h2{font-size:1.05rem;margin:36px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+  h3{font-size:.95rem;margin:22px 0 6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:3px}
+  input,select{width:100%;padding:9px 10px;font-size:1rem;color:var(--fg);
+    background:var(--bg);border:1px solid var(--line);border-radius:8px}
+  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+  button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);
+    background:var(--card);color:var(--fg);padding:9px 14px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media (max-width:420px){ .grid{grid-template-columns:minmax(0,1fr)} }
+  .full{grid-column:1/-1}
+  .job{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px}
+  .job .ttl{font-size:.85rem;font-weight:600;margin:0 0 8px}
+  .hint{font-size:.78rem;color:var(--muted);margin:8px 0 0}
+  .result{margin-top:20px;border:1px solid var(--accent);background:var(--accent-soft);
+    border-radius:12px;padding:18px}
+  .big{font-size:1.7rem;font-weight:700;color:var(--accent);line-height:1.3;margin:2px 0 0}
+  .sub2{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+  .checks{list-style:none;padding:0;margin:14px 0 0}
+  .checks li{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;margin-bottom:8px}
+  .checks .hd{font-size:.9rem;font-weight:600;margin:0}
+  .checks .dt{font-size:.82rem;color:var(--muted);margin:3px 0 0}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:5px;
+    padding:1px 7px;margin-right:7px;vertical-align:2px}
+  .tag.ok{background:var(--ok-soft);color:var(--ok)}
+  .tag.ng{background:var(--ng-soft);color:var(--ng)}
+  .tag.info{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+  .note{border-left:3px solid var(--accent);background:var(--accent-soft);
+    padding:14px 16px;border-radius:0 8px 8px 0;font-size:.88rem;margin:24px 0}
+  .law{background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:12px 14px;margin:14px 0;font-size:.86rem}
+  .law p{margin:0 0 6px;font-size:.86rem}
+  .law p:last-child{margin-bottom:0}
+  .formula{background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:10px 14px;margin:12px 0;font-size:.9rem;overflow-wrap:anywhere}
+  p,li{font-size:.94rem}
+  ul{padding-left:1.2em}
+  .src{font-size:.85rem;color:var(--muted)}
+  .src li{font-size:.85rem;overflow-wrap:anywhere}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;
+    color:var(--muted);font-size:.85rem}
+  footer a{color:var(--muted);margin-right:14px}
+  a{color:var(--accent)}
+  @media (max-width:400px){
+    .big{font-size:1.45rem}
+  }
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><a class="site" href="../../">← くらしの計算室</a></div></header>
+
+<main class="wrap">
+
+<h1>店舗の避難器具が要るか・何個要るかの判定（飲食店・物販店）</h1>
+<p class="sub">
+  避難はしご・救助袋・緩降機などの避難器具は、<strong>階ごと</strong>に要るかが決まります（消防法施行令 第25条）。
+  飲食店・物販店は、2階以上の階か地階で<strong>収容人員50人以上</strong>なら要り（第3号。耐火構造の建物の2階は除く）、
+  地上へ直通する<strong>階段が1つしかない階</strong>は、飲食店なら2階から、物販店なら3階から<strong>10人以上</strong>で要ります（第5号）。
+  店の階・席の数と床面積・階段の数を入れると、<strong>要るか・何個要るか・その階に使える器具</strong>を出します。
+</p>
+
+<div class="card">
+  <div class="grid">
+    <div class="full">
+      <label for="use">店の用途</label>
+      <select id="use"></select>
+    </div>
+    <div>
+      <label for="tenant">建物</label>
+      <select id="tenant">
+        <option value="no">店だけの建物</option>
+        <option value="yes">雑居ビルのテナント</option>
+      </select>
+    </div>
+    <div>
+      <label for="level">判定する階（店のある階）</label>
+      <select id="level"></select>
+    </div>
+    <div class="full">
+      <label for="fire">建物は耐火構造か（特定主要構造部を耐火構造とした建築物）</label>
+      <select id="fire"></select>
+    </div>
+    <div class="full" id="twoFWrap">
+      <label for="twoF">ビルの2階に、飲食店・カラオケ・遊技場など（（二）項・（三）項）の店がある</label>
+      <select id="twoF"></select>
+    </div>
+    <div>
+      <label for="stairs">その階から地上（1階）へ直通する階段の数</label>
+      <input id="stairs" type="number" inputmode="numeric" min="1" step="1" placeholder="分からなければ空欄">
+    </div>
+    <div>
+      <label for="evacStairs">そのうち避難階段・特別避難階段の数</label>
+      <input id="evacStairs" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 0">
+    </div>
+    <div class="full">
+      <label for="openStairs">そのうち、屋外の避難階段・特別避難階段・各階に外気に開いた2㎡以上の開口部がある屋内の避難階段の数</label>
+      <input id="openStairs" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 0">
+    </div>
+  </div>
+  <p class="hint">
+    避難階段・特別避難階段は、建築基準法施行令 第123条の構造の階段です（建物の確認申請の図面に書かれています）。分からなければ0のままにすると、減免を使わない側に出ます。
+    直通階段の数が空欄なら1つとして判定します。
+  </p>
+
+  <div class="job">
+    <p class="ttl">その階の店の収容人員</p>
+    <div class="grid">
+      <div class="full"><label for="method">出し方</label><select id="method"></select></div>
+      <div data-m="calc"><label for="employees">その階で働く従業者の数（いちばん多い時間帯）</label><input id="employees" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 3"></div>
+      <div data-m="calc" data-u="food"><label for="fixedSeats">固定式のいす席の数</label><input id="fixedSeats" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 20"></div>
+      <div data-m="calc" data-u="food"><label for="benches">長いす席の正面幅（m・1脚ずつ）</label><input id="benches" type="text" inputmode="decimal" placeholder="例: 1.8, 2.4"></div>
+      <div data-m="calc" data-u="food"><label for="seatArea">客席のうち固定式のいす席以外の部分の床面積（㎡）</label><input id="seatArea" type="number" inputmode="decimal" min="0" step="0.01" placeholder="例: 0"></div>
+      <div data-m="calc" data-u="shop"><label for="eatArea">飲食・休憩に使う部分の床面積（㎡）</label><input id="eatArea" type="number" inputmode="decimal" min="0" step="0.01" placeholder="例: 0"></div>
+      <div data-m="calc" data-u="shop"><label for="salesArea">売場など、そのほかの客が使う部分の床面積（㎡）</label><input id="salesArea" type="number" inputmode="decimal" min="0" step="0.01" placeholder="例: 120"></div>
+      <div data-m="direct" class="full"><label for="occDirect">収容人員（人）</label><input id="occDirect" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 25"></div>
+    </div>
+    <p class="hint">
+      収容人員は実際の人数ではなく、施行規則 第1条の3の算定方法で出す数です（飲食店は従業者＋いす席＋その他の客席÷3㎡、物販店は従業者＋飲食・休憩の部分÷3㎡＋売場など÷4㎡。割った数の端数は切り捨て）。
+      くわしくは<a href="../bouka-kanrisha/">防火管理者が要るかの判定（収容人員の計算）</a>にあります。
+    </p>
+  </div>
+
+  <div class="job" id="othersWrap">
+    <p class="ttl">同じ階のほかのテナント</p>
+    <div class="grid">
+      <div><label for="othersFloor">ほかのテナントの収容人員の合計（いなければ0）</label><input id="othersFloor" type="number" inputmode="numeric" min="0" step="1" placeholder="分からなければ空欄"></div>
+      <div id="sameWrap"><label for="sameUse">その中に、自分の店と同じ用途の店がある</label><select id="sameUse"></select></div>
+    </div>
+    <p class="hint">第5号（階段が1つの階）は階全体の人数で、第3号（50人）は同じ用途の部分を合わせた人数で見ます（施行令 第9条）。</p>
+  </div>
+
+  <div class="actions">
+    <button type="button" data-preset="izakaya2f">雑居ビル2階の居酒屋（階段1つ）</button>
+    <button type="button" data-preset="cafe3f">耐火ビル3階のカフェ（階段2つ）</button>
+    <button type="button" data-preset="basement">地下の飲食店（店だけの建物）</button>
+    <button type="button" data-preset="shop2f">2階建ての物販店の2階</button>
+    <button type="button" data-preset="clear">すべて消す</button>
+  </div>
+</div>
+
+<div class="result" aria-live="polite">
+  <div id="kicker">避難器具</div>
+  <p class="big" id="headline">—</p>
+  <p class="sub2" id="summary">用途と階を選んでください。</p>
+  <ul class="checks" id="checks"></ul>
+</div>
+
+<div class="note">
+  <strong>この結果は概算です。</strong>
+  国の基準（消防法施行令 第25条・施行規則 第26条）の条文で判定しています。
+  市町村の火災予防条例には上乗せがあり（消防法 第17条第2項）、耐火構造・階段の構造・収容人員・器具を付ける開口部は<strong>所轄の消防署（予防課）</strong>が判断します。
+  開店前の消防の検査や届出の前に、所轄の消防署に確かめてください。器具の選び方と取付けは、消防設備士などの専門家にもご相談ください。
+  開業の準備には<a href="../jidou-kasai-houchi/">店舗の自動火災報知設備が要るかの判定</a>・<a href="../shokaki-setchi/">店舗の消火器が要るか・何本要るか</a>もあります。
+</div>
+
+<h2>この判定の根拠</h2>
+
+<h3>避難器具が要る階（施行令 第25条第1項）</h3>
+<div class="law">
+  <p>避難器具は、次に掲げる防火対象物の階（避難階及び十一階以上の階を除く。）に設置するものとする。</p>
+  <p>三　別表第一（一）項から（四）項まで及び（七）項から（十一）項までに掲げる防火対象物の二階以上の階（特定主要構造部を耐火構造とした建築物の二階を除く。）又は地階で、収容人員が五十人以上のもの</p>
+  <p>五　前各号に掲げるもののほか、別表第一に掲げる防火対象物の三階（同表（二）項及び（三）項に掲げる防火対象物並びに同表（十六）項イに掲げる防火対象物で二階に同表（二）項又は（三）項に掲げる防火対象物の用途に供される部分が存するものにあつては、二階）以上の階のうち、当該階（当該階に総務省令で定める避難上有効な開口部を有しない壁で区画されている部分が存する場合にあつては、その区画された部分）から避難階又は地上に直通する階段が二以上設けられていない階で、収容人員が十人以上のもの</p>
+  <p>（消防法施行令 第25条第1項。店舗に関わる号を抜粋）</p>
+</div>
+<p>
+  別表第一の（三）項は「イ　待合、料理店その他これらに類するもの　ロ　飲食店」、（四）項は「百貨店、マーケツトその他の物品販売業を営む店舗又は展示場」、
+  （十六）項イは、店などの用途を含む複合用途の建物（雑居ビル）です。1階（避難階）と11階以上の階は、国の基準では対象になりません。
+</p>
+<div class="formula">2階以上・地階で収容人員50人以上 → 要る（第3号・耐火構造の建物の2階は除く）／ 階段が1つの階で10人以上 → 要る（第5号・飲食店と、2階に飲食店などのある雑居ビルは2階から、そのほかは3階から）</div>
+
+<h3>何個要るか（施行令 第25条第2項第1号）</h3>
+<div class="law">
+  <p>前項各号に掲げる階には、次の表において同項各号の防火対象物の区分に従いそれぞれの階に適応するものとされる避難器具のいずれかを、同項第一号、第二号及び第五号に掲げる階にあつては、収容人員が百人以下のときは一個以上、百人を超えるときは一個に百人までを増すごとに一個を加えた個数以上、同項第三号に掲げる階にあつては、収容人員が二百人以下のときは一個以上、二百人を超えるときは一個に二百人までを増すごとに一個を加えた個数以上、…設置すること。ただし、当該防火対象物の位置、構造又は設備の状況により避難上支障がないと認められるときは、総務省令で定めるところにより、その設置個数を減少し、又は避難器具を設置しないことができる。</p>
+  <p>（消防法施行令 第25条第2項第1号）</p>
+</div>
+<p>適応する避難器具（同号の表の「前項第二号及び第三号の防火対象物」と「前項第五号の防火対象物」の行。地階は第3号の階だけ）:</p>
+<ul>
+  <li>地階: 避難はしご・避難用タラップ</li>
+  <li>2階: 滑り台・避難はしご・救助袋・緩降機・避難橋・滑り棒・避難ロープ・避難用タラップ</li>
+  <li>3階: 滑り台・避難はしご・救助袋・緩降機・避難橋・避難用タラップ</li>
+  <li>4階・5階、6階以上: 滑り台・避難はしご・救助袋・緩降機・避難橋</li>
+</ul>
+
+<h3>雑居ビルのテナント（施行令 第9条）</h3>
+<div class="law">
+  <p>別表第一（十六）項に掲げる防火対象物の部分で、同表各項（（十六）項から（二十）項までを除く。）の防火対象物の用途のいずれかに該当する用途に供されるものは、この節（…第二十四条第二項第二号並びに第三項第二号及び第三号、第二十五条第一項第五号並びに第二十六条を除く。）の規定の適用については、当該用途に供される一の防火対象物とみなす。（消防法施行令 第9条）</p>
+</div>
+<p>
+  第3号（50人）は<strong>用途ごとの部分</strong>で見るので、同じ階の事務所の人数は合わせません（同じ用途の店どうしは合わせます）。
+  第5号（階段が1つの階・10人）は除かれているので、<strong>その階全体の収容人員</strong>で見ます。両方に当たるときは、このツールは多いほうの個数を出します。
+</p>
+
+<h3>個数の減免（施行規則 第26条第1項・第2項）</h3>
+<div class="law">
+  <p>令第二十五条第一項各号に掲げる防火対象物の階が次に該当するときは、当該階に設置する避難器具の個数は、令第二十五条第二項第一号本文中「百人」を「二百人」に、「二百人」を「四百人」に、「三百人」を「六百人」に読み替えて算出して得た数以上とする。　一　特定主要構造部を耐火構造としたものであること。　二　直通階段を避難階段又は特別避難階段としたものが二以上設けられていること。（第1項）</p>
+  <p>令第二十五条第一項各号に掲げる防火対象物の階に建築基準法施行令第百二十条、第百二十一条及び第百二十二条の規定により必要とされる直通階段で、建築基準法施行令第百二十三条及び第百二十四条に規定する避難階段（屋外に設けるもの及び屋内に設けるもので消防庁長官が定める部分を有するものに限る。）又は特別避難階段としたものが設けられている場合は、当該階に設置する避難器具の個数は、令第二十五条第二項第一号本文又は前項の規定により算出して得た数から当該避難階段又は特別避難階段の数を引いた数以上とすることができる。この場合において、当該引いた数が一に満たないときは、当該階に避難器具を設置しないことができる。（第2項）</p>
+</div>
+<p>
+  「消防庁長官が定める部分」は、階段の各階又は各階の中間の部分ごとに設ける、直接外気に開放された排煙上有効な開口部で、<strong>開口面積が2平方メートル以上</strong>、上端が階段の天井の高さの位置にあるものです
+  （屋内避難階段等の部分を定める件・平成14年消防庁告示第7号）。
+  引けるのは建築基準法で必要とされる直通階段だけです。<strong>階段が1つしかない階は、引いても個数を0にしない</strong>扱いの消防本部があるので（仙台市消防局の審査基準）、このツールはその階に1個を残します。
+</p>
+
+<h3>設置しないことができる階（施行規則 第26条第5項）</h3>
+<p>
+  （一）項〜（八）項の建物の階は、次のイからヘまですべてに当たると、避難器具を設置しないことができます（第1号）。
+  イ 特定主要構造部が耐火構造、ロ 開口部に防火戸を設ける耐火構造の壁又は床で区画、ハ 区画された部分の収容人員が第25条第1項の号の人数未満、
+  ニ 壁と天井の室内に面する部分の仕上げが準不燃材料か、スプリンクラー設備がある、ホ 直通階段が避難階段又は特別避難階段、
+  ヘ バルコニー等が避難上有効に設けられているか、2以上の直通階段に2以上の異なった経路で到達できる。
+  このほか、耐火構造で外気に面するバルコニー等から地上へ通じる階段などがある階（第2号）と、耐火構造で居室から直通階段に直接通じ、収容人員が30人未満などの階（第3号）も設置しないことができます。
+  建物の構造の事実なので、このツールは判定に入れず、条件を結果に並べます。
+</p>
+
+<h3>収容人員の算定（施行規則 第1条の3）</h3>
+<p>
+  （三）項の飲食店は、従業者の数に、固定式のいす席の数（長いす式のいす席は正面幅を0.5mで除して得た数）と、その他の客席の部分の床面積を3㎡で除して得た数を加えます。
+  （四）項の物販店は、従業者の数に、主として従業者以外の者の使用に供する部分のうち飲食又は休憩の部分の床面積を3㎡、その他の部分の床面積を4㎡で除して得た数を加えます。
+  除した数の端数は、横浜市消防局の審査基準・東京消防庁の算定方法どおり切り捨てます。切り捨てない数なら基準に届くときは「端数しだい」と出します。
+</p>
+
+<h3>東京都の条例（火災予防条例 第44条）・仙台市の条例（第43条）</h3>
+<p>
+  市町村は条例で国の基準と異なる規定を設けることができます（消防法 第17条第2項）。東京都は、6階以上の階で収容人員30人以上なら避難器具を求めています。
+  国の基準と違い、11階以上の階を除く文言はありません。
+</p>
+<div class="law">
+  <p>令別表第一(一)項から(四)項まで及び(七)項から(十六)項までに掲げる防火対象物の六階以上の階で、収容人員が三十人以上のものには、避難器具を設けなければならない。（東京都火災予防条例 第44条第1項）</p>
+</div>
+<p>
+  仙台市の条例（第43条）は、複合用途の建物の階で、用途ごとの収容人員をそれぞれの基準の人数（飲食店・物販店は50人、事務所は150人など）で割った商の和が1以上なら設置を求めています（仙台市消防局の審査基準の計算例: 25/50＋9/10＝1.4 で必要）。
+  同じ階に用途の違うテナントがある雑居ビルは、市町村の条例も確かめてください。
+</p>
+
+<h2>よくある質問</h2>
+
+<h3>1階の店は要りませんか</h3>
+<p>
+  避難階（直接地上へ通ずる出入口のある階。建築基準法施行令 第13条第1号）は第25条第1項の柱書で除かれているので、1階の店は国の基準では要りません。
+  このツールは避難階を1階とみなしています。傾斜地などで避難階が1階でない建物は、所轄の消防署に確かめてください。
+</p>
+
+<h3>テナントです。だれが付けるのですか</h3>
+<p>
+  消防法 第17条第1項は、防火対象物の<strong>関係者</strong>（所有者・管理者・占有者。第2条第4項）に設置と維持を義務づけています。
+  避難器具は階の開口部に付けるので、入居前に管理会社と所轄の消防署に、だれがどこに付けるかを確かめてください。
+</p>
+
+<h3>器具の付け方に決まりはありますか</h3>
+<p>
+  避難器具は、避難に際して容易に接近でき、階段・避難口などから適当な距離にあり、安全な構造の開口部に設けます（施行令 第25条第2項第2号）。
+  細目は施行規則 第27条にあり、地階・3階以上に店などがあって階段が1つの建物（特定一階段等防火対象物）では、安全かつ容易に避難できる構造のバルコニー等に設けるか、
+  常時容易かつ確実に使用できる状態で設置するか、一動作で容易かつ確実に使用できるものにします（同条第1号）。
+</p>
+
+<h3>このツールで判定しないもの</h3>
+<p>
+  カラオケ・遊技場（（二）項）、ホテル・共同住宅（（五）項）、病院・福祉施設（（六）項）、事務所（（十五）項）などの階は判定しません。
+  渡り廊下・避難橋・1,500㎡以上の屋上広場による減免（施行規則 第26条第3項・第4項・第7項）と、壁で区画された部分ごとの階段の数え方は、所轄の消防署に確かめてください。
+</p>
+
+<h2>出典</h2>
+<ul class="src">
+  <li>消防法施行令 第9条・第25条・別表第一（昭和36年政令第37号。2025年10月1日施行の版）
+    <a href="https://laws.e-gov.go.jp/law/336CO0000000037" rel="nofollow noopener" target="_blank">e-Gov 法令検索</a></li>
+  <li>消防法施行規則 第1条の3・第26条・第27条（昭和36年自治省令第6号。2026年6月26日施行の版）
+    <a href="https://laws.e-gov.go.jp/law/336M50000008006" rel="nofollow noopener" target="_blank">e-Gov 法令検索</a></li>
+  <li>消防法 第2条第4項・第17条第1項・第2項（昭和23年法律第186号）
+    <a href="https://laws.e-gov.go.jp/law/323AC1000000186" rel="nofollow noopener" target="_blank">e-Gov 法令検索</a></li>
+  <li>屋内避難階段等の部分を定める件（平成14年消防庁告示第7号）・消防庁の通知（平成14年11月28日 消防安第116号）
+    <a href="https://www.fdma.go.jp/laws/tutatsu/post1314/" rel="nofollow noopener" target="_blank">総務省消防庁</a></li>
+  <li>東京都火災予防条例 第44条（昭和37年東京都条例第65号。第44条の最終改正は昭和47年条例第64号）
+    <a href="https://www.reiki.metro.tokyo.lg.jp/reiki/reiki_honbun/g101RG00002311.html" rel="nofollow noopener" target="_blank">東京都例規集</a></li>
+  <li>仙台市消防局「避難器具」（審査基準。仙台市火災予防条例 第43条・個数の減免の扱い）
+    <a href="https://www.city.sendai.jp/yobo-shido/documents/11hinangkigu.pdf" rel="nofollow noopener" target="_blank">仙台市</a></li>
+  <li>2法令は e-Gov 法令API で現行版を読み、未施行の改正が判定に関わらないことを確かめました（2026年12月23日）。
+    導出は<a href="./calc.js">計算コード</a>のコメントに、境界値の検証は<a href="./calc.test.mjs">テスト</a>に残してあります</li>
+</ul>
+<p class="src">最終確認日: 2026年12月23日</p>
+
+</main>
+
+<footer class="wrap">
+  <a href="../../">トップ</a>
+  <a href="../../privacy.html">プライバシーポリシー</a>
+  <a href="../../contact.html">お問い合わせ</a>
+  <p>&copy; 2026 くらしの計算室</p>
+</footer>
+
+<script type="module">
+import { calculate, USES, LEVELS, FIRE, YESNO, METHODS, LIMITS } from "./calc.js";
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const opts = (o) => Object.entries(o).map(([k, l]) => `<option value="${k}">${typeof l === "string" ? l : l.label}</option>`).join("");
+
+$("use").innerHTML = `<option value="">（選んでください）</option>` +
+  Object.entries(USES).map(([k, u]) => `<option value="${k}">${u.label}（${u.kou}）</option>`).join("");
+$("level").innerHTML = opts(LEVELS);
+$("fire").innerHTML = opts(FIRE);
+$("twoF").innerHTML = opts(YESNO);
+$("sameUse").innerHTML = opts(YESNO);
+$("method").innerHTML = opts(METHODS);
+
+const FIELDS = ["use", "tenant", "level", "fire", "twoF", "stairs", "evacStairs", "openStairs", "method", "employees", "fixedSeats",
+  "benches", "seatArea", "eatArea", "salesArea", "occDirect", "othersFloor", "sameUse"];
+const BLANK = { use: "", tenant: "no", level: "f2", fire: "unknown", twoF: "unknown", stairs: "", evacStairs: "", openStairs: "", method: "calc",
+  employees: "", fixedSeats: "", benches: "", seatArea: "", eatArea: "", salesArea: "", occDirect: "", othersFloor: "", sameUse: "unknown" };
+const PRESETS = {
+  izakaya2f: { ...BLANK, use: "3ro", tenant: "yes", level: "f2", stairs: "1", employees: "3", fixedSeats: "20", othersFloor: "0" },
+  cafe3f: { ...BLANK, use: "3ro", tenant: "yes", level: "f3", fire: "yes", stairs: "2", evacStairs: "2", openStairs: "1", employees: "4", fixedSeats: "60", othersFloor: "0" },
+  basement: { ...BLANK, use: "3ro", level: "b", fire: "yes", stairs: "2", employees: "6", fixedSeats: "30", benches: "1.8, 1.8, 2.4", seatArea: "15" },
+  shop2f: { ...BLANK, use: "shop", level: "f2", fire: "no", stairs: "1", employees: "3", salesArea: "120" },
+  clear: { ...BLANK },
+};
+
+function read() {
+  const v = Object.fromEntries(FIELDS.map((k) => [k, $(k).value]));
+  return { ...v, tenant: v.tenant === "yes" };
+}
+
+function showFields() {
+  const tenant = $("tenant").value === "yes";
+  const use = USES[$("use").value];
+  const method = $("method").value;
+  for (const el of document.querySelectorAll("[data-m]")) {
+    const u = el.dataset.u;
+    const byUse = !u || (use ? (u === "food") === use.food : u === "food");
+    el.style.display = el.dataset.m === method && byUse ? "" : "none";
+  }
+  $("othersWrap").style.display = tenant ? "" : "none";
+  $("sameWrap").style.display = tenant && $("othersFloor").value.trim() !== "0" ? "" : "none";
+  $("twoFWrap").style.display = tenant && use && !use.food && $("level").value === "f2" ? "" : "none";
+}
+
+const ITEM = {
+  "3": "収容人員50人以上の2階以上の階・地階（第3号）",
+  "5": "地上へ直通する階段が2つ以上無い階で収容人員10人以上（第5号）",
+};
+
+function render() {
+  showFields();
+  const res = calculate(read());
+  const setHead = (k, h, s) => { $("kicker").textContent = k; $("headline").textContent = h; $("summary").textContent = s; };
+  if (!res.ok) {
+    setHead("避難器具", "—", res.errors[0]);
+    $("checks").innerHTML = "";
+    return;
+  }
+  const K = `避難器具（消防法施行令 第25条・${LEVELS[res.level].label}）`;
+  const checks = [];
+  const byOthers = res.tenant && (res.others === null || res.sameUse !== "no");
+
+  if (res.verdict === "evac_floor") {
+    setHead(K, "国の基準では要らない", "1階（避難階）は第25条第1項の柱書で除かれています。");
+  } else if (res.verdict === "floor11") {
+    setHead(K, "国の基準では対象外", "11階以上の階は第25条第1項の柱書で除かれています。市町村の条例を確かめてください。");
+  } else if (res.verdict === "not_required") {
+    const why3 = res.item3Applies ? `収容人員が${LIMITS.item3}人未満なので第3号に当たらず` : "耐火構造の建物の2階なので第3号に当たらず";
+    const why5 = !res.item5Level ? (res.level === "b" ? "地階は第5号の対象外です" : "第5号は3階から（物販店の建物）です")
+      : res.stairs >= 2 ? "地上へ直通する階段が2つ以上あるので第5号にも当たりません" : `階の収容人員が${LIMITS.item5}人未満なので第5号にも当たりません`;
+    setHead(K, "国の基準では要らない", `${why3}、${why5}。ただし市町村の火災予防条例で要る場合があります。`);
+  } else if (res.verdict === "undetermined") {
+    setHead("この階の店だけでは決まらない", byOthers ? "ほかのテナントしだい" : "端数しだい",
+      byOthers ? "同じ階のほかのテナントの収容人員を合わせると基準に届くかで決まります。下の「要確認」を見てください。"
+        : "床面積を割った数の端数を切り捨てると基準に届かず、切り捨てなければ届きます。所轄の消防署に確かめてください。");
+  } else {
+    const how = `${ITEM[res.basis]}。収容人員 ${res.persons}人${res.basis === "5" && res.tenant ? "（階全体）" : ""}・${res.unit}人ごとに1個で ${res.need}個`;
+    if (res.verdict === "exempt") {
+      setHead(K, "設置しないことができる", `${how}。避難階段などの数（${res.open}）を引くと1に満たないので、設置しないことができます（施行規則 第26条第2項）。`);
+    } else {
+      const cut = res.open > 0 ? (res.keepOne ? `。避難階段などを引くと0ですが、階段が1つの階なので1個を残しています` : `。避難階段などの数（${res.open}）を引いて ${res.count}個（施行規則 第26条第2項）`) : "";
+      setHead(K, `要る（${res.count}個以上）`, how + cut + "。");
+    }
+  }
+
+  const dv = res.devices;
+  if (dv && (res.verdict === "required" || res.verdict === "exempt")) checks.push({ status: "info", title: `${LEVELS[res.level].label}に使える器具（施行令 第25条第2項第1号の表）`, detail: dv.join("・") + "。" });
+  if (res.verdict === "undetermined" || res.mayIncrease) {
+    if (byOthers && res.others === null) checks.push({ status: "ng", title: "同じ階のほかのテナントの収容人員を入れてください",
+      detail: `第5号（階段が1つの階）は階全体の収容人員が${LIMITS.item5}人以上かで、第3号は同じ用途の店を合わせて${LIMITS.item3}人以上かで決まります（施行令 第9条）。いなければ0を入れてください。` });
+    else if (byOthers) checks.push({ status: "ng", title: "同じ用途のほかの店の人数を合わせると、基準に届くか個数が増える場合があります",
+      detail: `第3号の${LIMITS.item3}人は、同じ階の同じ用途（飲食店どうし・物販店どうし）の部分を合わせて数えます。同じ用途の店が無ければ「ない」を選んでください。` });
+    else checks.push({ status: "ng", title: "端数の扱いで変わります",
+      detail: "床面積を割った数の端数を切り捨てない数なら、基準の人数か個数の区切りに届きます。所轄の消防署に確かめてください。" });
+  }
+  if (res.both) checks.push({ status: "info", title: "第3号（店の部分）と第5号（階全体）の両方に当たります",
+    detail: "雑居ビルでは第3号は店の用途の部分、第5号は階全体で見ます（施行令 第9条）。個数は多いほう（第5号・階全体・100人ごと）で出しています。" });
+  if (res.doubled) checks.push({ status: "ok", title: "耐火構造で避難階段・特別避難階段が2つ以上あるので、人数を倍に読み替えています",
+    detail: "施行規則 第26条第1項。「百人」は「二百人」に、「二百人」は「四百人」になります。" });
+  if (res.open > 0 && (res.verdict === "required" || res.verdict === "exempt")) checks.push({ status: "ng", title: "引いた避難階段などが条件に合うか確かめてください",
+    detail: "引けるのは、建築基準法施行令 第120条〜第122条で必要とされる直通階段で、屋外の避難階段、各階に外気に開いた2㎡以上の開口部（上端が天井の高さ）のある屋内の避難階段、又は特別避難階段だけです（施行規則 第26条第2項・平成14年消防庁告示第7号）。" });
+  if (res.keepOne) checks.push({ status: "ng", title: "条文の上では設置しないことができる場合があります",
+    detail: "施行規則 第26条第2項の後段は、引いた数が1に満たないときは設置しないことができるとしています。仙台市消防局の審査基準は、特別避難階段等が1か所だけでほかに直通階段が無い階は「設置必要個数は0にはならない」としているので、1個を残しています。" });
+  if (res.assumedStairs && res.item5Level) checks.push({ status: "ng", title: "階段の数が分からないので、1つとして判定しています",
+    detail: "その階から避難階か地上へ直通する階段が2つ以上あれば、第5号には当たりません。避難上有効な開口部の無い壁で区画された部分があるときは、その部分ごとに数えます（施行令 第25条第1項第5号）。" });
+  if (res.assumedFire) checks.push({ status: "ng", title: "耐火構造か分からないので、耐火構造でないとして判定しています",
+    detail: "耐火構造の建物なら、2階は第3号から除かれ、避難階段・特別避難階段が2つ以上あれば人数を倍に読み替えます（施行規則 第26条第1項）。" });
+  if (res.assumedTwoF) checks.push({ status: "ng", title: "2階に飲食店などがあるか分からないので、あるとして判定しています",
+    detail: "雑居ビルの2階に（二）項・（三）項の店があれば、第5号は2階から見ます。無ければ物販店の2階は第5号に当たりません。" });
+  if (res.tokyo === "yes") checks.push({ status: "ng", title: "東京都では、6階以上の階で収容人員30人以上なら要ります",
+    detail: "東京都火災予防条例 第44条。国の基準で要らない階や11階以上の階でも求められます。ほかの市町村にも上乗せがありえます。" });
+  if (res.tokyo === "open") checks.push({ status: "ng", title: "東京都では、階の収容人員が30人以上なら要ります",
+    detail: "東京都火災予防条例 第44条（6階以上の階で収容人員30人以上）。同じ階のほかのテナントを合わせた人数を確かめてください。" });
+  if (res.tenant && res.others !== 0 && ["not_required", "undetermined"].includes(res.verdict)) checks.push({ status: "info", title: "市町村によっては、用途の違うテナントの人数も合わせて見ます",
+    detail: "仙台市の条例（第43条）は、同じ階の用途ごとの収容人員をそれぞれの基準の人数（飲食店・物販店は50人、事務所は150人など）で割った和が1以上なら設置を求めています。" });
+  if (["required", "exempt"].includes(res.verdict)) checks.push({ status: "info", title: "設置しないことができる階の条件もあります",
+    detail: "耐火構造で耐火構造の壁・床と防火戸で区画され、内装が準不燃材料かスプリンクラー設備があり、直通階段が避難階段等で、バルコニー等か2方向の避難経路がある階など（施行規則 第26条第5項）。建物の構造の事実なので、所轄の消防署に確かめてください。" });
+  if (res.verdict === "required" && res.stairs < 2 && res.open === 0 && res.level !== "f2") checks.push({ status: "info", title: "階段が1つのビルでは、器具の付け方に追加の基準があります",
+    detail: "特定一階段等防火対象物の避難器具は、安全かつ容易に避難できる構造のバルコニー等に設けるか、常時容易かつ確実に使用できる状態で設置するか、一動作で使用できるものにします（施行規則 第27条第1号）。" });
+  if (res.level !== "f1" && res.level !== "f11") checks.push({ status: "info", title: "避難階を1階とみなしています",
+    detail: "避難階は直接地上へ通ずる出入口のある階です（建築基準法施行令 第13条第1号）。傾斜地などで避難階が1階でない建物は、所轄の消防署に確かめてください。" });
+  if (res.tenant) checks.push({ status: "info", title: "設置の義務は建物の関係者にあります",
+    detail: "消防法 第17条第1項・第2条第4項（所有者・管理者・占有者）。だれがどこに付けるかを管理会社に確かめてください。" });
+
+  $("checks").innerHTML = checks.map((x) =>
+    `<li><p class="hd"><span class="tag ${x.status}">${{ ok: "よい", ng: "要確認", info: "参考" }[x.status]}</span>${esc(x.title)}</p>` +
+    `<p class="dt">${esc(x.detail)}</p></li>`).join("");
+}
+
+function applyPreset(p) {
+  for (const k of FIELDS) $(k).value = k === "tenant" ? p.tenant : p[k];
+  render();
+}
+
+for (const el of document.querySelectorAll(".card input, .card select")) {
+  el.addEventListener("input", render);
+  el.addEventListener("change", render);
+}
+for (const btn of document.querySelectorAll("[data-preset]")) {
+  btn.addEventListener("click", () => applyPreset(PRESETS[btn.dataset.preset]));
+}
+applyPreset(PRESETS.izakaya2f);
+</script>
+
+</body>
+</html>

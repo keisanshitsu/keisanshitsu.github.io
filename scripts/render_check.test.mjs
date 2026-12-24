@@ -9,6 +9,8 @@
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { measureOverflow, VIEWPORT } from "./render_check.mjs";
 
 const VP = '<meta name="viewport" content="width=device-width,initial-scale=1">';
@@ -40,6 +42,9 @@ for (const [k, html] of Object.entries(fixtures)) writeFileSync((files[k] = join
 const r = await measureOverflow(Object.values(files), { exercise: true });
 rmSync(dir, { recursive: true, force: true });
 if (!r.available) { console.log(`測定不能: ${r.reason}（PASS とは数えない）`); process.exit(2); }
+// 2026-12-24 追加: 消した後の fixture は「無いファイル」。OK ではなく測定不能になることを、関数と CLI の両方で見る
+const gone = await measureOverflow([files.clean]);
+const cli = spawnSync(process.execPath, [fileURLToPath(new URL("./render_check.mjs", import.meta.url)), files.clean], { encoding: "utf8" });
 
 const by = Object.fromEntries(Object.keys(files).map((k, i) => [k, r.results[i]]));
 const checks = [
@@ -59,6 +64,8 @@ const checks = [
   ["反応するページは表示が2通り以上になる", by.on_select.exercised.distinct >= 2],
   ["反応しない操作部品は表示1通り（＝運動させられていないことを見分けられる）", by.dead_controls.exercised.distinct === 1 && by.dead_controls.exercised.steps >= 3],
   ["clean は操作後も溢れない", by.clean.exercised.worst.overflow <= 1],
+  ["無いファイルは OK にせず測定不能を返す", gone.available === false && gone.reason.includes("ファイルが無い")],
+  ["CLI も無いファイルで exit 2（測定不能）を返し、OK と出さない", cli.status === 2 && !/^OK /m.test(cli.stdout)],
 ];
 let pass = 0;
 for (const [name, ok] of checks) { console.log(`${ok ? "[PASS]" : "[FAIL]"} ${name}`); if (ok) pass++; }

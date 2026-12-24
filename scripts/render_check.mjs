@@ -127,6 +127,10 @@ const EXERCISE = `(async () => {
 // files: 絶対パスの配列。戻り値 { available, browser, results: [{file, overflow, scrollWidth, clientWidth, exercised?}], reason }
 // exercise: true なら初期表示の測定に加えて操作後の最大溢れを exercised に入れる
 export async function measureOverflow(files, { exercise = false } = {}) {
+  // 2026-12-24: 無いファイルを渡すと Chrome のエラーページを測って overflow=0 の OK を返していた（12/22 に CLI で観測）。
+  // 「測れなかった」を OK と言わないよう、ブラウザを起こす前に止める
+  const missing = files.filter((f) => !existsSync(f));
+  if (missing.length) return { available: false, reason: `ファイルが無い: ${missing.join(", ")}`, results: [] };
   const browser = findBrowser();
   if (!browser) return { available: false, reason: "Chrome / Edge が見つからない", results: [] };
   if (typeof WebSocket !== "function") return { available: false, reason: "WebSocket が無い（Node 22+ が要る）", results: [] };
